@@ -16,7 +16,7 @@ use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
 use Symfony\Component\Security\Http\SecurityRequestAttributes;
 use Symfony\Component\Security\Http\Util\TargetPathTrait;
 
-class JWTAuthenticator extends AbstractLoginFormAuthenticator
+class UserAuthentication extends AbstractLoginFormAuthenticator
 {
     use TargetPathTrait;
 
