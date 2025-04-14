@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="page-container">
+        <div class="page-left">
+            <h2>Welcome to LusoPicTours</h2>
+            <p>Work with talented people at the most affordable price to get the most out of your time and cost</p>
+        </div>
+        <div class="page-right">
+            {{ form_start(registrationForm, {'attr': {'class': 'auth-form'}}) }}
+            <h1>Create an account</h1>
+
+            {% for field in [
+                registrationForm.firstName,
+                registrationForm.lastName,
+                registrationForm.email,
+                registrationForm.plainPassword.first,
+                registrationForm.plainPassword.second
+            ] %}
+                <div class="form-group">
+                    {{ form_label(field) }}
+                    {{ form_widget(field) }}
+                    {{ form_errors(field) }}
+                </div>
+            {% endfor %}
+
+            <div class="agree-terms-checkbox">
+                {{ form_label(registrationForm.agreeTerms) }}
+                {{ form_widget(registrationForm.agreeTerms) }}
+                {{ form_errors(registrationForm.agreeTerms) }}
+            </div>
+
+            <button type="submit" class="submit-btn">Signup</button>
+
+            <p class="form-footer">
+                Already have an account ?
+                <a href="{{ path('app_login') }}">Login</a>
+            </p>
+            {{ form_end(registrationForm) }}
+        </div>
+    </div>
+{% endblock %}

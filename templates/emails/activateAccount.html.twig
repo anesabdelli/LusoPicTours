@@ -1,0 +1,5 @@
+<h1>Activate your account on LusoPicTours</h1>
+<p>Hello {{ user.lastName }}{{ user.firstName }},</p>
+<p>To activate your account on LusoPicTours, please click the link below.</p>
+<p><a href="{{ absolute_url(path('verify_user', {token: token})) }}">Activate your account</a></p>
+<p>Thank you</p>
