@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20250412230855 extends AbstractMigration
+final class Version20250413181902 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -75,7 +75,7 @@ final class Version20250412230855 extends AbstractMigration
             CREATE INDEX IDX_6C4FE9B8ED5CA9E6 ON service_image (service_id)
         SQL);
         $this->addSql(<<<'SQL'
-            CREATE TABLE "user" (id SERIAL NOT NULL, email VARCHAR(180) NOT NULL, password VARCHAR(255) NOT NULL, last_name VARCHAR(100) DEFAULT NULL, first_name VARCHAR(100) DEFAULT NULL, profile_picture_url TEXT DEFAULT NULL, role VARCHAR(20) NOT NULL, professional_type VARCHAR(50) DEFAULT NULL, language VARCHAR(20) DEFAULT NULL, roles JSON NOT NULL, registration_date TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))
+            CREATE TABLE "user" (id SERIAL NOT NULL, email VARCHAR(180) NOT NULL, password VARCHAR(255) NOT NULL, last_name VARCHAR(100) DEFAULT NULL, first_name VARCHAR(100) DEFAULT NULL, profile_picture_url TEXT DEFAULT NULL, professional_type VARCHAR(50) DEFAULT NULL, language VARCHAR(20) DEFAULT NULL, roles JSON NOT NULL, registration_date TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))
         SQL);
         $this->addSql(<<<'SQL'
             CREATE UNIQUE INDEX UNIQ_IDENTIFIER_EMAIL ON "user" (email)
