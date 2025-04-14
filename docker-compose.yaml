@@ -28,7 +28,15 @@ services:
     depends_on:
       - php
     ports:
-      - "80:80"
+      - "8080:80"
+
+  mailhog:
+    image: mailhog/mailhog
+    logging:
+      driver: 'none'
+    ports:
+      - 1025:1025 #SMTP
+      - 8025:8025 #Boite mail
 
   mailhog:
     image: mailhog/mailhog
