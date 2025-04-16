@@ -1,5 +1,7 @@
 {% extends 'base.html.twig' %}
 
+{% block title %}Connection{% endblock %}
+
 {% block body %}
     <div class="page-container">
         <div class="page-left">
@@ -35,6 +37,7 @@
                 </div>
 
                 <button class="submit-btn" type="submit">Login</button>
+                <p><a href="{{ path('forgotten_password') }}">Forgotten your password?</a></p>
 
                 <p class="form-footer">
                     You don't have an account ?

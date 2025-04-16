@@ -101,7 +101,7 @@ class RegistrationController extends AbstractController
                 return $this->redirectToRoute('app_home'); //TODO
             }
         }
-        $this->addFlash('danger', 'Le token est invalide ou a expiré');
+        $this->addFlash('danger', 'The token is invalid or has expired');
         return $this->redirectToRoute('app_login');
     }
 }
