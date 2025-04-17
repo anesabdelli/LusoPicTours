@@ -18,15 +18,34 @@ class ProfessionalProfile
     #[ORM\JoinColumn(nullable: false)]
     private ?User $userProfile = null;
 
-    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    /*
+     * @Assert\NotBlank(message="Bio is required.")
+     * @Assert\Length(max=500, maxMessage="Bio should not be longer than 500 characters.")
+     */
+    #[ORM\Column(type: Types::TEXT, nullable: false)]
     private ?string $bio = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
+    /**
+     * @Assert\NotBlank(message="Professional Type is required.")
+     */
+    #[ORM\Column(length: 50, nullable: false)]
+    private ?string $professionalType = null;
+
+    /**
+     * @Assert\NotBlank(message="Activity Location is required.")
+     */
+    #[ORM\Column(length: 255, nullable: false)]
     private ?string $activityLocation = null;
 
-    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    /**
+     * @Assert\NotBlank(message="Covered Area is required.")
+     */
+    #[ORM\Column(type: Types::TEXT, nullable: false)]
     private ?string $coveredArea = null;
 
+    /**
+     * @Assert\Url(message="Please provide a valid portfolio URL.")
+     */
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $portfolioUrl = null;
 
@@ -55,6 +74,18 @@ class ProfessionalProfile
     public function setBio(?string $bio): static
     {
         $this->bio = $bio;
+
+        return $this;
+    }
+
+    public function getProfessionalType(): ?string
+    {
+        return $this->professionalType;
+    }
+
+    public function setProfessionalType(?string $professionalType): static
+    {
+        $this->professionalType = $professionalType;
 
         return $this;
     }

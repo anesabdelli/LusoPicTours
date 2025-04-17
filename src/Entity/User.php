@@ -43,9 +43,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $profilePictureUrl = null;
 
-    #[ORM\Column(length: 50, nullable: true)]
-    private ?string $professionalType = null;
-
     #[ORM\Column(length: 20, nullable: true)]
     private ?string $language = null;
 
@@ -57,6 +54,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTimeInterface $registrationDate = null;
+
+
+    #[ORM\OneToOne(targetEntity: ProfessionalProfile::class, mappedBy: 'userProfile')]
+    private ?ProfessionalProfile $professionalProfile = null;
 
     public function __construct()
     {
@@ -186,18 +187,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function getProfessionalType(): ?string
-    {
-        return $this->professionalType;
-    }
-
-    public function setProfessionalType(?string $professionalType): static
-    {
-        $this->professionalType = $professionalType;
-
-        return $this;
-    }
-
     public function getLanguage(): ?string
     {
         return $this->language;
@@ -221,4 +210,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
+
+    public function getProfessionalProfile(): ?ProfessionalProfile
+    {
+        return $this->professionalProfile;
+    }
+
+    public function setProfessionalProfile(?ProfessionalProfile $professionalProfile): self
+    {
+        $this->professionalProfile = $professionalProfile;
+
+        return $this;
+    }
+
 }

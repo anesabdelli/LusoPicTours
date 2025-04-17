@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}My Dashboard{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h2>My Profile</h2>
+
+        <ul>
+            <li><strong>First name:</strong> {{ user.firstName }}</li>
+            <li><strong>Last name:</strong> {{ user.lastName }}</li>
+            <li><strong>Email:</strong> {{ user.email }}</li>
+            {% if user.profilePictureUrl %}
+                <li><strong>Profile Picture:</strong> <img src="{{ user.profilePictureUrl }}" alt="Profile Picture" style="width: 100px; height: 100px;"></li>
+            {% endif %}
+            <li><strong>Language:</strong> {{ user.language }}</li>
+            <li><strong>Registered on:</strong> {{ user.registrationDate|date('Y-m-d') }}</li>
+        </ul>
+
+
+    </div>
+{% endblock %}

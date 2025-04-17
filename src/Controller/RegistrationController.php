@@ -37,8 +37,12 @@ class RegistrationController extends AbstractController
             /** @var string $plainPassword */
             $plainPassword = $form->get('plainPassword')->getData();
 
-            // encode the plain password
+            // encoder le mot de passe
             $user->setPassword($userPasswordHasher->hashPassword($user, $plainPassword));
+
+            // Détection de la langue préférée du navigateur
+            $preferredLanguage = $request->getPreferredLanguage(['en', 'fr', 'en', 'de', 'ar']); // TODO : add other languages
+            $user->setLanguage($preferredLanguage ?? 'en'); // eng comme valeur par defaut
 
             $entityManager->persist($user);
             $entityManager->flush();
