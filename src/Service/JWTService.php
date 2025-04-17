@@ -15,7 +15,7 @@ class JWTService
      * @param int $validity
      * @return string
      */
-    public function generate(array $header, array $payload, string $secret, int $validity = 10800): string
+    public function generate(array $header, array $payload, string $secret, int $validity = 24*3600): string // valide 24h par default // TODO
     {
         if($validity > 0){
             $now = new DateTimeImmutable();
