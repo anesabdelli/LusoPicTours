@@ -43,19 +43,12 @@ class RegistrationController extends AbstractController
             $entityManager->persist($user);
             $entityManager->flush();
 
-            // do anything else you need here, like send an email
-
             // Generer le token
             // Header
-            $header = [
-                'typ' => 'JWT',
-                'alg' => 'HS256'
-            ];
+            $header = [ 'typ' => 'JWT', 'alg' => 'HS256' ];
 
             // Payload
-            $payload = [
-                'user_id' => $user->getId()
-            ];
+            $payload = [ 'user_id' => $user->getId() ];
 
             // Token
             $token = $jwt->generate($header, $payload, $this->getParameter('app.jwtsecret'));
@@ -71,7 +64,7 @@ class RegistrationController extends AbstractController
 
             $this->addFlash('success', 'User registered, please click on the link received to confirm your email address');
 
-            return $security->login($user, UserAuthentication::class, 'main');
+            return $this->redirectToRoute('app_login');
         }
 
         return $this->render('registration/register.html.twig', [
