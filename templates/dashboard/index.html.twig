@@ -17,6 +17,31 @@
             <li><strong>Registered on:</strong> {{ user.registrationDate|date('Y-m-d') }}</li>
         </ul>
 
+        {% if professionalProfile is null %}
+            <div class="mt-3">
+                <a href="{{ path('app_professional_profile_new') }}" class="btn btn-primary">
+                    🚀 Become a Professional
+                </a>
+            </div>
+        {% else %}
+            <h3 class="mt-5">My Professional Information</h3>
+            <ul>
+                <li><strong>Bio:</strong> {{ professionalProfile.bio }}</li>
+                <li><strong>Activity Location:</strong> {{ professionalProfile.activityLocation }}</li>
+                <li><strong>Covered Area:</strong> {{ professionalProfile.coveredArea }}</li>
+                <li><strong>Professional Type:</strong> {{ professionalProfile.professionalType }}</li>
+                <li><strong>Portfolio:</strong>
+                    {% if professionalProfile.portfolioUrl %}
+                        <a href="{{ professionalProfile.portfolioUrl }}" target="_blank">{{ professionalProfile.portfolioUrl }}</a>
+                    {% else %}
+                        Not provided
+                    {% endif %}
+                </li>
+            </ul>
 
+            <div class="mt-3">
+                <a href="{{ path('app_professional_profile_edit') }}" class="btn btn-warning">Edit My Professional Info</a>
+            </div>
+        {% endif %}
     </div>
 {% endblock %}
