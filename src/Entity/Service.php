@@ -5,6 +5,8 @@ namespace App\Entity;
 use App\Repository\ServiceRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+
 
 #[ORM\Entity(repositoryClass: ServiceRepository::class)]
 class Service
@@ -15,32 +17,37 @@ class Service
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message:"Title should not be empty.")]
     private ?string $title = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Assert\Length(max: 1000, maxMessage: 'Description cannot exceed 100 characters.')]
     private ?string $description = null;
 
     #[ORM\Column(length: 100, nullable: true)]
+    #[Assert\Length(max: 100, maxMessage: 'Service type cannot exceed 100 characters')]
     private ?string $serviceType = null;
 
-    #[ORM\ManyToOne]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?ProfessionalProfile $professional = null;
-
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2, nullable: true)]
+    #[Assert\Positive(message: 'Price must be a positive number.')]
     private ?float $price = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $durationMinutes = null;
+    #[Assert\PositiveOrZero(message: 'Duration must be a positive integer.')]
+    private ?int $duration = null;
 
     #[ORM\Column(nullable: true)]
     private ?array $availability = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\length(max: 255, maxMessage: 'Location cannot exceed 255 characters')]
     private ?string $location = null;
 
     #[ORM\Column]
     private ?bool $isApproved = null;
+
+    #[ORM\ManyToOne(inversedBy: 'services')]
+    private ?ProfessionalProfile $professionalProfile = null;
 
     public function getId(): ?int
     {
@@ -83,18 +90,6 @@ class Service
         return $this;
     }
 
-    public function getProfessional(): ?ProfessionalProfile
-    {
-        return $this->professional;
-    }
-
-    public function setProfessional(?ProfessionalProfile $professional): static
-    {
-        $this->professional = $professional;
-
-        return $this;
-    }
-
     public function getPrice(): ?float
     {
         return $this->price;
@@ -107,14 +102,14 @@ class Service
         return $this;
     }
 
-    public function getDurationMinutes(): ?int
+    public function getDuration(): ?int
     {
-        return $this->durationMinutes;
+        return $this->duration;
     }
 
-    public function setDurationMinutes(?int $durationMinutes): static
+    public function setDuration(?int $duration): static
     {
-        $this->durationMinutes = $durationMinutes;
+        $this->duration = $duration;
 
         return $this;
     }
@@ -151,6 +146,18 @@ class Service
     public function setIsApproved(bool $isApproved): static
     {
         $this->isApproved = $isApproved;
+
+        return $this;
+    }
+
+    public function getProfessionalProfile(): ?ProfessionalProfile
+    {
+        return $this->professionalProfile;
+    }
+
+    public function setProfessionalProfile(?ProfessionalProfile $professionalProfile): static
+    {
+        $this->professionalProfile = $professionalProfile;
 
         return $this;
     }

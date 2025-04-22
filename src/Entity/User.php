@@ -56,7 +56,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?\DateTimeInterface $registrationDate = null;
 
 
-    #[ORM\OneToOne(targetEntity: ProfessionalProfile::class, mappedBy: 'userProfile')]
+    #[ORM\OneToOne(targetEntity: ProfessionalProfile::class, mappedBy: 'userProfile',cascade: ['persist', 'remove'])]
     private ?ProfessionalProfile $professionalProfile = null;
 
     public function __construct()

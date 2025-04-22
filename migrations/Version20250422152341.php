@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20250417140439 extends AbstractMigration
+final class Version20250422152341 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -51,7 +51,7 @@ final class Version20250417140439 extends AbstractMigration
             CREATE INDEX IDX_6D28840D3301C60 ON payment (booking_id)
         SQL);
         $this->addSql(<<<'SQL'
-            CREATE TABLE professional_profile (id SERIAL NOT NULL, user_profile_id INT NOT NULL, bio TEXT DEFAULT NULL, professional_type VARCHAR(50) DEFAULT NULL, activity_location VARCHAR(255) DEFAULT NULL, covered_area TEXT DEFAULT NULL, portfolio_url TEXT DEFAULT NULL, PRIMARY KEY(id))
+            CREATE TABLE professional_profile (id SERIAL NOT NULL, user_profile_id INT NOT NULL, bio TEXT NOT NULL, professional_type VARCHAR(50) NOT NULL, activity_location VARCHAR(255) NOT NULL, covered_area TEXT NOT NULL, portfolio_url TEXT DEFAULT NULL, PRIMARY KEY(id))
         SQL);
         $this->addSql(<<<'SQL'
             CREATE UNIQUE INDEX UNIQ_E728A826B9DD454 ON professional_profile (user_profile_id)
@@ -63,10 +63,10 @@ final class Version20250417140439 extends AbstractMigration
             CREATE UNIQUE INDEX UNIQ_794381C63301C60 ON review (booking_id)
         SQL);
         $this->addSql(<<<'SQL'
-            CREATE TABLE service (id SERIAL NOT NULL, professional_id INT NOT NULL, title VARCHAR(255) NOT NULL, description TEXT DEFAULT NULL, service_type VARCHAR(100) DEFAULT NULL, price NUMERIC(10, 2) DEFAULT NULL, duration_minutes INT DEFAULT NULL, availability JSON DEFAULT NULL, location VARCHAR(255) DEFAULT NULL, is_approved BOOLEAN NOT NULL, PRIMARY KEY(id))
+            CREATE TABLE service (id SERIAL NOT NULL, professional_profile_id INT DEFAULT NULL, title VARCHAR(255) NOT NULL, description TEXT DEFAULT NULL, service_type VARCHAR(100) DEFAULT NULL, price NUMERIC(10, 2) DEFAULT NULL, duration INT DEFAULT NULL, availability JSON DEFAULT NULL, location VARCHAR(255) DEFAULT NULL, is_approved BOOLEAN NOT NULL, PRIMARY KEY(id))
         SQL);
         $this->addSql(<<<'SQL'
-            CREATE INDEX IDX_E19D9AD2DB77003 ON service (professional_id)
+            CREATE INDEX IDX_E19D9AD2FB976A01 ON service (professional_profile_id)
         SQL);
         $this->addSql(<<<'SQL'
             CREATE TABLE service_image (id SERIAL NOT NULL, service_id INT NOT NULL, image_url TEXT NOT NULL, PRIMARY KEY(id))
@@ -140,7 +140,7 @@ final class Version20250417140439 extends AbstractMigration
             ALTER TABLE review ADD CONSTRAINT FK_794381C63301C60 FOREIGN KEY (booking_id) REFERENCES booking (id) NOT DEFERRABLE INITIALLY IMMEDIATE
         SQL);
         $this->addSql(<<<'SQL'
-            ALTER TABLE service ADD CONSTRAINT FK_E19D9AD2DB77003 FOREIGN KEY (professional_id) REFERENCES professional_profile (id) NOT DEFERRABLE INITIALLY IMMEDIATE
+            ALTER TABLE service ADD CONSTRAINT FK_E19D9AD2FB976A01 FOREIGN KEY (professional_profile_id) REFERENCES professional_profile (id) NOT DEFERRABLE INITIALLY IMMEDIATE
         SQL);
         $this->addSql(<<<'SQL'
             ALTER TABLE service_image ADD CONSTRAINT FK_6C4FE9B8ED5CA9E6 FOREIGN KEY (service_id) REFERENCES service (id) NOT DEFERRABLE INITIALLY IMMEDIATE
@@ -178,7 +178,7 @@ final class Version20250417140439 extends AbstractMigration
             ALTER TABLE review DROP CONSTRAINT FK_794381C63301C60
         SQL);
         $this->addSql(<<<'SQL'
-            ALTER TABLE service DROP CONSTRAINT FK_E19D9AD2DB77003
+            ALTER TABLE service DROP CONSTRAINT FK_E19D9AD2FB976A01
         SQL);
         $this->addSql(<<<'SQL'
             ALTER TABLE service_image DROP CONSTRAINT FK_6C4FE9B8ED5CA9E6

@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\ProfessionalProfileRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -14,7 +16,7 @@ class ProfessionalProfile
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\OneToOne(cascade: ['persist', 'remove'])]
+    #[ORM\OneToOne(cascade: ['persist'])]
     #[ORM\JoinColumn(nullable: false)]
     private ?User $userProfile = null;
 
@@ -48,6 +50,17 @@ class ProfessionalProfile
      */
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $portfolioUrl = null;
+
+    /**
+     * @var Collection<int, Service>
+     */
+    #[ORM\OneToMany(targetEntity: Service::class, mappedBy: 'professionalProfile')]
+    private Collection $services;
+
+    public function __construct()
+    {
+        $this->services = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -122,6 +135,36 @@ class ProfessionalProfile
     public function setPortfolioUrl(?string $portfolioUrl): static
     {
         $this->portfolioUrl = $portfolioUrl;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Service>
+     */
+    public function getServices(): Collection
+    {
+        return $this->services;
+    }
+
+    public function addService(Service $service): static
+    {
+        if (!$this->services->contains($service)) {
+            $this->services->add($service);
+            $service->setProfessionalProfile($this);
+        }
+
+        return $this;
+    }
+
+    public function removeService(Service $service): static
+    {
+        if ($this->services->removeElement($service)) {
+            // set the owning side to null (unless already changed)
+            if ($service->getProfessionalProfile() === $this) {
+                $service->setProfessionalProfile(null);
+            }
+        }
 
         return $this;
     }

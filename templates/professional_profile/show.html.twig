@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Your Professional Profile{% endblock %}
+
+{% block body %}
+    <h1>Your Professional Profile</h1>
+
+    <table class="table">
+        <tbody>
+        <tr><th>Bio</th><td>{{ professional_profile.bio }}</td></tr>
+        <tr><th>Activity Location</th><td>{{ professional_profile.activityLocation }}</td></tr>
+        <tr><th>Covered Area</th><td>{{ professional_profile.coveredArea }}</td></tr>
+        <tr><th>Portfolio Url</th><td>{{ professional_profile.portfolioUrl }}</td></tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_professional_profile_edit') }}">Edit</a>
+
+    {{ include('professional_profile/_delete_form.html.twig') }}
+{% endblock %}
