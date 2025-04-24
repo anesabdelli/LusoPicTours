@@ -13,7 +13,9 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
+// TODO : gestion des roles
 ##[IsGranted('ROLE_PRO')]
+#[IsGranted('ROLE_USER')]
 #[Route('/service')]
 final class ServiceController extends AbstractController{
     #[Route(name: 'app_service_index', methods: ['GET'])]

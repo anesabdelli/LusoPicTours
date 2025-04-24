@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}My Bookings{% endblock %}
+
+{% block body %}
+    <h1>My Bookings</h1>
+
+    {% if bookings is empty %}
+        <p>You have no bookings yet.</p>
+    {% else %}
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Date</th>
+                <th>Service</th>
+                <th>Status</th>
+                <th>People</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.bookingDate|date('Y-m-d H:i') }}</td>
+                    <td>{{ booking.service.title }}</td>
+                    <td>{{ booking.status }}</td>
+                    <td>{{ booking.numberOfPeople ?: '-' }}</td>
+                    <td>
+                        <a href="{{ path('app_booking_show', {'id': booking.id}) }}" class="btn btn-sm btn-primary">View</a>
+                        {% if booking.status == 'en attente' %}
+                            <a href="{{ path('app_booking_edit', {'id': booking.id}) }}" class="btn btn-sm btn-secondary">Edit</a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    <a href="{{ path('app_booking_new', {'serviceId': 1}) }}" class="btn btn-success">
+        Book a Service
+    </a>
+{% endblock %}

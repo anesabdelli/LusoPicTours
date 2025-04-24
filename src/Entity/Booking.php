@@ -14,9 +14,6 @@ class Booking
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\ManyToOne(inversedBy: 'bookings')]
-    private ?User $client = null;
-
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: false)]
     private ?Service $service = null;
@@ -25,7 +22,7 @@ class Booking
     private ?\DateTimeInterface $bookingDate = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private ?string $status = null;
+    private ?string $status = 'en attente'; // TODO : change to english 'pending'
 
     #[ORM\Column(nullable: true)]
     private ?int $numberOfPeople = null;
@@ -33,26 +30,19 @@ class Booking
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $clientMessage = null;
 
+    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'bookings')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?User $client = null;
+
     public function __construct()
     {
         $this->bookingDate = new \DateTime();
+        $this->status = 'en attente'; // TODO : change to english 'pending'
     }
 
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getClient(): ?User
-    {
-        return $this->client;
-    }
-
-    public function setClient(?User $client): static
-    {
-        $this->client = $client;
-
-        return $this;
     }
 
     public function getService(): ?Service
@@ -111,6 +101,18 @@ class Booking
     public function setClientMessage(?string $clientMessage): static
     {
         $this->clientMessage = $clientMessage;
+
+        return $this;
+    }
+
+    public function getClient(): ?User
+    {
+        return $this->client;
+    }
+
+    public function setClient(?User $client): self
+    {
+        $this->client = $client;
 
         return $this;
     }

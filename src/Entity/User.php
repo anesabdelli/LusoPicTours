@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\UserRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
@@ -29,7 +31,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?bool $isVerified = false;
 
     /**
-     * @var string The hashed password
+     * @var ?string The hashed password
      */
     #[ORM\Column]
     private ?string $password = null;
@@ -59,10 +61,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToOne(targetEntity: ProfessionalProfile::class, mappedBy: 'userProfile',cascade: ['persist', 'remove'])]
     private ?ProfessionalProfile $professionalProfile = null;
 
+    #[ORM\OneToMany(targetEntity: Booking::class, mappedBy: 'client',cascade: ['persist', 'remove'])]
+    private Collection $bookings;
+
     public function __construct()
     {
         $this->registrationDate =
             new \DateTime();
+
+        $this->bookings = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -219,6 +226,35 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setProfessionalProfile(?ProfessionalProfile $professionalProfile): self
     {
         $this->professionalProfile = $professionalProfile;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Booking>
+     */
+    public function getBookings(): Collection
+    {
+        return $this->bookings;
+    }
+
+    public function addBooking(Booking $booking): self
+    {
+        if (!$this->bookings->contains($booking)) {
+            $this->bookings[] = $booking;
+            $booking->setClient($this);
+        }
+
+        return $this;
+    }
+
+    public function removeBooking(Booking $booking): self
+    {
+        if ($this->bookings->removeElement($booking)) {
+            if ($booking->getClient() === $this) {
+                $booking->setClient(null);
+            }
+        }
 
         return $this;
     }
