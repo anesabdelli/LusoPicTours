@@ -4,7 +4,7 @@ namespace App\Controller;
 
 use App\Entity\ProfessionalProfile;
 use App\Entity\User;
-use App\Form\ProfessionalProfileType;
+use App\Form\ProfessionalProfileFormType;
 use App\Repository\ProfessionalProfileRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -32,7 +32,7 @@ final class ProfessionalProfileController extends AbstractController
         $professionalProfile = new ProfessionalProfile();
         $professionalProfile->setUserProfile($user);
 
-        $form = $this->createForm(ProfessionalProfileType::class, $professionalProfile);
+        $form = $this->createForm(ProfessionalProfileFormType::class, $professionalProfile);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -44,7 +44,7 @@ final class ProfessionalProfileController extends AbstractController
         }
 
         return $this->render('professional_profile/new.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form
         ]);
     }
 
@@ -60,7 +60,7 @@ final class ProfessionalProfileController extends AbstractController
             return $this->redirectToRoute('app_dashboard');
         }
 
-        $form = $this->createForm(ProfessionalProfileType::class, $professionalProfile);
+        $form = $this->createForm(ProfessionalProfileFormType::class, $professionalProfile);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -72,7 +72,7 @@ final class ProfessionalProfileController extends AbstractController
 
         return $this->render('professional_profile/edit.html.twig', [
             'professional_profile' => $professionalProfile,
-            'form' => $form->createView(),
+            'form' => $form
         ]);
     }
 

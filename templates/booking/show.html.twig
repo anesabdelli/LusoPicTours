@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Booking Details{% endblock %}
+
+{% block body %}
+    <h1>Détails de ma réservation</h1>
+
+    <table class="table">
+        <tr><th>Service</th>           <td>{{ booking.service.title }}</td></tr>
+        <tr><th>Date de réservation</th><td>{{ booking.bookingDate|date('Y-m-d H:i') }}</td></tr>
+        <tr><th>Statut</th>            <td>{{ booking.status }}</td></tr>
+        <tr><th>Personnes</th>         <td>{{ booking.numberOfPeople ?: '—' }}</td></tr>
+        <tr><th>Message client</th>    <td>{{ booking.clientMessage ?: '—' }}</td></tr>
+    </table>
+
+    <a href="{{ path('app_booking_index') }}" class="btn btn-secondary">Retour à mes réservations</a>
+
+    {% if booking.status == 'en attente' %}
+        <a href="{{ path('app_booking_edit', {'id': booking.id}) }}" class="btn btn-primary">Modifier</a>
+        <form
+                method="post"
+                action="{{ path('app_booking_delete', {'id': booking.id}) }}"
+                style="display:inline"
+                onsubmit="return confirm('Confirmer la suppression ?');"
+        >
+            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ booking.id) }}">
+            <button class="btn btn-danger">Annuler</button>
+        </form>
+    {% endif %}
+{% endblock %}

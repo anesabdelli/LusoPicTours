@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier ma réservation{% endblock %}
+
+{% block body %}
+    <h1>Modifier ma réservation</h1>
+
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button class="btn btn-primary">Sauvegarder</button>
+    {{ form_end(form) }}
+
+    <a href="{{ path('app_booking_show', {'id': booking.id}) }}" class="btn btn-secondary">Annuler</a>
+{% endblock %}
