@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cancel Booking{% endblock %}
+
+{% block body %}
+    <h1>Cancel Booking</h1>
+
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button type="submit">Cancel</button>
+    {{ form_end(form) }}
+
+    <a href="{{ path('app_pro_booking_index') }}">Back to list</a>
+{% endblock %}
