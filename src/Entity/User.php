@@ -182,6 +182,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
+    /**
+     * @return string full name & email of a user
+     */
+    public function getFullIdentifier(): string
+    {
+        return sprintf('%s %s (%s)', $this->getFirstName(), $this->getLastName(), $this->getEmail());
+    }
+
+
     public function getProfilePictureUrl(): ?string
     {
         return $this->profilePictureUrl;

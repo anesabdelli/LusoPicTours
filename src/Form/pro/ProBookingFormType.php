@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Form;
+namespace App\Form\pro;
 
 use App\Entity\Booking;
 use App\Entity\Service;

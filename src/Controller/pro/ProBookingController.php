@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Controller;
+namespace App\Controller\pro;
 
 use App\Entity\Booking;
 use App\Entity\User;
-use App\Form\ProBookingFormType;
+use App\Form\pro\ProBookingFormType;
 use App\Repository\BookingRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
