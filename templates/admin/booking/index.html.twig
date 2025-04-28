@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Booking index{% endblock %}
+
+{% block body %}
+    <h1>Bookings Management</h1>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Booking Date</th>
+            <th>Status</th>
+            <th>People</th>
+            <th>Client Message</th>
+            <th>Service</th>
+            <th>Client</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for booking in pagination %}
+            <tr>
+                <td>{{ booking.id }}</td>
+                <td>{{ booking.bookingDate ? booking.bookingDate|date('Y-m-d H:i') : '' }}</td>
+                <td>
+                    {% if booking.status == 'pending' %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    {% elseif booking.status == 'confirmed' %}
+                        <span class="badge bg-success">Confirmed</span>
+                    {% elseif booking.status == 'cancelled' %}
+                        <span class="badge bg-danger">Cancelled</span>
+                    {% elseif booking.status == 'completed' %}
+                        <span class="badge bg-primary">Completed</span>
+                    {% else %}
+                        <span class="badge bg-secondary">{{ booking.status|capitalize }}</span>
+                    {% endif %}
+                </td>
+                <td>{{ booking.numberOfPeople }}</td>
+                <td>{{ booking.clientMessage }}</td>
+                <td>{{ booking.service.title }}</td>
+                <td>{{ booking.client.fullIdentifier }}</td>
+                <td>
+                    <a href="{{ path('app_admin_booking_show', {'id': booking.id}) }}" class="btn btn-sm btn-outline-primary">Show</a>
+                    <a href="{{ path('app_admin_booking_edit', {'id': booking.id}) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8">No bookings found.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <div class="navigation">
+        {{ knp_pagination_render(pagination) }}
+    </div>
+{% endblock %}

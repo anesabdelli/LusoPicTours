@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Booking #{{ booking.id }}{% endblock %}
+
+{% block body %}
+    <h1>Booking Details</h1>
+
+    <table class="table">
+        <tr>
+            <th>ID</th>
+            <td>{{ booking.id }}</td>
+        </tr>
+        <tr>
+            <th>Booking Date</th>
+            <td>{{ booking.bookingDate ? booking.bookingDate|date('Y-m-d H:i:s') : '—' }}</td>
+        </tr>
+        <tr>
+            <th>Status</th>
+            <td>{{ booking.status }}</td>
+        </tr>
+        <tr>
+            <th>Number of People</th>
+            <td>{{ booking.numberOfPeople }}</td>
+        </tr>
+        <tr>
+            <th>Client Message</th>
+            <td>{{ booking.clientMessage }}</td>
+        </tr>
+        <tr>
+            <th>Service</th>
+            <td>{{ booking.service.title }}</td>
+        </tr>
+        <tr>
+            <th>Client</th>
+            <td>{{ booking.client.fullIdentifier }}</td>
+        </tr>
+    </table>
+
+    <a href="{{ path('app_admin_booking_index') }}">← Back to list</a>
+    <a href="{{ path('app_admin_booking_edit', { id: booking.id }) }}">Edit</a>
+{% endblock %}
