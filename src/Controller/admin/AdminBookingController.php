@@ -60,8 +60,4 @@ final class AdminBookingController extends AbstractController{
             'form' => $form->createView(),
         ]);
     }
-
-
-
-
 }

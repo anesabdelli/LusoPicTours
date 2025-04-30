@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Controller;
+namespace App\Controller\pro;
 
 use App\Entity\Service;
 use App\Entity\User;
-use App\Form\ServiceFormType;
+use App\Form\pro\ProServiceFormType;
 use App\Repository\ServiceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -13,11 +13,9 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-// TODO : gestion des roles
-##[IsGranted('ROLE_PRO')]
 #[IsGranted('ROLE_USER')]
-#[Route('/service')]
-final class ServiceController extends AbstractController{
+#[Route('pro/service')]
+final class ProServiceController extends AbstractController{
     #[Route(name: 'app_service_index', methods: ['GET'])]
     public function index(ServiceRepository $serviceRepository): Response
     {
@@ -28,7 +26,7 @@ final class ServiceController extends AbstractController{
         // recuperer les services lies au prestataire connecte uniquement
         $services = $serviceRepository->findBy(['professionalProfile' => $professionalProfile]);
 
-        return $this->render('service/index.html.twig', [
+        return $this->render('pro/service/index.html.twig', [
             'services' => $services,
         ]);
     }
@@ -36,15 +34,20 @@ final class ServiceController extends AbstractController{
     #[Route('/new', name: 'app_service_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
+        /** @var User $user */
+        $user = $this->getUser();
+        $professionalProfile = $user->getProfessionalProfile();
+
+        if (!$professionalProfile) {
+            throw $this->createAccessDeniedException('Vous devez avoir un profil professionnel pour créer un service.');
+        }
+
         $service = new Service();
-        $form = $this->createForm(ServiceFormType::class, $service);
+        $form = $this->createForm(ProServiceFormType::class, $service);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            /** @var User $user */
-            $user = $this->getUser();
-            $professionalProfile = $user->getProfessionalProfile();
-
+            // ✅ Lier automatiquement le prestataire connecté
             $service->setProfessionalProfile($professionalProfile);
             $service->setIsApproved(false);
 
@@ -54,7 +57,7 @@ final class ServiceController extends AbstractController{
             return $this->redirectToRoute('app_service_index', [], Response::HTTP_SEE_OTHER);
         }
 
-        return $this->render('service/new.html.twig', [
+        return $this->render('pro/service/new.html.twig', [
             'service' => $service,
             'form' => $form,
         ]);
@@ -63,7 +66,7 @@ final class ServiceController extends AbstractController{
     #[Route('/{id}', name: 'app_service_show', methods: ['GET'])]
     public function show(Service $service): Response
     {
-        return $this->render('service/show.html.twig', [
+        return $this->render('pro/service/show.html.twig', [
             'service' => $service,
         ]);
     }
@@ -71,7 +74,7 @@ final class ServiceController extends AbstractController{
     #[Route('/{id}/edit', name: 'app_service_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Service $service, EntityManagerInterface $entityManager): Response
     {
-        $form = $this->createForm(ServiceFormType::class, $service);
+        $form = $this->createForm(ProServiceFormType::class, $service);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -80,7 +83,7 @@ final class ServiceController extends AbstractController{
             return $this->redirectToRoute('app_service_index', [], Response::HTTP_SEE_OTHER);
         }
 
-        return $this->render('service/edit.html.twig', [
+        return $this->render('pro/service/edit.html.twig', [
             'service' => $service,
             'form' => $form,
         ]);

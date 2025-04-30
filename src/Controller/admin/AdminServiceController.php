@@ -1,0 +1,83 @@
+<?php
+
+namespace App\Controller\admin;
+
+use App\Entity\Service;
+use App\Form\admin\AdminServiceFormType;
+use App\Repository\ServiceRepository;
+use Doctrine\ORM\EntityManagerInterface;
+use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
+// TODO : gestion des roles
+// #[IsGranted('ROLE_ADMIN')]
+#[Route('/admin/service')]
+class AdminServiceController extends AbstractController
+{
+    #[Route('/', name: 'admin_service_index')]
+    public function index(Request $request, ServiceRepository $serviceRepository, PaginatorInterface $paginator): Response
+    {
+        $query = $serviceRepository->createQueryBuilder('s')
+            ->orderBy('s.id', 'ASC');
+
+        $pagination = $paginator->paginate(
+            $query,
+            $request->query->getInt('page', 1),
+            10
+        );
+
+        return $this->render('admin/service/index.html.twig', [
+            'services' => $pagination,
+        ]);
+    }
+
+    #[Route('/{id}', name: 'admin_service_show', methods: ['GET'])]
+    public function show(Service $service): Response
+    {
+        return $this->render('admin/service/show.html.twig', compact('service'));
+    }
+
+    #[Route('/{id}/edit', name: 'admin_service_edit')]
+    public function edit(Request $request, Service $service, EntityManagerInterface $em): Response
+    {
+        $form = $this->createForm(AdminServiceFormType::class, $service);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->flush();
+            return $this->redirectToRoute('admin_service_index');
+        }
+
+        return $this->render('admin/service/edit.html.twig', [
+            'form' => $form->createView(),
+            'service' => $service,
+        ]);
+    }
+
+    #[Route('/{id}/delete', name: 'admin_service_delete')]
+    public function delete(Service $service, EntityManagerInterface $em): Response
+    {
+        $em->remove($service);
+        $em->flush();
+        return $this->redirectToRoute('admin_service_index');
+    }
+
+    #[Route('/{id}/toggle-visibility', name: 'admin_service_toggle_visibility')]
+    public function toggleVisibility(Service $service, EntityManagerInterface $em): Response
+    {
+        $service->setIsVisible(!$service->isVisible());
+        $em->flush();
+        return $this->redirectToRoute('admin_service_index');
+    }
+
+    #[Route('/{id}/toggle-approval', name: 'admin_service_toggle_approval')]
+    public function toggleApproval(Service $service, EntityManagerInterface $em): Response
+    {
+        $service->setIsApproved(!$service->isApproved());
+        $em->flush();
+        return $this->redirectToRoute('admin_service_index');
+    }
+}

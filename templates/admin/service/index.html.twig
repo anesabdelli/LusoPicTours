@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+{% block title %}Admin - Services{% endblock %}
+
+{% block body %}
+    <h1>Liste des services</h1>
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Prestataire</th>
+            <th>Titre</th>
+            <th>Type</th>
+            <th>Prix</th>
+            <th>Durée</th>
+            <th>Localisation</th>
+            <th>Visible</th>
+            <th>Approuvé</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for service in services %}
+            <tr>
+                <td>{{ service.id }}</td>
+                <td>
+                    {% if service.professionalProfile %}
+                        {{ service.professionalProfile.userProfile.firstName ~ ' ' ~ service.professionalProfile.userProfile.lastName }}
+                    {% else %}
+                        ❌ Aucun
+                    {% endif %}
+                </td>
+                <td>{{ service.title }}</td>
+                <td>{{ service.serviceType }}</td>
+                <td>{{ service.price }}</td>
+                <td>{{ service.duration }}</td>
+                <td>{{ service.location }}</td>
+                <td>{{ service.isVisible ? '✅' : '❌' }}</td>
+                <td>{{ service.isApproved ? '✅' : '❌' }}</td>
+                <td>
+                    <a href="{{ path('admin_service_show', {id: service.id}) }}">👁️ Voir</a> |
+                    <a href="{{ path('admin_service_edit', {id: service.id}) }}">✏️ Modifier</a> |
+                    <a href="{{ path('admin_service_delete', {id: service.id}) }}"
+                       onclick="return confirm('Confirmer la suppression ?')">🗑️ Supprimer</a> |
+                    <a href="{{ path('admin_service_toggle_visibility', {id: service.id}) }}">
+                        {{ service.isVisible ? '🔒 Masquer' : '👁️ Afficher' }}
+                    </a> |
+                    <a href="{{ path('admin_service_toggle_approval', {id: service.id}) }}">
+                        {{ service.isApproved ? '🚫 Rejeter' : '✅ Approuver' }}
+                    </a>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="9">Aucun service trouvé.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <div class="navigation d-flex justify-content-center mt-4">
+        {{ knp_pagination_render(services) }}
+    </div>
+
+{% endblock %}

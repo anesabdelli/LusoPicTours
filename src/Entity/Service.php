@@ -47,7 +47,12 @@ class Service
     private ?bool $isApproved = null;
 
     #[ORM\ManyToOne(inversedBy: 'services')]
+    #[ORM\JoinColumn(nullable: false)]
     private ?ProfessionalProfile $professionalProfile = null;
+
+    // pour masquer un service pour tous les acteurs (sauf admin)
+    #[ORM\Column(options: ["default" => true])]
+    private ?bool $isVisible = true;
 
     public function getId(): ?int
     {
@@ -159,6 +164,17 @@ class Service
     {
         $this->professionalProfile = $professionalProfile;
 
+        return $this;
+    }
+
+    public function isVisible(): ?bool
+    {
+        return $this->isVisible;
+    }
+
+    public function setIsVisible(bool $isVisible): static
+    {
+        $this->isVisible = $isVisible;
         return $this;
     }
 }

@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+{% block title %}Détails du service{% endblock %}
+
+{% block body %}
+    <h1>Détails du service</h1>
+
+    <ul>
+        <li><strong>ID:</strong> {{ service.id }}</li>
+        <li><strong>Titre:</strong> {{ service.title }}</li>
+        <li><strong>Description:</strong> {{ service.description }}</li>
+        <li><strong>Type:</strong> {{ service.serviceType }}</li>
+        <li><strong>Prix:</strong> {{ service.price }}</li>
+        <li><strong>Durée:</strong> {{ service.duration }}</li>
+        <li><strong>Localisation:</strong> {{ service.location }}</li>
+        <li><strong>Visible:</strong> {{ service.isVisible ? '✅' : '❌' }}</li>
+        <li><strong>Approuvé:</strong> {{ service.isApproved ? '✅' : '❌' }}</li>
+    </ul>
+
+    <a href="{{ path('admin_service_edit', {id: service.id}) }}">✏️ Modifier</a>
+    <a href="{{ path('admin_service_index') }}">↩ Retour</a>
+{% endblock %}
