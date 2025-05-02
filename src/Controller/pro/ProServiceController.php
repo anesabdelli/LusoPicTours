@@ -16,7 +16,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[IsGranted('ROLE_USER')]
 #[Route('pro/service')]
 final class ProServiceController extends AbstractController{
-    #[Route(name: 'app_service_index', methods: ['GET'])]
+    #[Route(name: 'app_pro_service_index', methods: ['GET'])]
     public function index(ServiceRepository $serviceRepository): Response
     {
         /** @var User $user */
@@ -31,7 +31,7 @@ final class ProServiceController extends AbstractController{
         ]);
     }
 
-    #[Route('/new', name: 'app_service_new', methods: ['GET', 'POST'])]
+    #[Route('/new', name: 'app_pro_service_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         /** @var User $user */
@@ -54,7 +54,7 @@ final class ProServiceController extends AbstractController{
             $entityManager->persist($service);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_service_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_pro_service_index', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('pro/service/new.html.twig', [
@@ -71,7 +71,7 @@ final class ProServiceController extends AbstractController{
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'app_service_edit', methods: ['GET', 'POST'])]
+    #[Route('/{id}/edit', name: 'app_pro_service_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Service $service, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(ProServiceFormType::class, $service);
@@ -80,7 +80,7 @@ final class ProServiceController extends AbstractController{
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_service_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_pro_service_index', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('pro/service/edit.html.twig', [
@@ -89,7 +89,7 @@ final class ProServiceController extends AbstractController{
         ]);
     }
 
-    #[Route('/{id}', name: 'app_service_delete', methods: ['POST'])]
+    #[Route('/{id}', name: 'app_pro_service_delete', methods: ['POST'])]
     public function delete(Request $request, Service $service, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$service->getId(), $request->getPayload()->getString('_token'))) {
@@ -97,6 +97,6 @@ final class ProServiceController extends AbstractController{
             $entityManager->flush();
         }
 
-        return $this->redirectToRoute('app_service_index', [], Response::HTTP_SEE_OTHER);
+        return $this->redirectToRoute('app_pro_service_index', [], Response::HTTP_SEE_OTHER);
     }
 }

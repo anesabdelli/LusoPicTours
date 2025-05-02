@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Available Services{% endblock %}
+
+{% block body %}
+    <h1>Available Services</h1>
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Type</th>
+            <th>Prix</th>
+            <th>Durée</th>
+            <th>Localisation</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for service in services %}
+            <tr>
+                <td>{{ service.title }}</td>
+                <td>{{ service.serviceType }}</td>
+                <td>{{ service.price ? service.price ~ '€' : 'N/A' }}</td>
+                <td>{{ service.duration ? service.duration ~ ' min' : 'N/A' }}</td>
+                <td>{{ service.location ?: 'N/A' }}</td>
+                <td>
+                    <a href="{{ path('app_booking_new', {'serviceId': service.id}) }}" class="btn btn-sm btn-primary">Book</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6">Aucun service trouvé.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}
