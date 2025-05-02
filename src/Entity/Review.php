@@ -34,6 +34,9 @@ class Review
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTimeInterface $date = null;
 
+    #[ORM\Column(type: "boolean", options: ["default" => false])]
+    private bool $isApproved = false;
+
     public function __construct()
     {
         $this->date = new \DateTime();
@@ -90,5 +93,21 @@ class Review
         $this->date = $date;
 
         return $this;
+    }
+
+    public function isApproved(): bool
+    {
+        return $this->isApproved;
+    }
+
+    public function setIsApproved(bool $isApproved): static
+    {
+        $this->isApproved = $isApproved;
+        return $this;
+    }
+
+    public function getService(): ?Service
+    {
+        return $this->booking?->getService();
     }
 }
