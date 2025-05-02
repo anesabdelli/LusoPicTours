@@ -34,6 +34,9 @@ class Booking
     #[ORM\JoinColumn(nullable: false)]
     private ?User $client = null;
 
+    #[ORM\OneToOne(targetEntity: Review::class, mappedBy: 'booking', cascade: ['remove'])]
+    private ?Review $review = null;
+
     public function __construct()
     {
         $this->bookingDate = new \DateTime();
@@ -114,6 +117,17 @@ class Booking
     {
         $this->client = $client;
 
+        return $this;
+    }
+
+    public function getReview(): ?Review
+    {
+        return $this->review;
+    }
+
+    public function setReview(?Review $review): self
+    {
+        $this->review = $review;
         return $this;
     }
 
