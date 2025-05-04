@@ -1,3 +1,4 @@
+{# templates/service/show.html.twig #}
 {% extends 'base.html.twig' %}
 
 {% block title %}{{ service.title }}{% endblock %}
@@ -6,12 +7,20 @@
     <h1>{{ service.title }}</h1>
 
     <p><strong>Type:</strong> {{ service.serviceType ?: '—' }}</p>
-    <p><strong>Price:</strong> €{{ service.price }}</p>
-    <p><strong>Duration:</strong> {{ service.duration }} mins</p>
+    <p><strong>Price:</strong> €{{ service.price ?: 'N/A' }}</p>
+    <p><strong>Duration:</strong> {{ service.duration ?: 'N/A' }} mins</p>
     <p><strong>Location:</strong> {{ service.location ?: '—' }}</p>
+    <p><strong>Provider:</strong>
+        {% if service.professionalProfile %}
+            {{ service.professionalProfile.userProfile.firstName }}
+            {{ service.professionalProfile.userProfile.lastName }}
+        {% else %}
+            ❌ Unknown
+        {% endif %}
+    </p>
     <p><strong>Description:</strong></p>
     <p>{{ service.description }}</p>
 
-    <a href="{{ path('app_booking_new', {'serviceId': service.id}) }}" class="btn btn-success">Book this Service</a>
+    <a href="{{ path('app_booking_new', { serviceId: service.id }) }}" class="btn btn-success">Book this Service</a>
     <a href="{{ path('app_service_index') }}" class="btn btn-secondary">Back to list</a>
 {% endblock %}

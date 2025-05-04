@@ -5,7 +5,7 @@
 {% block body %}
     <h1 class="mb-4">Mes Services</h1>
 
-    <a href="{{ path('app_service_new') }}" class="btn btn-success mb-3">➕ Ajouter un service</a>
+    <a href="{{ path('app_pro_service_new') }}" class="btn btn-success mb-3">➕ Ajouter un service</a>
 
     {% if services|length == 0 %}
         <p>Aucun service trouvé.</p>
@@ -38,14 +38,14 @@
                         {% endif %}
                     </td>
                     <td>
-                        <a href="{{ path('app_service_show', {'id': service.id}) }}" class="btn btn-sm btn-primary" title="Voir Service">Voir</a>
-                        <a href="{{ path('app_service_edit', {'id': service.id}) }}" class="btn btn-sm btn-secondary" title="Modifier Service">Modifier</a>
+                        <a href="{{ path('app_pro_service_show', {'id': service.id}) }}" class="btn btn-sm btn-primary" title="Voir Service">Voir</a>
+                        <a href="{{ path('app_pro_service_edit', {'id': service.id}) }}" class="btn btn-sm btn-secondary" title="Modifier Service">Modifier</a>
 
                         {% if is_granted('ROLE_ADMIN') %}
                             {% if not service.isApproved %}
-                                <a href="{{ path('app_service_approve', {'id': service.id}) }}" class="btn btn-sm btn-success" title="Approuver Service">Approuver</a>
+                                <a href="{{ path('app_pro_service_approve', {'id': service.id}) }}" class="btn btn-sm btn-success" title="Approuver Service">Approuver</a>
                             {% else %}
-                                <a href="{{ path('app_service_reject', {'id': service.id}) }}" class="btn btn-sm btn-danger" title="Rejeter Service">Rejeter</a>
+                                <a href="{{ path('app_pro_service_reject', {'id': service.id}) }}" class="btn btn-sm btn-danger" title="Rejeter Service">Rejeter</a>
                             {% endif %}
                         {% endif %}
                     </td>
