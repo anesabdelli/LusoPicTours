@@ -1,3 +1,4 @@
+{# templates/service/index.html.twig #}
 {% extends 'base.html.twig' %}
 
 {% block title %}Available Services{% endblock %}
@@ -8,11 +9,12 @@
     <table border="1" cellpadding="10" cellspacing="0">
         <thead>
         <tr>
-            <th>Titre</th>
+            <th>Title</th>
             <th>Type</th>
-            <th>Prix</th>
-            <th>Durée</th>
-            <th>Localisation</th>
+            <th>Price</th>
+            <th>Duration</th>
+            <th>Location</th>
+            <th>Provider</th>
             <th>Actions</th>
         </tr>
         </thead>
@@ -21,17 +23,29 @@
             <tr>
                 <td>{{ service.title }}</td>
                 <td>{{ service.serviceType }}</td>
-                <td>{{ service.price ? service.price ~ '€' : 'N/A' }}</td>
+                <td>{{ service.price ? service.price ~ ' €' : 'N/A' }}</td>
                 <td>{{ service.duration ? service.duration ~ ' min' : 'N/A' }}</td>
                 <td>{{ service.location ?: 'N/A' }}</td>
                 <td>
-                    <a href="{{ path('app_booking_new', {'serviceId': service.id}) }}" class="btn btn-sm btn-primary">Book</a>
+                    {% if service.professionalProfile %}
+                        {{ service.professionalProfile.userProfile.firstName }}
+                        {{ service.professionalProfile.userProfile.lastName }}
+                    {% else %}
+                        ❌ Unknown
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ path('app_service_show', { id: service.id }) }}" class="btn btn-sm btn-info">View</a>
+                    <a href="{{ path('app_booking_new', { serviceId: service.id }) }}" class="btn btn-sm btn-success">Book</a>
                 </td>
             </tr>
         {% else %}
-            <tr><td colspan="6">Aucun service trouvé.</td></tr>
+            <tr><td colspan="7">No services found.</td></tr>
         {% endfor %}
         </tbody>
     </table>
 
+    <div class="navigation d-flex justify-content-center mt-4">
+        {{ knp_pagination_render(services) }}
+    </div>
 {% endblock %}

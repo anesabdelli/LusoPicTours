@@ -63,7 +63,7 @@ final class ProServiceController extends AbstractController{
         ]);
     }
 
-    #[Route('/{id}', name: 'app_service_show', methods: ['GET'])]
+    #[Route('/{id}', name: 'app_pro_service_show', methods: ['GET'])]
     public function show(Service $service): Response
     {
         return $this->render('pro/service/show.html.twig', [
