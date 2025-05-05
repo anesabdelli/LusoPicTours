@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Leave a Review{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h1 class="mb-3">Leave a Review</h1>
+
+        {{ form_start(form) }}
+        <div class="mb-3">
+            {{ form_label(form.rating) }}
+            <div class="star-rating">
+                {% for i in 1..5 %}
+                    <input type="radio" id="star{{ i }}" name="review_form[rating]" value="{{ i }}"
+                           {% if form.vars.data.rating == i %}checked{% endif %}>
+                    <label for="star{{ i }}">★</label>
+                {% endfor %}
+            </div>
+            {{ form_errors(form.rating) }}
+        </div>
+
+        <div class="mb-3">
+            {{ form_label(form.comment) }}
+            {{ form_widget(form.comment, {'attr': {'class': 'form-control', 'rows': 4}}) }}
+            {{ form_errors(form.comment) }}
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+        {{ form_end(form) }}
+    </div>
+
+    <style>
+        .star-rating {
+            direction: rtl;
+            font-size: 2rem;
+            unicode-bidi: bidi-override;
+        }
+        .star-rating input {
+            display: none;
+        }
+        .star-rating label {
+            color: #ccc;
+            cursor: pointer;
+        }
+        .star-rating input:checked ~ label,
+        .star-rating label:hover,
+        .star-rating label:hover ~ label {
+            color: #f5b301;
+        }
+    </style>
+{% endblock %}
