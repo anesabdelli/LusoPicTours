@@ -29,6 +29,12 @@ class ServiceController extends AbstractController
             10
         );
 
+        if ($request->query->get('from') === 'booking') {
+            $this->addFlash('success', 'Select a service to start your booking.');
+            return $this->redirectToRoute('app_service_index');
+        }
+
+
         return $this->render('service/index.html.twig', [
             'services' => $pagination,
         ]);
