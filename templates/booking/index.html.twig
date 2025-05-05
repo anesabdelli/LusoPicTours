@@ -37,7 +37,7 @@
         </table>
     {% endif %}
 
-    <a href="{{ path('app_booking_new', {'serviceId': 3}) }}" class="btn btn-success">
+    <a href="{{ path('app_service_index', {'from': 'booking'}) }}" class="btn btn-success">
         Book a Service
     </a>
 {% endblock %}
