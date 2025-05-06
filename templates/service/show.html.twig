@@ -1,0 +1,66 @@
+{# templates/service/show.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ service.title }}{% endblock %}
+
+{% block body %}
+    <h1>{{ service.title }}</h1>
+
+    <p><strong>Type:</strong> {{ service.serviceType ?: '—' }}</p>
+    <p><strong>Price:</strong> €{{ service.price ?: 'N/A' }}</p>
+    <p><strong>Duration:</strong> {{ service.duration ?: 'N/A' }} mins</p>
+    <p><strong>Location:</strong> {{ service.location ?: '—' }}</p>
+    <p><strong>Provider:</strong>
+        {% if service.professionalProfile %}
+            {{ service.professionalProfile.userProfile.firstName }}
+            {{ service.professionalProfile.userProfile.lastName }}
+        {% else %}
+            ❌ Unknown
+        {% endif %}
+    </p>
+    <p><strong>Description:</strong></p>
+    <p>{{ service.description }}</p>
+
+    {% if service.averageRating is not null %}
+        <p>
+            <strong>Rating:</strong>
+            {% if service.reviewCount > 0 %}
+                ⭐ {{ service.averageRating|number_format(1) }} / 5 ({{ service.reviewCount }} review{{ service.reviewCount > 1 ? 's' : '' }})
+                —
+                {% if showReviews %}
+                    <a href="{{ path('app_service_show', {'id': service.id}) }}">Hide Reviews</a>
+                {% else %}
+                    <a href="{{ path('app_service_show', {'id': service.id, 'showReviews': 1}) }}">View Reviews</a>
+                {% endif %}
+            {% else %}
+                No reviews yet.
+            {% endif %}
+        </p>
+    {% else %}
+        <p><strong>Rating:</strong> No reviews yet.</p>
+    {% endif %}
+
+    {% if showReviews and reviews|length > 0 %}
+        <h2>Customer Reviews</h2>
+        <ul class="list-group mb-3">
+            {% for review in reviews %}
+                <li class="list-group-item">
+                    <em>by
+                        {% if review.user %}
+                            {{ review.user.getFullName() }}
+                        {% else %}
+                            Unknown
+                        {% endif %}
+                    </em>
+                    <br>
+                    <strong>⭐ {{ review.rating }}</strong>
+                    <p>{{ review.comment }}</p>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <a href="{{ path('app_booking_new', { serviceId: service.id }) }}" class="btn btn-success">Book this Service</a>
+    <a href="{{ path('app_service_index') }}" class="btn btn-secondary">Back to list</a>
+
+{% endblock %}

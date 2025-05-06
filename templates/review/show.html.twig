@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reviews for {{ service.title }}{% endblock %}
+
+{% block body %}
+    <h1>Reviews for {{ service.title }}</h1>
+
+    {% for review in reviews %}
+        <div>
+            <strong>Rating:</strong> {{ review.rating }}/5<br>
+            <strong>Date:</strong> {{ review.date|date('Y-m-d') }}<br>
+            <p>
+                {{ review.comment }}
+                {% if review.isEdited %}
+                    <small><em>(edited)</em></small>
+                {% endif %}
+            </p>
+        </div>
+        <hr>
+    {% else %}
+        <p>No reviews yet.</p>
+    {% endfor %}
+{% endblock %}

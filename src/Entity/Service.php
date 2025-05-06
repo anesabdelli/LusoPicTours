@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\ServiceRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -54,6 +56,13 @@ class Service
     #[ORM\Column(options: ["default" => true])]
     private ?bool $isVisible = true;
 
+    #[ORM\OneToMany(targetEntity: Booking::class, mappedBy: 'service')]
+    private Collection $bookings;
+
+    public function __construct()
+    {
+        $this->bookings = new ArrayCollection();
+    }
     public function getId(): ?int
     {
         return $this->id;
@@ -176,5 +185,32 @@ class Service
     {
         $this->isVisible = $isVisible;
         return $this;
+    }
+
+    public function getBookings(): Collection
+    {
+        return $this->bookings;
+    }
+
+    public function getApprovedReviews(): array
+    {
+        $reviews = [];
+        foreach ($this->getBookings() as $booking) {
+            $review = $booking->getReview();
+            if ($review && $review->isApproved()) {
+                $reviews[] = $review;
+            }
+        }
+        return $reviews;
+    }
+
+    public function getAverageRating(): ?float
+    {
+        $reviews = $this->getApprovedReviews();
+        if (count($reviews) === 0) {
+            return null;
+        }
+        $sum = array_reduce($reviews, fn($carry, $r) => $carry + $r->getRating(), 0);
+        return round($sum / count($reviews), 1);
     }
 }
