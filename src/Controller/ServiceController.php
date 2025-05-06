@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+
 use App\Entity\Service;
 use App\Repository\ServiceRepository;
 use Knp\Component\Pager\PaginatorInterface;
@@ -41,7 +42,6 @@ class ServiceController extends AbstractController
             $service->averageRating = $avg;
             $service->reviewCount = $total;
         }
-
         if ($request->query->get('from') === 'booking') {
             $this->addFlash('success', 'Select a service to start your booking.');
             return $this->redirectToRoute('app_service_index');
@@ -96,5 +96,4 @@ class ServiceController extends AbstractController
             'reviews' => $reviews,
         ]);
     }
-
 }
