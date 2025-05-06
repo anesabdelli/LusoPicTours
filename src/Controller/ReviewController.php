@@ -50,7 +50,9 @@ class ReviewController extends AbstractController
         Request $request,
         EntityManagerInterface $em
     ): Response {
-        $this->denyAccessUnlessGranted('REVIEW_EDIT', $review);
+        if ($review->getUser() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('You are not allowed to edit this review.');
+        }
 
         $form = $this->createForm(ReviewFormType::class, $review);
         $form->handleRequest($request);
@@ -75,11 +77,11 @@ class ReviewController extends AbstractController
         ]);
     }
 
-    #[Route('/reviews/{id}', name: 'app_review_delete', methods: ['DELETE'])]
-    public function delete(Review $review, Request $request, EntityManagerInterface $em): Response
+    #[Route('/reviews/{id}', name: 'app_review_delete', methods: ['POST'])]
+    public function delete(Request $request, Review $review, EntityManagerInterface $em): Response
     {
-        if ($review->getUser() !== $this->getUser()) {
-            throw $this->createAccessDeniedException('Unauthorized.');
+        if ($this->getUser() !== $review->getUser()) {
+            throw $this->createAccessDeniedException();
         }
 
         if ($this->isCsrfTokenValid('delete' . $review->getId(), $request->request->get('_token'))) {

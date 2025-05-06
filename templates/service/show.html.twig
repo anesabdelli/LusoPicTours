@@ -42,11 +42,8 @@
                     {% if review.isEdited %}<em>(edited)</em>{% endif %}
                     {% if review.user == app.user %}
                         <div>
-                            <a href="{{ path('app_review_edit', {'id': review.id, 'redirectService': service.id}) }}" class="btn btn-sm btn-warning">Edit</a>
-                            <form action="{{ path('app_review_delete', {'id': review.id}) }}" method="post">
-                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ review.id) }}">
-                                <button type="submit">Delete</button>
-                            </form>
+                            <a href="{{ path('app_review_edit', {'id': review.id, 'redirectService': service.id}) }}">Edit</a>
+                            {% include 'review/_delete.html.twig' with { review: review } %}
                         </div>
                     {% endif %}
                 </li>
