@@ -26,7 +26,9 @@
                     <td>{{ booking.service.title }}</td>
                     <td>{{ booking.status }}</td>
                     <td>{{ booking.numberOfPeople ?: '-' }}</td>
-                    <td><a href="{{ path('app_booking_show', {'id': booking.id}) }}">View</a></td>
+                    <td>
+                        <a href="{{ path('app_booking_show', {'id': booking.id}) }}">View</a>
+                    </td>
                     <td>
                         {% set review = booking.review %}
                         {% if booking.status == 'confirmed' %}
@@ -40,16 +42,13 @@
                                 {% endif %}
                                 {% if review.user == app.user %}
                                     <a href="{{ path('app_review_edit', {'id': review.id}) }}">Edit</a>
-                                    <form action="{{ path('app_review_delete', {'id': review.id}) }}" method="post">
-                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ review.id) }}">
-                                        <button type="submit">Delete</button>
-                                    </form>
+                                    {% include 'review/_delete.html.twig' with { review: review } %}
                                 {% endif %}
                             {% else %}
                                 <a href="{{ path('app_review_new', {'bookingId': booking.id}) }}">Leave Review</a>
                             {% endif %}
                         {% else %}
-                            Unavailable
+                            Waiting for booking confirmation to enable reviews.
                         {% endif %}
                     </td>
                 </tr>
