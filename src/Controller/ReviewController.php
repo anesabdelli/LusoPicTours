@@ -1,8 +1,8 @@
 <?php
+
 namespace App\Controller;
 
 use App\Entity\Review;
-use App\Entity\Service;
 use App\Form\ReviewFormType;
 use App\Repository\BookingRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -12,30 +12,21 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
+#[IsGranted('ROLE_USER')]
 class ReviewController extends AbstractController
 {
     #[Route('/reviews/new/{bookingId}', name: 'app_review_new')]
-    #[IsGranted('ROLE_USER')]
-    public function new(
-        int $bookingId,
-        Request $request,
-        BookingRepository $bookingRepository,
-        EntityManagerInterface $em
-    ): Response {
+    public function new(int $bookingId, Request $request, BookingRepository $bookingRepository, EntityManagerInterface $em): Response
+    {
         $booking = $bookingRepository->find($bookingId);
 
-        if (!$booking || $booking->getClient() !== $this->getUser()) {
+        if (!$booking || $booking->getClient() !== $this->getUser() || $booking->getStatus() !== 'confirmed' || $booking->getReview()) {
             throw $this->createAccessDeniedException('Unauthorized or invalid booking.');
         }
 
-        if ($booking->getStatus() !== 'confirmed' || $booking->getReview()) {
-            $this->addFlash('warning', 'You cannot review this booking.');
-            return $this->redirectToRoute('app_booking_index'); // TODO : ameliorate redirection
-        }
-
-        $review = new Review();
-        $review->setBooking($booking);
-        $review->setUser($this->getUser()); // 👈 Assign the currently logged-in user
+        $review = (new Review())
+            ->setBooking($booking)
+            ->setUser($this->getUser());
 
         $form = $this->createForm(ReviewFormType::class, $review);
         $form->handleRequest($request);
@@ -45,7 +36,7 @@ class ReviewController extends AbstractController
             $em->flush();
 
             $this->addFlash('success', 'Review submitted successfully! It will be visible after moderation.');
-            return $this->redirectToRoute('app_booking_index'); // TODO : ameliorate redirection
+            return $this->redirectToRoute('app_booking_index');
         }
 
         return $this->render('review/new.html.twig', [
@@ -53,26 +44,29 @@ class ReviewController extends AbstractController
         ]);
     }
 
-    // Edit Review
     #[Route('/reviews/{id}/edit', name: 'app_review_edit')]
-    #[IsGranted('ROLE_USER')]
-    public function edit(Review $review, Request $request, EntityManagerInterface $em): Response
-    {
+    public function edit(
+        Review $review,
+        Request $request,
+        EntityManagerInterface $em
+    ): Response {
         $this->denyAccessUnlessGranted('REVIEW_EDIT', $review);
-
-        if ($review->isApproved()) {
-            $this->addFlash('warning', 'Approved reviews cannot be edited.');
-            return $this->redirectToRoute('app_booking_index');
-        }
 
         $form = $this->createForm(ReviewFormType::class, $review);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $review->setIsEdited(true); // <- Mark as edited
+            $review->setIsEdited(true);
+            $review->setIsApproved(false);
             $em->flush();
 
-            $this->addFlash('success', 'Review updated!');
+            $this->addFlash('success', 'Review updated and sent for moderation.');
+
+            $serviceId = $request->query->get('redirectService');
+            if ($serviceId) {
+                return $this->redirectToRoute('app_service_show', ['id' => $serviceId, 'showReviews' => 1]);
+            }
+
             return $this->redirectToRoute('app_booking_index');
         }
 
@@ -81,14 +75,11 @@ class ReviewController extends AbstractController
         ]);
     }
 
-
-    // Delete Review
     #[Route('/reviews/{id}', name: 'app_review_delete', methods: ['DELETE'])]
-    #[IsGranted('ROLE_USER')]
-    public function delete(Review $review, EntityManagerInterface $em, Request $request): Response
+    public function delete(Review $review, Request $request, EntityManagerInterface $em): Response
     {
-        if ($this->getUser() !== $review->getUser()) {
-            throw $this->createAccessDeniedException();
+        if ($review->getUser() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('Unauthorized.');
         }
 
         if ($this->isCsrfTokenValid('delete' . $review->getId(), $request->request->get('_token'))) {
@@ -99,8 +90,4 @@ class ReviewController extends AbstractController
 
         return $this->redirectToRoute('app_booking_index');
     }
-
-
-
 }
-

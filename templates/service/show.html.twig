@@ -1,4 +1,3 @@
-{# templates/service/show.html.twig #}
 {% extends 'base.html.twig' %}
 
 {% block title %}{{ service.title }}{% endblock %}
@@ -12,55 +11,49 @@
     <p><strong>Location:</strong> {{ service.location ?: '—' }}</p>
     <p><strong>Provider:</strong>
         {% if service.professionalProfile %}
-            {{ service.professionalProfile.userProfile.firstName }}
-            {{ service.professionalProfile.userProfile.lastName }}
+            {{ service.professionalProfile.userProfile.firstName }} {{ service.professionalProfile.userProfile.lastName }}
         {% else %}
-            ❌ Unknown
+            Unknown
         {% endif %}
     </p>
-    <p><strong>Description:</strong></p>
-    <p>{{ service.description }}</p>
+    <p><strong>Description:</strong> {{ service.description }}</p>
 
     {% if service.averageRating is not null %}
         <p>
             <strong>Rating:</strong>
-            {% if service.reviewCount > 0 %}
-                ⭐ {{ service.averageRating|number_format(1) }} / 5 ({{ service.reviewCount }} review{{ service.reviewCount > 1 ? 's' : '' }})
-                —
-                {% if showReviews %}
-                    <a href="{{ path('app_service_show', {'id': service.id}) }}">Hide Reviews</a>
-                {% else %}
-                    <a href="{{ path('app_service_show', {'id': service.id, 'showReviews': 1}) }}">View Reviews</a>
-                {% endif %}
+            ⭐ {{ service.averageRating|number_format(1) }} / 5 ({{ service.reviewCount }} review{{ service.reviewCount > 1 ? 's' : '' }})
+            —
+            {% if showReviews %}
+                <a href="{{ path('app_service_show', {'id': service.id}) }}">Hide Reviews</a>
             {% else %}
-                No reviews yet.
+                <a href="{{ path('app_service_show', {'id': service.id, 'showReviews': 1}) }}">View Reviews</a>
             {% endif %}
         </p>
-    {% else %}
-        <p><strong>Rating:</strong> No reviews yet.</p>
     {% endif %}
 
     {% if showReviews and reviews|length > 0 %}
         <h2>Customer Reviews</h2>
-        <ul class="list-group mb-3">
+        <ul>
             {% for review in reviews %}
-                <li class="list-group-item">
-                    <em>by
-                        {% if review.user %}
-                            {{ review.user.getFullName() }}
-                        {% else %}
-                            Unknown
-                        {% endif %}
-                    </em>
-                    <br>
-                    <strong>⭐ {{ review.rating }}</strong>
+                <li>
+                    <strong>⭐ {{ review.rating }}</strong> — <em>{{ review.user ? review.user.getFullName() : 'Unknown' }}</em>
                     <p>{{ review.comment }}</p>
+                    <small>Published: {{ review.date|date('Y-m-d H:i') }}</small>
+                    {% if review.isEdited %}<em>(edited)</em>{% endif %}
+                    {% if review.user == app.user %}
+                        <div>
+                            <a href="{{ path('app_review_edit', {'id': review.id, 'redirectService': service.id}) }}" class="btn btn-sm btn-warning">Edit</a>
+                            <form action="{{ path('app_review_delete', {'id': review.id}) }}" method="post">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ review.id) }}">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </div>
+                    {% endif %}
                 </li>
             {% endfor %}
         </ul>
     {% endif %}
 
-    <a href="{{ path('app_booking_new', { serviceId: service.id }) }}" class="btn btn-success">Book this Service</a>
-    <a href="{{ path('app_service_index') }}" class="btn btn-secondary">Back to list</a>
-    
+    <a href="{{ path('app_booking_new', { serviceId: service.id }) }}">Book this Service</a>
+    <a href="{{ path('app_service_index') }}">Back</a>
 {% endblock %}

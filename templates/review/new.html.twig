@@ -3,31 +3,11 @@
 {% block title %}Leave a Review{% endblock %}
 
 {% block body %}
-    <div class="container mt-4">
-        <h1 class="mb-3">Leave a Review</h1>
-
-        {{ form_start(form) }}
-
-        {# Star Rating using Symfony form_widget to ensure proper handling #}
-        <div class="mb-3">
-            {{ form_label(form.rating) }}
-            <div class="d-flex gap-2">
-                {{ form_widget(form.rating, {
-                    'attr': {'class': 'form-check-input'}
-                }) }}
-            </div>
-            {{ form_errors(form.rating) }}
-        </div>
-
-        {# Comment Section #}
-        <div class="mb-3">
-            {{ form_label(form.comment) }}
-            {{ form_widget(form.comment, {'attr': {'class': 'form-control', 'rows': 4}}) }}
-            {{ form_errors(form.comment) }}
-        </div>
-
-        <button type="submit" class="btn btn-primary">Submit</button>
-
-        {{ form_end(form) }}
-    </div>
+    <h1>Leave a Review</h1>
+    {{ form_start(form) }}
+    {{ form_row(form.rating) }}
+    {{ form_row(form.comment) }}
+    <button type="submit">Submit</button>
+    {{ form_end(form) }}
+    <a href="{{ path('app_booking_index') }}">Back</a>
 {% endblock %}
