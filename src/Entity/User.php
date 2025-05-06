@@ -57,12 +57,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTimeInterface $registrationDate = null;
 
-
     #[ORM\OneToOne(targetEntity: ProfessionalProfile::class, mappedBy: 'userProfile',cascade: ['persist', 'remove'])]
     private ?ProfessionalProfile $professionalProfile = null;
 
     #[ORM\OneToMany(targetEntity: Booking::class, mappedBy: 'client',cascade: ['persist', 'remove'])]
     private Collection $bookings;
+
+    #[ORM\OneToMany(mappedBy: 'user', targetEntity: Review::class)]
+    private $reviews;
 
     public function __construct()
     {
@@ -190,6 +192,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return sprintf('%s %s (%s)', $this->getFirstName(), $this->getLastName(), $this->getEmail());
     }
 
+    /**
+     * @return string full name of a user
+     */
+    public function getFullName(): string
+    {
+        return $this->firstName . ' ' . $this->lastName;
+    }
+
 
     public function getProfilePictureUrl(): ?string
     {
@@ -264,6 +274,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
                 $booking->setClient(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getReviews()
+    {
+        return $this->reviews;
+    }
+
+    public function setReviews($reviews): self
+    {
+        $this->reviews = $reviews;
 
         return $this;
     }

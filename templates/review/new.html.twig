@@ -7,18 +7,19 @@
         <h1 class="mb-3">Leave a Review</h1>
 
         {{ form_start(form) }}
+
+        {# Star Rating using Symfony form_widget to ensure proper handling #}
         <div class="mb-3">
             {{ form_label(form.rating) }}
-            <div class="star-rating">
-                {% for i in 1..5 %}
-                    <input type="radio" id="star{{ i }}" name="review_form[rating]" value="{{ i }}"
-                           {% if form.vars.data.rating == i %}checked{% endif %}>
-                    <label for="star{{ i }}">★</label>
-                {% endfor %}
+            <div class="d-flex gap-2">
+                {{ form_widget(form.rating, {
+                    'attr': {'class': 'form-check-input'}
+                }) }}
             </div>
             {{ form_errors(form.rating) }}
         </div>
 
+        {# Comment Section #}
         <div class="mb-3">
             {{ form_label(form.comment) }}
             {{ form_widget(form.comment, {'attr': {'class': 'form-control', 'rows': 4}}) }}
@@ -26,26 +27,7 @@
         </div>
 
         <button type="submit" class="btn btn-primary">Submit</button>
+
         {{ form_end(form) }}
     </div>
-
-    <style>
-        .star-rating {
-            direction: rtl;
-            font-size: 2rem;
-            unicode-bidi: bidi-override;
-        }
-        .star-rating input {
-            display: none;
-        }
-        .star-rating label {
-            color: #ccc;
-            cursor: pointer;
-        }
-        .star-rating input:checked ~ label,
-        .star-rating label:hover,
-        .star-rating label:hover ~ label {
-            color: #f5b301;
-        }
-    </style>
 {% endblock %}

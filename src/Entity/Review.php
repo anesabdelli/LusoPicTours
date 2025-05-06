@@ -37,6 +37,14 @@ class Review
     #[ORM\Column(type: "boolean", options: ["default" => false])]
     private bool $isApproved = false;
 
+    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'reviews')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?User $user = null;
+
+    #[ORM\Column(type: 'boolean')]
+    private bool $isEdited = false;
+
+
     public function __construct()
     {
         $this->date = new \DateTime();
@@ -109,5 +117,28 @@ class Review
     public function getService(): ?Service
     {
         return $this->booking?->getService();
+    }
+
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+
+    public function setUser(?User $user): self
+    {
+        $this->user = $user;
+
+        return $this;
+    }
+
+    public function isEdited(): bool
+    {
+        return $this->isEdited;
+    }
+
+    public function setIsEdited(bool $isEdited): static
+    {
+        $this->isEdited = $isEdited;
+        return $this;
     }
 }
