@@ -63,8 +63,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Booking::class, mappedBy: 'client',cascade: ['persist', 'remove'])]
     private Collection $bookings;
 
-    #[ORM\OneToMany(mappedBy: 'user', targetEntity: Review::class)]
-    private $reviews;
+    #[ORM\OneToMany(targetEntity: Review::class, mappedBy: 'user', orphanRemoval: true)]
+    private Collection $reviews;
 
     public function __construct()
     {
@@ -72,6 +72,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             new \DateTime();
 
         $this->bookings = new ArrayCollection();
+        $this->reviews = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -278,14 +279,29 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function getReviews()
+    public function getReviews(): Collection
     {
         return $this->reviews;
     }
 
-    public function setReviews($reviews): self
+    public function addReview(Review $review): self
     {
-        $this->reviews = $reviews;
+        if (!$this->reviews->contains($review)) {
+            $this->reviews[] = $review;
+            $review->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeReview(Review $review): self
+    {
+        if ($this->reviews->removeElement($review)) {
+            // set the owning side to null (unless already changed)
+            if ($review->getUser() === $this) {
+                $review->setUser(null);
+            }
+        }
 
         return $this;
     }

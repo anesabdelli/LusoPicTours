@@ -42,7 +42,12 @@
         </tr>
         <tr>
             <th>État</th>
-            <td>{{ review.isApproved ? '✅ Approuvé' : '❌ Non approuvé' }}</td>
+            <td>
+                {{ review.isApproved ? '✅ Approuvé' : '❌ Non approuvé' }}
+                {% if not review.isApproved %}
+                    <br><a href="{{ path('admin_review_approve', {id: review.id}) }}" class="btn btn-success">✅ Approuver</a>
+                {% endif %}
+            </td>
         </tr>
         <tr>
             <th>Modifié ?</th>
