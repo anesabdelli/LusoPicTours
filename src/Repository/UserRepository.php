@@ -33,6 +33,29 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $this->getEntityManager()->flush();
     }
 
+    public function findByRole(string $role): array
+    {
+        $conn = $this->getEntityManager()->getConnection();
+
+        $sql = '
+        SELECT * FROM "user"
+        WHERE roles::text LIKE :role
+    ';
+
+        $stmt = $conn->prepare($sql);
+        $stmt->bindValue('role', '%"' . $role . '"%');
+        $resultSet = $stmt->executeQuery();
+
+        $users = $resultSet->fetchAllAssociative();
+
+        // Optionally hydrate as entities
+        return $this->getEntityManager()
+            ->getRepository(User::class)
+            ->findBy(['id' => array_column($users, 'id')]);
+    }
+
+
+
 //    /**
 //     * @return User[] Returns an array of User objects
 //     */
