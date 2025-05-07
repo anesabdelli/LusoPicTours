@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+{% block title %}Admin - Avis{% endblock %}
+
+{% block body %}
+    <h1>Modération des avis</h1>
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Auteur</th>
+            <th>Service</th>
+            <th>Note</th>
+            <th>Commentaire</th>
+            <th>Date</th>
+            <th>Statut</th>
+            <th>Details</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for review in reviews %}
+            <tr>
+                <td>{{ review.id }}</td>
+                <td>{{ review.user.firstName }} {{ review.user.lastName }}</td>
+                <td>
+                    {% if review.service %}
+                        {{ review.service.title }}
+                    {% else %}
+                        ❌
+                    {% endif %}
+                </td>
+                <td>{{ review.rating }}/5</td>
+                <td>{{ review.comment|e }}</td>
+                <td>{{ review.date|date('d/m/Y H:i') }}</td>
+                <td>
+                    {{ review.isApproved ? '✅ Approuvé' : '🚫 En attente' }}
+                    {% if review.isEdited %}<br><small>(modifié)</small>{% endif %}
+                </td>
+                <td>
+                    <a href="{{ path('admin_review_show', {id: review.id}) }}">👁️ Voir</a>
+                </td>
+                <td>
+                    {% if not review.isApproved %}
+                        <a href="{{ path('admin_review_approve', {id: review.id}) }}">✅ Approuver</a> |
+                    {% else %}
+                        <a href="{{ path('admin_review_reject', {id: review.id}) }}">🚫 Rejeter</a> |
+                    {% endif %}
+                    <a href="{{ path('admin_review_delete', {id: review.id}) }}"
+                       onclick="return confirm('Supprimer cet avis ?')">🗑️ Supprimer</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="8">Aucun avis trouvé.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="navigation d-flex justify-content-center mt-4">
+        {{ knp_pagination_render(reviews) }}
+    </div>
+{% endblock %}
