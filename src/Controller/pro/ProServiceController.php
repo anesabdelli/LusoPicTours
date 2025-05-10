@@ -1,11 +1,15 @@
 <?php
 
+// src/Controller/pro/ProServiceController.php
+
 namespace App\Controller\pro;
 
 use App\Entity\Service;
 use App\Entity\User;
 use App\Form\pro\ProServiceFormType;
 use App\Repository\ServiceRepository;
+use App\Repository\UserRepository;
+use App\Service\SendEmailService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -15,7 +19,8 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[IsGranted('ROLE_USER')]
 #[Route('pro/service')]
-final class ProServiceController extends AbstractController{
+final class ProServiceController extends AbstractController
+{
     #[Route(name: 'app_pro_service_index', methods: ['GET'])]
     public function index(ServiceRepository $serviceRepository): Response
     {
@@ -23,7 +28,6 @@ final class ProServiceController extends AbstractController{
         $user = $this->getUser();
         $professionalProfile = $user->getProfessionalProfile();
 
-        // recuperer les services lies au prestataire connecte uniquement
         $services = $serviceRepository->findBy(['professionalProfile' => $professionalProfile]);
 
         return $this->render('pro/service/index.html.twig', [
@@ -32,8 +36,12 @@ final class ProServiceController extends AbstractController{
     }
 
     #[Route('/new', name: 'app_pro_service_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
-    {
+    public function new(
+        Request $request,
+        EntityManagerInterface $entityManager,
+        UserRepository $userRepository,
+        SendEmailService $sendEmailService
+    ): Response {
         /** @var User $user */
         $user = $this->getUser();
         $professionalProfile = $user->getProfessionalProfile();
@@ -47,14 +55,28 @@ final class ProServiceController extends AbstractController{
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            // ✅ Lier automatiquement le prestataire connecté
             $service->setProfessionalProfile($professionalProfile);
             $service->setIsApproved(false);
 
             $entityManager->persist($service);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_pro_service_index', [], Response::HTTP_SEE_OTHER);
+            // 🔔 Notify all admins
+            $admins = $userRepository->findByRole('ROLE_ADMIN');
+            foreach ($admins as $admin) {
+                $sendEmailService->send(
+                    'no-reply@lusopictours.com',
+                    $admin->getEmail(),
+                    '🆕 Nouveau service à valider',
+                    'service_notification',
+                    [
+                        'service' => $service,
+                        'professional' => $professionalProfile,
+                    ]
+                );
+            }
+
+            return $this->redirectToRoute('app_pro_service_index');
         }
 
         return $this->render('pro/service/new.html.twig', [
@@ -80,7 +102,7 @@ final class ProServiceController extends AbstractController{
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_pro_service_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_pro_service_index');
         }
 
         return $this->render('pro/service/edit.html.twig', [
@@ -92,11 +114,11 @@ final class ProServiceController extends AbstractController{
     #[Route('/{id}', name: 'app_pro_service_delete', methods: ['POST'])]
     public function delete(Request $request, Service $service, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$service->getId(), $request->getPayload()->getString('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $service->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($service);
             $entityManager->flush();
         }
 
-        return $this->redirectToRoute('app_pro_service_index', [], Response::HTTP_SEE_OTHER);
+        return $this->redirectToRoute('app_pro_service_index');
     }
 }

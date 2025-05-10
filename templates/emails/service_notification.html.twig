@@ -1,0 +1,19 @@
+<h2>Service Créé – Nouvelle Action Requise</h2>
+
+<ul>
+    <li><strong>Titre du service:</strong> {{ service.title }}</li>
+    <li><strong>Description:</strong> {{ service.description }}</li>
+    <li><strong>Type:</strong> {{ service.serviceType }}</li>
+    <li><strong>Prix:</strong> {{ service.price }}</li>
+    <li><strong>Durée:</strong> {{ service.duration }}</li>
+    <li><strong>Localisation:</strong> {{ service.location }}</li>
+</ul>
+
+<p>Un nouveau service a été créé et est prêt à être consulté dans l’espace d’administration.</p>
+
+<p>
+    <a href="{{ absolute_url(path('admin_service_show', {'id': service.id})) }}"
+       style="display: inline-block; padding: 10px 20px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">
+        Voir le service
+    </a>
+</p>

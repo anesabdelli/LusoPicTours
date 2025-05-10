@@ -213,4 +213,11 @@ class Service
         $sum = array_reduce($reviews, fn($carry, $r) => $carry + $r->getRating(), 0);
         return round($sum / count($reviews), 1);
     }
+
+    // Get professional profile fullName direcly from service
+    public function getProfessionalFullName(): ?string
+    {
+        return $this->professionalProfile?->getUserProfile()->getFullName();
+    }
+
 }
