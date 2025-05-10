@@ -1,0 +1,14 @@
+{% block body %}
+    <h1>Merci pour votre visite !</h1>
+
+    <p>Bonjour {{ booking.client.fullIdentifier }},</p>
+    <p>Nous espérons que vous avez apprécié votre expérience avec le service "{{ booking.service.title }}".</p>
+    <p><strong>Détails de la réservation :</strong></p>
+    <ul>
+        <li><strong>ID de la réservation:</strong> {{ booking.id }}</li>
+        <li><strong>Date de la réservation:</strong> {{ booking.bookingDate|date('d/m/Y H:i') }}</li>
+    </ul>
+
+    <p>Nous serions ravis d’avoir votre retour ou une évaluation sur votre expérience.</p>
+    <p>Merci encore et à bientôt,<br>L'équipe LusoPicTours</p>
+{% endblock %}

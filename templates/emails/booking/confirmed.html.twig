@@ -1,0 +1,16 @@
+{% block body %}
+    <h1>Votre réservation a été confirmée !</h1>
+
+    <p>Bonjour {{ booking.client.fullIdentifier }},</p>
+    <p>Votre réservation pour le service "{{ booking.service.title }}" a été confirmée.</p>
+    <p><strong>Détails de la réservation :</strong></p>
+    <ul>
+        <li><strong>ID de la réservation:</strong> {{ booking.id }}</li>
+        <li><strong>Date de la réservation:</strong> {{ booking.bookingDate|date('d/m/Y H:i') }}</li>
+        <li><strong>Nombre de personnes:</strong> {{ booking.numberOfPeople }}</li>
+        <li><strong>Message du client:</strong> {{ booking.clientMessage ?: '— Aucun message —' }}</li>
+    </ul>
+
+    <p>Nous vous remercions pour votre confiance et avons hâte de vous accueillir.</p>
+    <p>Cordialement,<br>L'équipe LusoPicTours</p>
+{% endblock %}

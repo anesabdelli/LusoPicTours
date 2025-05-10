@@ -1,0 +1,14 @@
+{% block body %}
+    <h1>Votre réservation a été remboursée</h1>
+
+    <p>Bonjour {{ booking.client.fullIdentifier }},</p>
+    <p>Suite à l'annulation de votre réservation pour le service "{{ booking.service.title }}", un remboursement a été effectué.</p>
+    <p><strong>Détails de la réservation :</strong></p>
+    <ul>
+        <li><strong>ID de la réservation:</strong> {{ booking.id }}</li>
+        <li><strong>Date initiale de la réservation:</strong> {{ booking.bookingDate|date('d/m/Y H:i') }}</li>
+    </ul>
+
+    <p>Le montant dû sera crédité selon les délais habituels de votre mode de paiement.</p>
+    <p>Nous restons à votre disposition pour toute question.<br>Cordialement,<br>L'équipe LusoPicTours</p>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% block body %}
+    <h1>Votre réservation a été annulée</h1>
+
+    <p>Bonjour {{ booking.client.fullIdentifier }},</p>
+    <p>Nous vous informons que votre réservation pour le service "{{ booking.service.title }}" a été annulée.</p>
+    <p><strong>Détails de la réservation :</strong></p>
+    <ul>
+        <li><strong>ID de la réservation:</strong> {{ booking.id }}</li>
+        <li><strong>Date de la réservation:</strong> {{ booking.bookingDate|date('d/m/Y H:i') }}</li>
+        <li><strong>Nombre de personnes:</strong> {{ booking.numberOfPeople }}</li>
+    </ul>
+
+    <p>Nous sommes désolés pour la gêne occasionnée. N'hésitez pas à nous contacter pour toute question.</p>
+    <p>Cordialement,<br>L'équipe LusoPicTours</p>
+{% endblock %}

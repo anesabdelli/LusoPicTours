@@ -5,17 +5,17 @@ namespace App\Controller\admin;
 use App\Entity\Booking;
 use App\Form\admin\AdminBookingFormType;
 use App\Repository\BookingRepository;
+use App\Service\SendEmailService;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/admin/booking')]
-// TODO : #[IsGranted('ROLE_ADMIN')]
-final class AdminBookingController extends AbstractController{
+final class AdminBookingController extends AbstractController
+{
     #[Route(name: 'app_admin_booking_index', methods: ['GET'])]
     public function index(BookingRepository $bookingRepository, PaginatorInterface $paginator, Request $request): Response
     {
@@ -24,8 +24,8 @@ final class AdminBookingController extends AbstractController{
 
         $pagination = $paginator->paginate(
             $query,
-            $request->query->getInt('page', 1), // page actuelle, 1 par défaut
-            10 // 10 résultats par page
+            $request->query->getInt('page', 1),
+            10
         );
 
         return $this->render('admin/booking/index.html.twig', [
@@ -42,16 +42,26 @@ final class AdminBookingController extends AbstractController{
     }
 
     #[Route('/{id}/edit', name: 'app_admin_booking_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Booking $booking, EntityManagerInterface $entityManager): Response
-    {
+    public function edit(
+        Request $request,
+        Booking $booking,
+        EntityManagerInterface $entityManager,
+        SendEmailService $sendEmailService
+    ): Response {
+        $originalStatus = $booking->getStatus();
+
         $form = $this->createForm(AdminBookingFormType::class, $booking);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
-            $this->addFlash('success', 'Booking updated successfully.');
+            $newStatus = $booking->getStatus();
+            if ($newStatus !== $originalStatus) {
+                $this->sendBookingStatusEmail($sendEmailService, $booking);
+            }
 
+            $this->addFlash('success', 'Réservation mise à jour avec succès.');
             return $this->redirectToRoute('app_admin_booking_index');
         }
 
@@ -60,4 +70,54 @@ final class AdminBookingController extends AbstractController{
             'form' => $form->createView(),
         ]);
     }
+
+    #[Route('/{id}/change-status', name: 'app_admin_booking_change_status', methods: ['POST'])]
+    public function changeStatus(
+        Request $request,
+        Booking $booking,
+        EntityManagerInterface $entityManager,
+        SendEmailService $sendEmailService
+    ): Response {
+        if (!$this->isCsrfTokenValid('change_status' . $booking->getId(), $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('Jeton CSRF invalide.');
+        }
+
+        $newStatus = $request->request->get('status');
+
+        if (in_array($newStatus, ['pending', 'confirmed', 'cancelled', 'completed', 'refunded'], true)) {
+            $booking->setStatus($newStatus);
+            $entityManager->flush();
+
+            $this->sendBookingStatusEmail($sendEmailService, $booking);
+            $this->addFlash('success', 'Statut de la réservation mis à jour.');
+        } else {
+            $this->addFlash('error', 'Statut invalide.');
+        }
+
+        return $this->redirectToRoute('app_admin_booking_index');
+    }
+
+    #[Route('/{id}/validate', name: 'app_admin_booking_validate', methods: ['GET'])]
+    public function validate(Booking $booking): Response
+    {
+        return $this->redirectToRoute('app_admin_booking_edit', ['id' => $booking->getId()]);
+    }
+
+    /**
+     * Sends an email to the client using the appropriate template based on the booking status.
+     */
+    private function sendBookingStatusEmail(SendEmailService $sendEmailService, Booking $booking): void
+    {
+        $status = $booking->getStatus();
+        $templatePath = sprintf('booking/%s', $status);
+
+        $sendEmailService->send(
+            'no-reply@lusopictours.com',
+            $booking->getClient()->getEmail(),
+            'Mise à jour de votre réservation',
+            $templatePath,
+            ['booking' => $booking]
+        );
+    }
+
 }

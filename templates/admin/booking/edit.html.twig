@@ -1,16 +1,22 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Booking #{{ booking.id }}{% endblock %}
+{% block title %}Modifier la réservation{% endblock %}
 
 {% block body %}
-    <h1>Edit Booking</h1>
+    <h1>Modifier la réservation</h1>
 
     {{ form_start(form) }}
-    {{ form_widget(form) }}
-
-    <button class="btn btn-primary">Save changes</button>
+    {{ form_row(form.bookingDate) }}
+    {{ form_row(form.status) }}
+    {{ form_row(form.numberOfPeople) }}
+    {{ form_row(form.clientMessage) }}
+    {{ form_row(form.service) }}
+    {{ form_row(form.client) }}
+    <button type="submit">💾 Enregistrer</button>
     {{ form_end(form) }}
 
-    <a href="{{ path('app_admin_booking_show', { id: booking.id }) }}">← Back to details</a>
-    <a href="{{ path('app_admin_booking_index') }}">← Back to list</a>
+    <p>
+        <a href="{{ path('app_admin_booking_show', { id: booking.id }) }}">↩ Retour aux détails</a> |
+        <a href="{{ path('app_admin_booking_index') }}">↩ Retour à la liste</a>
+    </p>
 {% endblock %}
