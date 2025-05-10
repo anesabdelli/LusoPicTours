@@ -5,6 +5,7 @@ namespace App\Controller\admin;
 use App\Entity\Service;
 use App\Form\admin\AdminServiceFormType;
 use App\Repository\ServiceRepository;
+use App\Service\SendEmailService;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -74,10 +75,32 @@ class AdminServiceController extends AbstractController
     }
 
     #[Route('/{id}/toggle-approval', name: 'admin_service_toggle_approval')]
-    public function toggleApproval(Service $service, EntityManagerInterface $em): Response
-    {
-        $service->setIsApproved(!$service->isApproved());
+    public function toggleApproval(
+        Service $service,
+        EntityManagerInterface $em,
+        SendEmailService $sendEmailService
+    ): Response {
+        $wasApproved = $service->isApproved();
+        $service->setIsApproved(!$wasApproved);
         $em->flush();
+
+        if (!$wasApproved && $service->isApproved()) {
+            $professionalProfile = $service->getProfessionalProfile();
+            $user = $professionalProfile?->getUserProfile();
+
+            if ($user && $user->getEmail()) {
+                $sendEmailService->send(
+                    'no-reply@lusopictours.com',
+                    $user->getEmail(),
+                    'Votre service a été approuvé !',
+                    'service/confirmed',
+                    ['service' => $service]
+                );
+            }
+        }
+
         return $this->redirectToRoute('admin_service_index');
     }
+
+
 }
