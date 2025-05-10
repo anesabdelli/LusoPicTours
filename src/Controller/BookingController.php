@@ -7,6 +7,8 @@ use App\Entity\User;
 use App\Form\BookingFormType;
 use App\Repository\BookingRepository;
 use App\Repository\ServiceRepository;
+use App\Repository\UserRepository;
+use App\Service\SendEmailService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -39,6 +41,8 @@ final class BookingController extends AbstractController{
         Request $request,
         EntityManagerInterface $entityManager,
         ServiceRepository $serviceRepository,
+        UserRepository $userRepository,
+        SendEmailService $sendEmailService,
         int $serviceId
     ): Response {
         /** @var User $user */
@@ -48,18 +52,15 @@ final class BookingController extends AbstractController{
             return $this->redirectToRoute('app_login');
         }
 
-        // 1. Charger le service
         $service = $serviceRepository->find($serviceId);
         if (!$service) {
             throw $this->createNotFoundException('Service not found');
         }
 
-        // 2. Préparer la réservation
         $booking = new Booking();
         $booking->setClient($user);
         $booking->setService($service);
 
-        // 3. Construire le formulaire (sans champ service ni client)
         $form = $this->createForm(BookingFormType::class, $booking);
         $form->handleRequest($request);
 
@@ -67,15 +68,27 @@ final class BookingController extends AbstractController{
             $entityManager->persist($booking);
             $entityManager->flush();
 
+            // Notify all admins
+            $admins = $userRepository->findByRole('ROLE_ADMIN');
+            foreach ($admins as $admin) {
+                $sendEmailService->send(
+                    'no-reply@lusopictours.com',
+                    $admin->getEmail(),
+                    'Nouvelle réservation reçue',
+                    'booking_notification',
+                    ['booking' => $booking]
+                );
+            }
+
             return $this->redirectToRoute('app_booking_index');
         }
 
-        // 4. Transmettre service + formulaire à la vue
         return $this->render('booking/new.html.twig', [
             'form'    => $form->createView(),
             'service' => $service,
         ]);
     }
+
 
     #[Route('/{id}', name: 'app_booking_show', methods: ['GET'])]
     public function show(Booking $booking): Response

@@ -1,41 +1,19 @@
-{% extends 'base.html.twig' %}
+<h2>Réservation validée – Modération requise</h2>
 
-{% block title %}Booking #{{ booking.id }}{% endblock %}
+<ul>
+    <li><strong>Service :</strong> {{ booking.service.title }}</li>
+    <li><strong>Utilisateur :</strong> {{ booking.client.fullName }} ({{ booking.client.email }})</li>
+    <li><strong>Date de réservation :</strong> {{ booking.bookingDate|date('d/m/Y H:i') }}</li>
+    <li><strong>Statut :</strong> {{ booking.status|capitalize }}</li>
+    <li><strong>Nombre de personnes :</strong> {{ booking.numberOfPeople }}</li>
+    <li><strong>Message du client :</strong><br>{{ booking.clientMessage ?: '— aucun message —' }}</li>
+</ul>
 
-{% block body %}
-    <h1>Booking Details</h1>
+<p>Veuillez vous rendre dans le panneau d’administration pour approuver ou rejeter cette réservation.</p>
 
-    <table class="table">
-        <tr>
-            <th>ID</th>
-            <td>{{ booking.id }}</td>
-        </tr>
-        <tr>
-            <th>Booking Date</th>
-            <td>{{ booking.bookingDate ? booking.bookingDate|date('Y-m-d H:i:s') : '—' }}</td>
-        </tr>
-        <tr>
-            <th>Status</th>
-            <td>{{ booking.status }}</td>
-        </tr>
-        <tr>
-            <th>Number of People</th>
-            <td>{{ booking.numberOfPeople }}</td>
-        </tr>
-        <tr>
-            <th>Client Message</th>
-            <td>{{ booking.clientMessage }}</td>
-        </tr>
-        <tr>
-            <th>Service</th>
-            <td>{{ booking.service.title }}</td>
-        </tr>
-        <tr>
-            <th>Client</th>
-            <td>{{ booking.client.fullIdentifier }}</td>
-        </tr>
-    </table>
-
-    <a href="{{ path('app_admin_booking_index') }}">← Back to list</a>
-    <a href="{{ path('app_admin_booking_edit', { id: booking.id }) }}">Edit</a>
-{% endblock %}
+<p>
+    <a href="{{ path('app_admin_booking_validate', { id: booking.id }) }}"
+       style="display: inline-block; padding: 10px 20px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">
+        ✅ Valider la réservation
+    </a>
+</p>

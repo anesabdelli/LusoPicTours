@@ -1,0 +1,15 @@
+{% block body %}
+    <h1>Votre réservation est en attente</h1>
+
+    <p>Bonjour {{ booking.client.fullIdentifier }},</p>
+    <p>Votre demande de réservation pour le service "{{ booking.service.title }}" a bien été reçue et est en cours de traitement.</p>
+    <p><strong>Détails de la réservation :</strong></p>
+    <ul>
+        <li><strong>ID de la réservation:</strong> {{ booking.id }}</li>
+        <li><strong>Date de la réservation:</strong> {{ booking.bookingDate|date('d/m/Y H:i') }}</li>
+        <li><strong>Nombre de personnes:</strong> {{ booking.numberOfPeople }}</li>
+    </ul>
+
+    <p>Nous reviendrons vers vous très prochainement avec une confirmation ou des informations complémentaires.</p>
+    <p>Cordialement,<br>L'équipe LusoPicTours</p>
+{% endblock %}
