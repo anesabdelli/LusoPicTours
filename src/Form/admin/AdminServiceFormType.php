@@ -4,6 +4,7 @@ namespace App\Form\admin;
 
 use App\Entity\Service;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
@@ -22,7 +23,15 @@ class AdminServiceFormType extends AbstractType
             ->add('price', NumberType::class, ['required' => false])
             ->add('duration', NumberType::class, ['required' => false])
             ->add('location', TextType::class, ['required' => false])
-            ->add('isApproved', CheckboxType::class, ['required' => false])
+            ->add('isApproved', ChoiceType::class, [
+                'choices' => [
+                    '⏳ En attente' => null,
+                    '✅ Approuvé' => true,
+                    '❌ Refusé' => false,
+                ],
+                'required' => false,
+                'label' => 'Statut',
+            ])
             ->add('isVisible', CheckboxType::class, ['required' => false])
         ;
     }

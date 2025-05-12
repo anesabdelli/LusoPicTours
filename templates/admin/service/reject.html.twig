@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Refuser le service{% endblock %}
+
+{% block body %}
+    <h1>Refuser le service : {{ service.title }}</h1>
+
+    {{ form_start(form) }}
+    {{ form_row(form.rejectionReason) }}
+    <button class="btn btn-danger">Refuser le service</button>
+    {{ form_end(form) }}
+
+    <a href="{{ path('admin_service_index') }}">Retour</a>
+{% endblock %}
