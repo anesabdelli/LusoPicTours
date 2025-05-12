@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Payment Success{% endblock %}
+
+{% block body %}
+    <h1>Payment Successful!</h1>
+    <p>Thank you for your payment for <strong>{{ booking.service.title }}</strong>.</p>
+    <a href="{{ path('app_booking_index') }}">Back to your bookings</a>
+{% endblock %}

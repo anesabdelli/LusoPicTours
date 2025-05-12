@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block body %}
+    <h1>Payment for {{ booking.service.title }}</h1>
+    <form action="{{ path('payment_checkout', {id: booking.id}) }}" method="POST">
+        <button class="btn btn-success">Pay with Stripe</button>
+    </form>
+{% endblock %}
