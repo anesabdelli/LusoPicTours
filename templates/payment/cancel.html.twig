@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Payment Cancelled{% endblock %}
+
+{% block body %}
+    <h1>Payment Cancelled</h1>
+    <p>Your payment for <strong>{{ booking.service.title }}</strong> was not completed.</p>
+    <a href="{{ path('booking_index') }}">Try again</a>
+{% endblock %}

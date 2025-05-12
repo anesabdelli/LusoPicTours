@@ -79,7 +79,7 @@ final class ProServiceController extends AbstractController
             return $this->redirectToRoute('app_pro_service_index');
         }
 
-        return $this->render('pro/service/new.html.twig', [
+        return $this->render('pro/service/checkout.html.twig', [
             'service' => $service,
             'form' => $form,
         ]);

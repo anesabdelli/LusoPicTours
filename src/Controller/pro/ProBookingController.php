@@ -62,7 +62,7 @@ final class ProBookingController extends AbstractController
             return $this->redirectToRoute('app_pro_booking_index');
         }
 
-        return $this->render('pro/booking/confirm.html.twig', [
+        return $this->render('pro/booking/payment_confirmed.html.twig', [
             'form' => $form->createView(),
             'booking' => $booking,
         ]);

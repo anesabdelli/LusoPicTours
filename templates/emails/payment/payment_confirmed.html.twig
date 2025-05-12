@@ -1,0 +1,17 @@
+<h2>Confirmation de paiement</h2>
+
+<p>Bonjour {{ booking.client.fullName() }},</p>
+
+<p>Nous confirmons que votre paiement pour la réservation du service
+    <strong>{{ booking.service.title }}</strong> a bien été reçu.</p>
+
+<p><strong>Détails de la réservation :</strong></p>
+<ul>
+    <li><strong>Service :</strong> {{ booking.service.title }}</li>
+    <li><strong>Date :</strong> {{ booking.bookingDate|date('d/m/Y H:i') }}</li>
+    <li><strong>Montant payé :</strong> {{ payment.amount }} €</li>
+    <li><strong>Méthode :</strong> Stripe</li>
+</ul>
+
+<p>Merci pour votre confiance,</p>
+<p>L'équipe LusoPicTours</p>
