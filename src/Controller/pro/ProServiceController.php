@@ -56,7 +56,7 @@ final class ProServiceController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $service->setProfessionalProfile($professionalProfile);
-            $service->setIsApproved(false);
+            $service->setIsApproved(null);
 
             $entityManager->persist($service);
             $entityManager->flush();
@@ -68,7 +68,7 @@ final class ProServiceController extends AbstractController
                     'no-reply@lusopictours.com',
                     $admin->getEmail(),
                     '🆕 Nouveau service à valider',
-                    'service_notification',
+                    'service/admin_new_service_notification',
                     [
                         'service' => $service,
                         'professional' => $professionalProfile,

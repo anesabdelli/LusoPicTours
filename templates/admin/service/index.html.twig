@@ -36,18 +36,26 @@
                 <td>{{ service.duration }}</td>
                 <td>{{ service.location }}</td>
                 <td>{{ service.isVisible ? '✅' : '❌' }}</td>
-                <td>{{ service.isApproved ? '✅' : '❌' }}</td>
+                <td>
+                    {% if service.isApproved is same as(true) %}
+                        ✅
+                    {% elseif service.isApproved is same as(false) %}
+                        ❌
+                    {% else %}
+                        ⏳
+                    {% endif %}
+                </td>
                 <td>
                     <a href="{{ path('admin_service_show', {id: service.id}) }}">👁️ Voir</a> |
                     <a href="{{ path('admin_service_edit', {id: service.id}) }}">✏️ Modifier</a> |
-                    <a href="{{ path('admin_service_delete', {id: service.id}) }}"
-                       onclick="return confirm('Confirmer la suppression ?')">🗑️ Supprimer</a> |
+                    <a href="{{ path('admin_service_delete', {id: service.id}) }}" onclick="return confirm('Confirmer la suppression ?')">🗑️ Supprimer</a> |
                     <a href="{{ path('admin_service_toggle_visibility', {id: service.id}) }}">
                         {{ service.isVisible ? '🔒 Masquer' : '👁️ Afficher' }}
-                    </a> |
-                    <a href="{{ path('admin_service_toggle_approval', {id: service.id}) }}">
-                        {{ service.isApproved ? '🚫 Rejeter' : '✅ Approuver' }}
                     </a>
+                    {% if service.isApproved is null %}
+                        | <a href="{{ path('admin_service_toggle_approval', {id: service.id}) }}">✅ Approuver</a>
+                        | <a href="{{ path('admin_service_reject', {id: service.id}) }}">❌ Refuser</a>
+                    {% endif %}
                 </td>
             </tr>
         {% else %}

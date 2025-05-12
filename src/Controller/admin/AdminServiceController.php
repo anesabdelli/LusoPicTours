@@ -4,6 +4,7 @@ namespace App\Controller\admin;
 
 use App\Entity\Service;
 use App\Form\admin\AdminServiceFormType;
+use App\Form\admin\AdminServiceRejectionFormType;
 use App\Repository\ServiceRepository;
 use App\Service\SendEmailService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -100,6 +101,49 @@ class AdminServiceController extends AbstractController
         }
 
         return $this->redirectToRoute('admin_service_index');
+    }
+
+    #[Route('/{id}/reject', name: 'admin_service_reject')]
+    public function reject(
+        Request $request,
+        Service $service,
+        EntityManagerInterface $em,
+        SendEmailService $sendEmailService
+    ): Response {
+        $form = $this->createForm(AdminServiceRejectionFormType::class);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $data = $form->getData();
+            $rejectionReason = $data['rejectionReason'] ?? null;
+
+            $service->setIsApproved(false);
+            $service->setIsVisible(false);
+            $em->flush();
+
+            $professionalProfile = $service->getProfessionalProfile();
+            $user = $professionalProfile?->getUserProfile();
+
+            if ($user && $user->getEmail()) {
+                $sendEmailService->send(
+                    'no-reply@lusopictours.com',
+                    $user->getEmail(),
+                    'Votre service a été refusé',
+                    'service/rejected',
+                    [
+                        'service' => $service,
+                        'rejectionReason' => $rejectionReason
+                    ]
+                );
+            }
+
+            return $this->redirectToRoute('admin_service_index');
+        }
+
+        return $this->render('admin/service/reject.html.twig', [
+            'form' => $form->createView(),
+            'service' => $service,
+        ]);
     }
 
 

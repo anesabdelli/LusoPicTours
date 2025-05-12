@@ -45,7 +45,7 @@ class Service
     #[Assert\length(max: 255, maxMessage: 'Location cannot exceed 255 characters')]
     private ?string $location = null;
 
-    #[ORM\Column]
+    #[ORM\Column(type: 'boolean', nullable: true)]
     private ?bool $isApproved = null;
 
     #[ORM\ManyToOne(inversedBy: 'services')]
@@ -62,6 +62,7 @@ class Service
     public function __construct()
     {
         $this->bookings = new ArrayCollection();
+        $this->isApproved=null; // Pending by default
     }
     public function getId(): ?int
     {
@@ -157,7 +158,7 @@ class Service
         return $this->isApproved;
     }
 
-    public function setIsApproved(bool $isApproved): static
+    public function setIsApproved(?bool $isApproved): self
     {
         $this->isApproved = $isApproved;
 

@@ -14,16 +14,29 @@
         <li><strong>Durée:</strong> {{ service.duration }}</li>
         <li><strong>Localisation:</strong> {{ service.location }}</li>
         <li><strong>Visible:</strong> {{ service.isVisible ? '✅' : '❌' }}</li>
-        <li><strong>Approuvé:</strong>
-            {% if service.isApproved %}
+        <li><strong>Statut:</strong>
+            {% if service.isApproved is same as(true) %}
                 ✅ Approuvé
+            {% elseif service.isApproved is same as(false) %}
+                ❌ Refusé
             {% else %}
-                ❌ Non approuvé
-                <a href="{{ path('admin_service_toggle_approval', {id: service.id}) }}" style="display: inline-block; padding: 5px 10px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Approuver</a>
+                ⏳ En attente
             {% endif %}
         </li>
     </ul>
 
-    <a href="{{ path('app_pro_service_edit', {id: service.id}) }}">✏️ Modifier</a>
-    <a href="{{ path('app_pro_service_index') }}">↩ Retour</a>
+    {% if service.isApproved is same as(null) %}
+        <div style="margin-top: 10px;">
+            <a href="{{ path('admin_service_toggle_approval', {id: service.id}) }}"
+               style="display: inline-block; padding: 5px 10px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; margin-right: 10px;">
+                ✅ Approuver
+            </a>
+            <a href="{{ path('admin_service_reject', {id: service.id}) }}"
+               style="display: inline-block; padding: 5px 10px; background-color: #dc3545; color: white; text-decoration: none; border-radius: 4px;">
+                ❌ Refuser
+            </a>
+        </div>
+    {% endif %}
+
+    <a href="{{ path('admin_service_index') }}">↩ Retour à la liste</a>
 {% endblock %}

@@ -1,0 +1,15 @@
+{% block body %}
+    <h1>Votre service a été refusé</h1>
+
+    <p>Bonjour {{ service.professionalFullName }},</p>
+    <p>Nous vous informons que votre service "<strong>{{ service.title }}</strong>" n'a pas été approuvé par notre équipe.</p>
+
+    {% if rejectionReason %}
+        <p><strong>Raison du refus :</strong> {{ rejectionReason }}</p>
+    {% endif %}
+
+    <p>Nous vous invitons à modifier votre service en tenant compte des remarques, puis à le soumettre à nouveau.</p>
+
+    <p>Merci pour votre compréhension et pour votre engagement sur LusoPicTours.</p>
+    <p>Cordialement,<br>L'équipe LusoPicTours</p>
+{% endblock %}

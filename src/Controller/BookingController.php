@@ -75,7 +75,7 @@ final class BookingController extends AbstractController{
                     'no-reply@lusopictours.com',
                     $admin->getEmail(),
                     'Nouvelle réservation reçue',
-                    'booking_notification',
+                    'booking/admin_new_booking_notification',
                     ['booking' => $booking]
                 );
             }
