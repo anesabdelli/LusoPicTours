@@ -1,0 +1,22 @@
+{# templates/partials/_listing_filters.html.twig #}
+<div class="listing-search-bar">
+    {{ form_start(filterForm, { attr: { class: 'search-form' } }) }}
+    <div class="input-group">
+        {{ form_widget(filterForm.keywords, {'attr': {'class': 'search-input', 'placeholder': 'Search by keywords'}}) }}
+        {{ form_widget(filterForm.location, {'attr': {'class': 'location-input', 'placeholder': 'Search by location'}}) }}
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+    <button type="button" class="btn btn-secondary toggle-filters">Filters</button>
+    {{ form_end(filterForm) }}
+</div>
+
+<div id="filter-sidebar" class="filter-sidebar" style="display: none;">
+    <p>No filters added yet.</p>
+</div>
+
+<script>
+    document.querySelector('.toggle-filters')?.addEventListener('click', () => {
+        const sidebar = document.getElementById('filter-sidebar');
+        sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
+    });
+</script>

@@ -4,6 +4,8 @@ namespace App\Controller;
 
 
 use App\Entity\Service;
+use App\Form\AbstractSearchFilterFormType;
+use App\Form\ServiceSearchFilterFormType;
 use App\Repository\ServiceRepository;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -14,41 +16,47 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class ServiceController extends AbstractController
 {
-    #[Route(path:'/services', name: 'app_service_index')]
+    #[Route('/services', name: 'app_service_index')]
     #[IsGranted('ROLE_USER')]
     public function index(
         ServiceRepository $serviceRepository,
         PaginatorInterface $paginator,
         Request $request
     ): Response {
+        $filterForm = $this->createForm(ServiceSearchFilterFormType::class);
+        $filterForm->handleRequest($request);
+
+        // Base query
         $query = $serviceRepository->createQueryBuilder('s')
             ->where('s.isVisible = true')
             ->andWhere('s.isApproved = true')
             ->orderBy('s.id', 'ASC');
 
+        // Apply keyword filter if provided
+        $keywords = $filterForm->get('keywords')->getData();
+        if ($keywords) {
+            $query->andWhere('s.title LIKE :keywords OR s.description LIKE :keywords')
+                ->setParameter('keywords', '%' . $keywords . '%');
+        }
+
+        // Apply location filter if provided (you may need to adjust this part based on your data structure)
+        $location = $filterForm->get('location')->getData();
+        if ($location) {
+            $query->andWhere('s.location LIKE :location')
+                ->setParameter('location', '%' . $location . '%');
+        }
+
+        // Pagination
         $pagination = $paginator->paginate(
             $query,
             $request->query->getInt('page', 1),
             10
         );
 
-        // Add average rating & total reviews to each service
-        foreach ($pagination as $service) {
-            $approvedReviews = $service->getApprovedReviews();
-            $total = count($approvedReviews);
-            $avg = $total > 0 ? array_sum(array_map(fn($r) => $r->getRating(), $approvedReviews)) / $total : null;
-
-            // We attach these as virtual properties using Symfony's PropertyAccess component or direct array
-            $service->averageRating = $avg;
-            $service->reviewCount = $total;
-        }
-        if ($request->query->get('from') === 'booking') {
-            $this->addFlash('success', 'Select a service to start your booking.');
-            return $this->redirectToRoute('app_service_index');
-        }
-
+        // Return the view
         return $this->render('service/index.html.twig', [
             'services' => $pagination,
+            'filterForm' => $filterForm->createView(),
         ]);
     }
 
