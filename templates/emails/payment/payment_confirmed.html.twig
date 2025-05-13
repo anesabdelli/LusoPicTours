@@ -10,8 +10,6 @@
     <li><strong>Service :</strong> {{ booking.service.title }}</li>
     <li><strong>Date :</strong> {{ booking.bookingDate|date('d/m/Y H:i') }}</li>
     <li><strong>Montant payé :</strong> {{ payment.amount }} €</li>
-    <li><strong>Méthode :</strong> Stripe</li>
+    <li><strong>Méthode :</strong> {{ payment.method }} </li>
 </ul>
 
-<p>Merci pour votre confiance,</p>
-<p>L'équipe LusoPicTours</p>

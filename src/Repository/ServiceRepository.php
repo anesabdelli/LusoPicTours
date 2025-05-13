@@ -16,6 +16,19 @@ class ServiceRepository extends ServiceEntityRepository
         parent::__construct($registry, Service::class);
     }
 
+    public function findBySearchTerm($searchTerm)
+    {
+        $qb = $this->createQueryBuilder('s');
+
+        if ($searchTerm) {
+            $qb->andWhere('s.title LIKE :searchTerm')
+                ->setParameter('searchTerm', '%' . $searchTerm . '%');
+        }
+
+        return $qb->getQuery()->getResult();
+    }
+
+
 //    /**
 //     * @return Service[] Returns an array of Service objects
 //     */

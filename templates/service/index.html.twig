@@ -6,6 +6,9 @@
 {% block body %}
     <h1>Available Services</h1>
 
+    {# Include the generic search & filter bar #}
+    {% include 'partials/_listing_filters.html.twig' with { filterForm: filterForm } %}
+
     <table border="1" cellpadding="10" cellspacing="0">
         <thead>
         <tr>
