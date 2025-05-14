@@ -6,6 +6,7 @@ namespace App\Controller;
 use App\Entity\Service;
 use App\Form\AbstractSearchFilterFormType;
 use App\Form\ServiceSearchFilterFormType;
+use App\Model\ServiceFilterData;
 use App\Repository\ServiceRepository;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -23,37 +24,34 @@ class ServiceController extends AbstractController
         PaginatorInterface $paginator,
         Request $request
     ): Response {
-        $filterForm = $this->createForm(ServiceSearchFilterFormType::class);
+        // Step 1: Fetch distinct service types for filter
+        $serviceTypes = $serviceRepository->findDistinctServiceTypes();
+        $serviceTypeChoices = array_combine($serviceTypes, $serviceTypes);
+
+        // Step 2: Create the form and handle request
+        $filterData = new ServiceFilterData();
+        $filterForm = $this->createForm(ServiceSearchFilterFormType::class, $filterData, [
+            'service_type_choices' => $serviceTypeChoices,
+            'method' => 'GET',
+        ]);
         $filterForm->handleRequest($request);
 
-        // Base query
-        $query = $serviceRepository->createQueryBuilder('s')
-            ->where('s.isVisible = true')
-            ->andWhere('s.isApproved = true')
-            ->orderBy('s.id', 'ASC');
+        // Step 3: Pass the filter data object to the repository method
+        $query = $serviceRepository->findFilteredServicesForUser($filterData);
 
-        // Apply keyword filter if provided
-        $keywords = $filterForm->get('keywords')->getData();
-        if ($keywords) {
-            $query->andWhere('s.title LIKE :keywords OR s.description LIKE :keywords')
-                ->setParameter('keywords', '%' . $keywords . '%');
-        }
-
-        // Apply location filter if provided (you may need to adjust this part based on your data structure)
-        $location = $filterForm->get('location')->getData();
-        if ($location) {
-            $query->andWhere('s.location LIKE :location')
-                ->setParameter('location', '%' . $location . '%');
-        }
-
-        // Pagination
+        // Step 4: Paginate and render
         $pagination = $paginator->paginate(
             $query,
             $request->query->getInt('page', 1),
             10
         );
 
-        // Return the view
+        // Calculate ratings for each service and pass them to the template
+        foreach ($pagination as $service) {
+            $service->averageRating = $service->getAverageRating();  // Add average rating
+            $service->reviewCount = $service->getReviewCount();      // Add review count
+        }
+
         return $this->render('service/index.html.twig', [
             'services' => $pagination,
             'filterForm' => $filterForm->createView(),
@@ -77,6 +75,7 @@ class ServiceController extends AbstractController
         $service->averageRating = $avg;
         $service->reviewCount = $total;
 
+        // Get the showReviews parameter from the query string (set to true if exists)
         $showReviews = $request->query->getBoolean('showReviews', false);
 
         return $this->render('service/show.html.twig', [

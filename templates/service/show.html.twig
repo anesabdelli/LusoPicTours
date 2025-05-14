@@ -9,6 +9,7 @@
     <p><strong>Price:</strong> €{{ service.price ?: 'N/A' }}</p>
     <p><strong>Duration:</strong> {{ service.duration ?: 'N/A' }} mins</p>
     <p><strong>Location:</strong> {{ service.location ?: '—' }}</p>
+
     <p><strong>Provider:</strong>
         {% if service.professionalProfile %}
             {{ service.professionalProfile.userProfile.firstName }} {{ service.professionalProfile.userProfile.lastName }}
@@ -16,6 +17,7 @@
             Unknown
         {% endif %}
     </p>
+
     <p><strong>Description:</strong> {{ service.description }}</p>
 
     {% if service.averageRating is not null %}
@@ -49,6 +51,8 @@
                 </li>
             {% endfor %}
         </ul>
+    {% else %}
+        <p>No reviews yet.</p>
     {% endif %}
 
     <a href="{{ path('app_booking_new', { serviceId: service.id }) }}">Book this Service</a>

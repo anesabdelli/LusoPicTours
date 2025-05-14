@@ -7,16 +7,20 @@
         <button type="submit" class="btn btn-primary">Search</button>
     </div>
     <button type="button" class="btn btn-secondary toggle-filters">Filters</button>
-    {{ form_end(filterForm) }}
 </div>
 
 <div id="filter-sidebar" class="filter-sidebar" style="display: none;">
-    <p>No filters added yet.</p>
+    {% block extra_filters %}{% endblock %}
+    <button type="submit" class="btn btn-success mt-3">Apply Filters</button>
+    {{ form_end(filterForm, { render_rest: false }) }}
 </div>
 
 <script>
-    document.querySelector('.toggle-filters')?.addEventListener('click', () => {
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggleBtn = document.querySelector('.toggle-filters');
         const sidebar = document.getElementById('filter-sidebar');
-        sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
+        toggleBtn?.addEventListener('click', () => {
+            sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
+        });
     });
 </script>
