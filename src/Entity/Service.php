@@ -209,11 +209,17 @@ class Service
     {
         $reviews = $this->getApprovedReviews();
         if (count($reviews) === 0) {
-            return null;
+            return 0.0;
         }
         $sum = array_reduce($reviews, fn($carry, $r) => $carry + $r->getRating(), 0);
         return round($sum / count($reviews), 1);
     }
+
+    public function getReviewCount(): int
+    {
+        return count($this->getApprovedReviews());
+    }
+
 
     // Get professional profile fullName direcly from service
     public function getProfessionalFullName(): ?string

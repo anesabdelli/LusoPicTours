@@ -3,12 +3,12 @@
 namespace App\Repository;
 
 use App\Entity\Service;
+use App\Model\ServiceFilterData;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\ORM\QueryBuilder;
 
-/**
- * @extends ServiceEntityRepository<Service>
- */
+
 class ServiceRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
@@ -16,41 +16,62 @@ class ServiceRepository extends ServiceEntityRepository
         parent::__construct($registry, Service::class);
     }
 
-    public function findBySearchTerm($searchTerm)
+    public function findDistinctServiceTypes(): array
     {
-        $qb = $this->createQueryBuilder('s');
+        $qb = $this->createQueryBuilder('s')
+            ->select('DISTINCT s.serviceType')
+            ->where('s.isApproved = true')
+            ->andWhere('s.isVisible = true')
+            ->orderBy('s.serviceType', 'ASC');
 
-        if ($searchTerm) {
-            $qb->andWhere('s.title LIKE :searchTerm')
-                ->setParameter('searchTerm', '%' . $searchTerm . '%');
+        return array_column($qb->getQuery()->getResult(), 'serviceType');
+    }
+    public function findFilteredServicesForUser(ServiceFilterData $filters): QueryBuilder
+    {
+        $qb = $this->createQueryBuilder('s')
+            ->where('s.isVisible = true')
+            ->andWhere('s.isApproved = true');
+
+        if ($filters->keywords) {
+            $qb->andWhere('LOWER(s.title) LIKE :keywords OR LOWER(s.description) LIKE :keywords')
+                ->setParameter('keywords', '%' . strtolower($filters->keywords) . '%');
         }
 
-        return $qb->getQuery()->getResult();
+        if ($filters->location) {
+            $qb->andWhere('LOWER(s.location) LIKE :location')
+                ->setParameter('location', '%' . strtolower($filters->location) . '%');
+        }
+
+        if ($filters->serviceType) {
+            $qb->andWhere('s.serviceType = :type')
+                ->setParameter('type', $filters->serviceType);
+        }
+
+        if ($filters->minPrice !== null) {
+            $qb->andWhere('s.price >= :minPrice')
+                ->setParameter('minPrice', $filters->minPrice);
+        }
+
+        if ($filters->maxPrice !== null) {
+            $qb->andWhere('s.price <= :maxPrice')
+                ->setParameter('maxPrice', $filters->maxPrice);
+        }
+
+        // Sort handling
+        switch ($filters->sortBy) {
+            case 'price_asc':
+                $qb->orderBy('s.price', 'ASC');
+                break;
+            case 'price_desc':
+                $qb->orderBy('s.price', 'DESC');
+                break;
+            default:
+                $qb->orderBy('s.id', 'DESC'); // Newest
+                break;
+        }
+
+        return $qb;
     }
 
 
-//    /**
-//     * @return Service[] Returns an array of Service objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('s')
-//            ->andWhere('s.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('s.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
-
-//    public function findOneBySomeField($value): ?Service
-//    {
-//        return $this->createQueryBuilder('s')
-//            ->andWhere('s.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
 }
