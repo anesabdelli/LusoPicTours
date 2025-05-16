@@ -1,0 +1,55 @@
+{% extends 'partials/_listing_filters.html.twig' %}
+
+{% block extra_filters %}
+    <div class="booking-filters">
+
+        <h3>Filter by Status</h3>
+        <div class="filter-group">
+            {{ form_label(filterForm.status) }}
+            {{ form_widget(filterForm.status, {
+                attr: { class: 'status-select' }
+            }) }}
+        </div>
+
+        <h3>Filter by Date Range</h3>
+        <div class="filter-group d-flex flex-column gap-2">
+            <div>
+                {{ form_label(filterForm.fromDate) }}
+                {{ form_widget(filterForm.fromDate, {
+                    attr: { class: 'from-date-input' }
+                }) }}
+            </div>
+            <div>
+                {{ form_label(filterForm.toDate) }}
+                {{ form_widget(filterForm.toDate, {
+                    attr: { class: 'to-date-input' }
+                }) }}
+            </div>
+        </div>
+
+        <h3>Filter by Client</h3>
+        <div class="filter-group">
+            {{ form_label(filterForm.client) }}
+            {{ form_widget(filterForm.client, {
+                attr: { class: 'client-select' }
+            }) }}
+        </div>
+
+        <h3>Filter by Professional</h3>
+        <div class="filter-group">
+            {{ form_label(filterForm.professional) }}
+            {{ form_widget(filterForm.professional, {
+                attr: { class: 'professional-select' }
+            }) }}
+        </div>
+
+        <h3>Filter by Service</h3>
+        <div class="filter-group">
+            {{ form_label(filterForm.service) }}
+            {{ form_widget(filterForm.service, {
+                attr: { class: 'service-select' }
+            }) }}
+        </div>
+
+    </div>
+{% endblock %}
