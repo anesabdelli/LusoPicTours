@@ -5,8 +5,11 @@ namespace App\Controller\pro;
 use App\Entity\Booking;
 use App\Entity\User;
 use App\Form\pro\ProBookingFormType;
+use App\Form\pro\ProBookingSearchFilterFormType;
+use App\Model\BookingFilterData;
 use App\Repository\BookingRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
@@ -17,14 +20,34 @@ use Symfony\Component\Routing\Attribute\Route;
 final class ProBookingController extends AbstractController
 {
     #[Route(name: 'app_pro_booking_index', methods: ['GET'])]
-    public function index(BookingRepository $bookingRepository, Security $security): Response
-    {
+    public function index(
+        Request $request,
+        BookingRepository $bookingRepository,
+        PaginatorInterface $paginator,
+        Security $security
+    ): Response {
         /** @var User $pro */
         $pro = $security->getUser();
-        $bookings = $bookingRepository->findBookingsForProfessional($pro);
+
+        $filterData = new BookingFilterData();
+        $form = $this->createForm(ProBookingSearchFilterFormType::class, $filterData, [
+            'method' => 'GET',
+        ]);
+        $form->handleRequest($request);
+
+        $qb = $bookingRepository->findFilteredBookingsForPro($filterData, $pro);
+
+        $pagination = $paginator->paginate(
+            $qb,
+            $request->query->getInt('page', 1),
+            10,
+            ['wrap-queries' => true, 'useOutputWalkers' => true]
+        );
 
         return $this->render('pro/booking/index.html.twig', [
-            'bookings' => $bookings,
+            'bookings'   => $pagination,
+            'filterForm' => $form->createView(),
+            'showFilters'=> $request->query->getBoolean('toggle_filters', false),
         ]);
     }
 

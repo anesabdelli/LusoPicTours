@@ -88,4 +88,110 @@ class BookingRepository extends ServiceEntityRepository
         return $qb;
     }
 
+    public function findFilteredBookingsForPro(BookingFilterData $filters, User $pro): QueryBuilder
+    {
+        $qb = $this->createQueryBuilder('b')
+            ->join('b.service', 's')
+            ->join('b.client', 'u')
+            ->join('s.professionalProfile', 'p')
+            ->where('p.userProfile = :pro')
+            ->setParameter('pro', $pro)
+            ->groupBy('b.id');
+
+        // client email filter
+        if ($filters->clientEmail) {
+            $qb->andWhere('LOWER(u.email) LIKE :email')
+                ->setParameter('email', '%'.strtolower($filters->clientEmail).'%');
+        }
+
+        // reuse generic booking filters
+        if ($filters->status) {
+            $qb->andWhere('b.status = :status')
+                ->setParameter('status', $filters->status);
+        }
+        if ($filters->fromDate) {
+            $qb->andWhere('b.bookingDate >= :fromDate')
+                ->setParameter('fromDate', $filters->fromDate->setTime(0,0,0));
+        }
+        if ($filters->toDate) {
+            $qb->andWhere('b.bookingDate <= :toDate')
+                ->setParameter('toDate', $filters->toDate->setTime(23,59,59));
+        }
+
+        switch ($filters->sortBy) {
+            case 'oldest':
+                $qb->orderBy('b.bookingDate', 'ASC'); break;
+            case 'status':
+                $qb->orderBy('b.status', 'ASC'); break;
+            default:
+                $qb->orderBy('b.bookingDate', 'DESC');
+        }
+
+        return $qb;
+    }
+
+    public function findByAdminFilters(BookingFilterData $filters): QueryBuilder
+    {
+        $qb = $this->createQueryBuilder('b')
+            ->join('b.service', 's')
+            ->join('s.professionalProfile', 'p')
+            ->join('b.client', 'client')
+            ->join('p.userProfile', 'pro')
+            ->groupBy('b.id');
+
+        // Keyword: matches service title or description
+        if ($filters->keywords) {
+            $qb->andWhere('LOWER(s.title) LIKE :kw OR LOWER(s.description) LIKE :kw')
+                ->setParameter('kw', '%'.strtolower($filters->keywords).'%');
+        }
+
+        // Location: matches service location
+        if ($filters->location) {
+            $qb->andWhere('LOWER(s.location) LIKE :loc')
+                ->setParameter('loc', '%'.strtolower($filters->location).'%');
+        }
+
+        // Booking status
+        if ($filters->status) {
+            $qb->andWhere('b.status = :status')
+                ->setParameter('status', $filters->status);
+        }
+
+        // Date range
+        if ($filters->fromDate) {
+            $qb->andWhere('b.bookingDate >= :fromDate')
+                ->setParameter('fromDate', $filters->fromDate->setTime(0, 0, 0));
+        }
+        if ($filters->toDate) {
+            $qb->andWhere('b.bookingDate <= :toDate')
+                ->setParameter('toDate', $filters->toDate->setTime(23, 59, 59));
+        }
+
+        // Admin-specific filters
+        if (!empty($filters->client)) {
+            $qb->andWhere('b.client = :client')
+                ->setParameter('client', $filters->client);
+        }
+        if (!empty($filters->professional)) {
+            $qb->andWhere('p.userProfile = :pro')
+                ->setParameter('pro', $filters->professional);
+        }
+        if (!empty($filters->service)) {
+            $qb->andWhere('b.service = :service')
+                ->setParameter('service', $filters->service);
+        }
+
+        // Sorting
+        switch ($filters->sortBy) {
+            case 'oldest':
+                $qb->orderBy('b.bookingDate', 'ASC'); break;
+            case 'status':
+                $qb->orderBy('b.status', 'ASC'); break;
+            default:
+                $qb->orderBy('b.bookingDate', 'DESC');
+        }
+
+        return $qb;
+    }
+
 }

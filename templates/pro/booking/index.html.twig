@@ -1,11 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}My Bookings{% endblock %}
+{% block title %}Bookings{% endblock %}
 
 {% block body %}
     <h1>Bookings</h1>
 
-    <table>
+    {% include 'partials/bookingFilters/_booking_filters_pro.html.twig' %}
+
+    <table border="1" cellpadding="10" cellspacing="0">
         <thead>
         <tr>
             <th>Client</th>
@@ -21,23 +23,25 @@
                 <td>{{ booking.client.email }}</td>
                 <td>{{ booking.service.title }}</td>
                 <td>{{ booking.bookingDate|date('Y-m-d H:i') }}</td>
-                <td>{{ booking.status }}</td>
+                <td>{{ booking.status|capitalize }}</td>
                 <td>
-                    <a href="{{ path('app_pro_booking_details', {id: booking.id}) }}">Details</a>
+                    <a href="{{ path('app_pro_booking_details', {id: booking.id}) }}" class="btn btn-sm btn-info">Details</a>
                     {% if booking.status != 'confirmed' %}
-                        <a href="{{ path('app_pro_booking_confirm', {id: booking.id}) }}">Confirm</a>
+                        <a href="{{ path('app_pro_booking_confirm', {id: booking.id}) }}" class="btn btn-sm btn-success">Confirm</a>
                     {% endif %}
                     {% if booking.status != 'cancelled' %}
-                        <a href="{{ path('app_pro_booking_cancel', {id: booking.id}) }}">Cancel</a>
+                        <a href="{{ path('app_pro_booking_cancel', {id: booking.id}) }}" class="btn btn-sm btn-secondary">Cancel</a>
                     {% endif %}
-                    <a href="{{ path('app_pro_booking_edit', {id: booking.id}) }}">Edit</a>
+                    <a href="{{ path('app_pro_booking_edit', {id: booking.id}) }}" class="btn btn-sm btn-warning">Edit</a>
                 </td>
             </tr>
         {% else %}
-            <tr>
-                <td colspan="5">No bookings found.</td>
-            </tr>
+            <tr><td colspan="5">No bookings found.</td></tr>
         {% endfor %}
         </tbody>
     </table>
+
+    <div class="navigation d-flex justify-content-center mt-4">
+        {{ knp_pagination_render(bookings) }}
+    </div>
 {% endblock %}
