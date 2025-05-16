@@ -1,0 +1,32 @@
+{% extends 'partials/_listing_filters.html.twig' %}
+
+{% block extra_filters %}
+    <div class="booking-filters">
+        <h3>Filter by Status</h3>
+        <div class="filter-group">
+            {{ form_label(filterForm.status, 'Status') }}
+            {{ form_widget(filterForm.status, {
+                'attr': {
+                    'class': 'status-select',
+                    'placeholder': 'All'
+                }
+            }) }}
+        </div>
+
+        <h3>Filter by Date</h3>
+        <div class="filter-group">
+            <div>
+                {{ form_label(filterForm.fromDate, 'From date') }}
+                {{ form_widget(filterForm.fromDate, {
+                    'attr': {'class': 'from-date-input'}
+                }) }}
+            </div>
+            <div>
+                {{ form_label(filterForm.toDate, 'To date') }}
+                {{ form_widget(filterForm.toDate, {
+                    'attr': {'class': 'to-date-input'}
+                }) }}
+            </div>
+        </div>
+    </div>
+{% endblock %}

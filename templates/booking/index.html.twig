@@ -5,57 +5,66 @@
 {% block body %}
     <h1>My Bookings</h1>
 
-    {% if bookings is empty %}
-        <p>You have no bookings.</p>
-    {% else %}
-        <table>
-            <thead>
+    {% include 'partials/bookingFilters/_booking_filters_user.html.twig' %}
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+        <tr>
+            <th>Date</th>
+            <th>Service</th>
+            <th>Status</th>
+            <th>People</th>
+            <th>Actions</th>
+            <th>Review</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for booking in bookings %}
             <tr>
-                <th>Date</th>
-                <th>Service</th>
-                <th>Status</th>
-                <th>People</th>
-                <th>Actions</th>
-                <th>Review</th>
-            </tr>
-            </thead>
-            <tbody>
-            {% for booking in bookings %}
-                <tr>
-                    <td>{{ booking.bookingDate|date('Y-m-d H:i') }}</td>
-                    <td>{{ booking.service.title }}</td>
-                    <td>{{ booking.status }}</td>
-                    <td>{{ booking.numberOfPeople ?: '-' }}</td>
-                    <td>
-                        <a href="{{ path('app_booking_show', {'id': booking.id}) }}">View</a>
-                    </td>
-                    <td>
-                        {% set review = booking.review %}
-                        {% if booking.status == 'confirmed' %}
-                            {% if review %}
-                                {% if review.isApproved %}
-                                    <div>Reviewed ✓</div>
-                                    <small>Published: {{ review.date|date('Y-m-d H:i') }}</small>
-                                    {% if review.isEdited %}<em>(edited)</em>{% endif %}
-                                {% else %}
-                                    <div>Pending Approval</div>
-                                {% endif %}
-                                {% if review.user == app.user %}
-                                    <a href="{{ path('app_review_edit', {'id': review.id}) }}">Edit</a>
-                                    {% include 'review/_delete.html.twig' with { review: review } %}
-                                {% endif %}
+                <td>{{ booking.bookingDate|date('Y-m-d H:i') }}</td>
+                <td>{{ booking.service.title }}</td>
+                <td>{{ booking.status|capitalize }}</td>
+                <td>{{ booking.numberOfPeople ?: '-' }}</td>
+                <td>
+                    <a href="{{ path('app_booking_show', {'id': booking.id}) }}" class="btn btn-sm btn-info">View</a>
+                    {% if booking.status == 'en attente' %}
+                        <a href="{{ path('app_booking_edit', {'id': booking.id}) }}" class="btn btn-sm btn-warning">Edit</a>
+                    {% endif %}
+                </td>
+                <td>
+                    {% set review = booking.review %}
+                    {% if booking.status == 'confirmed' %}
+                        {% if review %}
+                            {% if review.isApproved %}
+                                <div>Reviewed ✓</div>
+                                <small>Published: {{ review.date|date('Y-m-d H:i') }}</small>
+                                {% if review.isEdited %}<em>(edited)</em>{% endif %}
                             {% else %}
-                                <a href="{{ path('app_review_new', {'bookingId': booking.id}) }}">Leave Review</a>
+                                <div>Pending Approval</div>
+                            {% endif %}
+                            {% if review.user == app.user %}
+                                <a href="{{ path('app_review_edit', {'id': review.id}) }}" class="btn btn-sm btn-warning">Edit</a>
+                                {% include 'review/_delete.html.twig' with { review: review } %}
                             {% endif %}
                         {% else %}
-                            Waiting for booking confirmation to enable reviews.
+                            <a href="{{ path('app_review_new', {'bookingId': booking.id}) }}" class="btn btn-sm btn-success">Leave Review</a>
                         {% endif %}
-                    </td>
-                </tr>
-            {% endfor %}
-            </tbody>
-        </table>
-    {% endif %}
+                    {% else %}
+                        <em>Waiting for confirmation</em>
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6">You have no bookings.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
 
-    <a href="{{ path('app_service_index', {'from': 'booking'}) }}">Book a Service</a>
+    <div class="navigation d-flex justify-content-center mt-4">
+        {{ knp_pagination_render(bookings) }}
+    </div>
+
+    <div class="mt-3">
+        <a href="{{ path('app_service_index', {'from': 'booking'}) }}" class="btn btn-primary">Book a Service</a>
+    </div>
 {% endblock %}

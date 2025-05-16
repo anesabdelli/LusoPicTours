@@ -22,9 +22,11 @@ class ProBookingFormType extends AbstractType
             ])
             ->add('status', ChoiceType::class, [
                 'choices' => [
-                    'En attente' => 'en attente',
-                    'Confirmée' => 'confirmée',
-                    'Annulée' => 'annulée',
+                    'Pending' => 'pending',
+                    'Confirmed' => 'confirmed',
+                    'Cancelled' => 'cancelled',
+                    'Completed' => 'completed',
+                    'Refunded' => 'refunded',
                 ],
                 'label' => 'Statut de la réservation',
             ])

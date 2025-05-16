@@ -4,7 +4,9 @@ namespace App\Repository;
 
 use App\Entity\Booking;
 use App\Entity\User;
+use App\Model\BookingFilterData;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -34,30 +36,56 @@ class BookingRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    /**
+     * Build a base QueryBuilder for a user’s bookings, then apply filters.
+     */
+    public function findFilteredBookingsForUser(BookingFilterData $filters, User $user): QueryBuilder
+    {
+        $qb = $this->createQueryBuilder('b')
+            ->join('b.service', 's')
+            ->where('b.client = :user')
+            ->setParameter('user', $user)
+            ->groupBy('b.id');
 
+        // generic keyword → matches service title or description
+        if ($filters->keywords) {
+            $qb->andWhere('LOWER(s.title) LIKE :kw OR LOWER(s.description) LIKE :kw')
+                ->setParameter('kw', '%'.strtolower($filters->keywords).'%');
+        }
 
-//    /**
-//     * @return Booking[] Returns an array of Booking objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('b')
-//            ->andWhere('b.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('b.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+        // generic location → matches service location
+        if ($filters->location) {
+            $qb->andWhere('LOWER(s.location) LIKE :loc')
+                ->setParameter('loc', '%'.strtolower($filters->location).'%');
+        }
 
-//    public function findOneBySomeField($value): ?Booking
-//    {
-//        return $this->createQueryBuilder('b')
-//            ->andWhere('b.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+        // booking‑specific
+        if ($filters->status) {
+            $qb->andWhere('b.status = :status')
+                ->setParameter('status', $filters->status);
+        }
+        if ($filters->fromDate) {
+            $qb->andWhere('b.bookingDate >= :fromDate')
+                ->setParameter('fromDate', $filters->fromDate->setTime(0,0,0));
+        }
+        if ($filters->toDate) {
+            $qb->andWhere('b.bookingDate <= :toDate')
+                ->setParameter('toDate', $filters->toDate->setTime(23,59,59));
+        }
+
+        // Sorting
+        switch ($filters->sortBy) {
+            case 'oldest':
+                $qb->orderBy('b.bookingDate', 'ASC');
+                break;
+            case 'status':
+                $qb->orderBy('b.status', 'ASC');
+                break;
+            default:
+                $qb->orderBy('b.bookingDate', 'DESC');
+        }
+
+        return $qb;
+    }
+
 }
