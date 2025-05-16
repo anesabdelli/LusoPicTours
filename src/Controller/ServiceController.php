@@ -19,16 +19,11 @@ class ServiceController extends AbstractController
 {
     #[Route('/services', name: 'app_service_index')]
     #[IsGranted('ROLE_USER')]
-    public function index(
-        ServiceRepository $serviceRepository,
-        PaginatorInterface $paginator,
-        Request $request
-    ): Response {
-        // Step 1: Fetch distinct service types for filter
+    public function index(ServiceRepository $serviceRepository, PaginatorInterface $paginator, Request $request): Response
+    {
         $serviceTypes = $serviceRepository->findDistinctServiceTypes();
         $serviceTypeChoices = array_combine($serviceTypes, $serviceTypes);
 
-        // Step 2: Create the form and handle request
         $filterData = new ServiceFilterData();
         $filterForm = $this->createForm(ServiceSearchFilterFormType::class, $filterData, [
             'service_type_choices' => $serviceTypeChoices,
@@ -36,27 +31,20 @@ class ServiceController extends AbstractController
         ]);
         $filterForm->handleRequest($request);
 
-        // Step 3: Pass the filter data object to the repository method
         $query = $serviceRepository->findFilteredServicesForUser($filterData);
 
-        // Step 4: Paginate and render
-        $pagination = $paginator->paginate(
-            $query,
-            $request->query->getInt('page', 1),
-            10
-        );
-
-        // Calculate ratings for each service and pass them to the template
-        foreach ($pagination as $service) {
-            $service->averageRating = $service->getAverageRating();  // Add average rating
-            $service->reviewCount = $service->getReviewCount();      // Add review count
-        }
+        $pagination = $paginator->paginate($query, $request->query->getInt('page', 1), 10, [
+            'wrap-queries' => true,
+            'useOutputWalkers' => true,
+        ]);
 
         return $this->render('service/index.html.twig', [
             'services' => $pagination,
             'filterForm' => $filterForm->createView(),
+            'showFilters' => $request->query->getBoolean('toggle_filters', false),
         ]);
     }
+
 
     #[Route('service/{id}', name: 'app_service_show', requirements: ['id' => '\d+'])]
     #[IsGranted('ROLE_USER')]
@@ -68,20 +56,14 @@ class ServiceController extends AbstractController
             throw $this->createNotFoundException('Service not found');
         }
 
-        $approvedReviews = $service->getApprovedReviews();
-        $total = count($approvedReviews);
-        $avg = $total > 0 ? array_sum(array_map(fn($r) => $r->getRating(), $approvedReviews)) / $total : null;
-
-        $service->averageRating = $avg;
-        $service->reviewCount = $total;
-
-        // Get the showReviews parameter from the query string (set to true if exists)
-        $showReviews = $request->query->getBoolean('showReviews', false);
+        $stats = $service->getReviewStats();
 
         return $this->render('service/show.html.twig', [
             'service' => $service,
-            'reviews' => $approvedReviews,
-            'showReviews' => $showReviews,
+            'averageRating' => $stats['averageRating'],
+            'reviewCount' => $stats['reviewCount'],
+            'reviews' => $service->getApprovedReviews(),
+            'showReviews' => $request->query->getBoolean('showReviews', false),
         ]);
     }
 

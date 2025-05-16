@@ -1,52 +1,65 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Mes Services{% endblock %}
+{% block title %}My Services{% endblock %}
 
 {% block body %}
-    <h1 class="mb-4">Mes Services</h1>
+    <h1>My Services</h1>
 
-    <a href="{{ path('app_pro_service_new') }}" class="btn btn-success mb-3">➕ Ajouter un service</a>
+    {% include 'partials/serviceFilters/_service_filters_pro.html.twig' %}
 
-    {% if services is empty %}
-        <p>Aucun service trouvé.</p>
-    {% else %}
-        <table class="table table-striped">
-            <thead>
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th>Duration</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Rating</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for service in services %}
             <tr>
-                <th>Intitulé</th>
-                <th>Type</th>
-                <th>Prix</th>
-                <th>Durée</th>
-                <th>Lieu</th>
-                <th>Status</th>
-                <th>Actions</th>
-            </tr>
-            </thead>
-            <tbody>
-            {% for service in services %}
-                <tr>
-                    <td>{{ service.title }}</td>
-                    <td>{{ service.serviceType }}</td>
-                    <td>{{ service.price }} €</td>
-                    <td>{{ service.duration }} min</td>
-                    <td>{{ service.location }}</td>
-                    <td>
-                        {% if service.isApproved %}
-                            <span class="badge bg-success">Validé</span>
-                        {% else %}
-                            <span class="badge bg-warning text-dark">En attente</span>
+                <td>{{ service.title }}</td>
+                <td>{{ service.serviceType }}</td>
+                <td>{{ service.price ? service.price ~ ' €' : 'N/A' }}</td>
+                <td>{{ service.duration ? service.duration ~ ' min' : 'N/A' }}</td>
+                <td>{{ service.location ?: 'N/A' }}</td>
+                <td>
+                    {% if service.isApproved is same as(null) %}
+                        ⏳ Pending
+                    {% elseif service.isApproved %}
+                        ✅ Approved
+                    {% else %}
+                        ❌ Rejected
+                    {% endif %}
+                </td>
+                <td>
+                    {% if service.averageRating is not null %}
+                        ⭐ {{ service.averageRating|number_format(1) }} / 5
+                        ({{ service.reviewCount }} review{{ service.reviewCount > 1 ? 's' : '' }})
+                        {% if service.reviewCount > 0 %}
+                            <a href="{{ path('app_pro_service_show', { id: service.id, showReviews: 1 }) }}" class="btn btn-sm btn-primary">View Reviews</a>
                         {% endif %}
-                    </td>
-                    <td>
-                        <a href="{{ path('app_pro_service_show', {'id': service.id}) }}" class="btn btn-sm btn-primary">Voir</a>
-                        <a href="{{ path('app_pro_service_edit', {'id': service.id}) }}" class="btn btn-sm btn-secondary">Modifier</a>
-                    </td>
-                </tr>
-            {% endfor %}
-            </tbody>
-        </table>
+                    {% else %}
+                        0 reviews
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ path('app_pro_service_show', { id: service.id }) }}" class="btn btn-sm btn-info">View</a>
+                    <a href="{{ path('app_pro_service_edit', { id: service.id }) }}" class="btn btn-sm btn-warning">Edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="8">No services found.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
 
-        {# Future pagination #}
-        {# <div class="pagination"> {{ knp_pagination_render(services) }} </div> #}
-    {% endif %}
+    <div class="navigation d-flex justify-content-center mt-4">
+        {{ knp_pagination_render(services) }}
+    </div>
 {% endblock %}

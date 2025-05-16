@@ -47,7 +47,18 @@ class ServiceSearchFilterFormType extends AbstractType
                 'placeholder' => 'Sort by',
                 'label' => false,
             ])
-            ->add('submit', SubmitType::class, ['label' => 'Search']);
+            ->add('minRating', ChoiceType::class, [
+                'label' => 'Minimum Rating',
+                'required' => false,
+                'placeholder' => 'Any',
+                'choices' => [
+                    '1★ and up' => 1,
+                    '2★ and up' => 2,
+                    '3★ and up' => 3,
+                    '4★ and up' => 4,
+                    '5★ only' => 5,
+                ],
+            ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

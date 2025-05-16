@@ -227,4 +227,16 @@ class Service
         return $this->professionalProfile?->getUserProfile()->getFullName();
     }
 
+    public function getReviewStats(): array
+    {
+        $approvedReviews = $this->getApprovedReviews();
+        $total = count($approvedReviews);
+        $avg = $total > 0 ? array_sum(array_map(fn($r) => $r->getRating(), $approvedReviews)) / $total : null;
+
+        return [
+            'averageRating' => $avg,
+            'reviewCount' => $total,
+        ];
+    }
+
 }

@@ -1,26 +1,35 @@
-{# templates/partials/_listing_filters.html.twig #}
+{% set show_filters = showFilters ?? false %}
+
+{{ form_start(filterForm, { attr: { class: 'search-form' }, method: 'get' }) }}
+
 <div class="listing-search-bar">
-    {{ form_start(filterForm, { attr: { class: 'search-form' } }) }}
     <div class="input-group">
-        {{ form_widget(filterForm.keywords, {'attr': {'class': 'search-input', 'placeholder': 'Search by keywords'}}) }}
-        {{ form_widget(filterForm.location, {'attr': {'class': 'location-input', 'placeholder': 'Search by location'}}) }}
+        {{ form_widget(filterForm.keywords, {
+            'attr': {'class': 'search-input', 'placeholder': 'Search by keywords'}
+        }) }}
+        {{ form_widget(filterForm.location, {
+            'attr': {'class': 'location-input', 'placeholder': 'Search by location'}
+        }) }}
+
+        {# Sort By dropdown with auto-submit #}
+        {{ form_widget(filterForm.sortBy, {
+            'attr': {
+                'class': 'sort-by-select',
+                'onchange': 'this.form.submit()'
+            }
+        }) }}
+
         <button type="submit" class="btn btn-primary">Search</button>
     </div>
-    <button type="button" class="btn btn-secondary toggle-filters">Filters</button>
+    <button type="submit" name="toggle_filters" value="1" class="btn btn-secondary">Filters</button>
 </div>
 
-<div id="filter-sidebar" class="filter-sidebar" style="display: none;">
+<div id="filter-sidebar" class="filter-sidebar" style="{{ show_filters ? 'display: block;' : 'display: none;' }}">
     {% block extra_filters %}{% endblock %}
-    <button type="submit" class="btn btn-success mt-3">Apply Filters</button>
-    {{ form_end(filterForm, { render_rest: false }) }}
+    <div class="mt-3">
+        <button type="submit" class="btn btn-success">Apply Filters</button>
+        <a href="{{ path(app.request.attributes.get('_route')) }}" class="btn btn-outline-danger">Reset Filters</a>
+    </div>
 </div>
 
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const toggleBtn = document.querySelector('.toggle-filters');
-        const sidebar = document.getElementById('filter-sidebar');
-        toggleBtn?.addEventListener('click', () => {
-            sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
-        });
-    });
-</script>
+{{ form_end(filterForm) }}
