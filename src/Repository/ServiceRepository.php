@@ -48,6 +48,24 @@ class ServiceRepository extends ServiceEntityRepository
         return $qb;
     }
 
+    public function findFilteredServicesForAdmin(ServiceFilterData $filters): QueryBuilder
+    {
+        $qb = $this->createBaseQueryBuilder($filters);
+
+        // Apply visibility filter if specified
+        if ($filters->isVisible !== null) {
+            $qb->andWhere('s.isVisible = :visible')
+                ->setParameter('visible', $filters->isVisible);
+        }
+
+        // Apply approval status filter if specified
+        if ($filters->isApproved !== null) {
+            $qb->andWhere('s.isApproved = :approved')
+                ->setParameter('approved', $filters->isApproved);
+        }
+        return $qb;
+    }
+
     private function createBaseQueryBuilder(ServiceFilterData $filters): QueryBuilder
     {
         $qb = $this->createQueryBuilder('s')
