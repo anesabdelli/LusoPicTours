@@ -5,11 +5,14 @@ namespace App\Controller;
 use App\Entity\Booking;
 use App\Entity\User;
 use App\Form\BookingFormType;
+use App\Form\BookingSearchFilterFormType;
+use App\Model\BookingFilterData;
 use App\Repository\BookingRepository;
 use App\Repository\ServiceRepository;
 use App\Repository\UserRepository;
 use App\Service\SendEmailService;
 use Doctrine\ORM\EntityManagerInterface;
+use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -18,21 +21,37 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/booking')]
 final class BookingController extends AbstractController{
     #[Route(name: 'app_booking_index', methods: ['GET'])]
-    public function index(BookingRepository $bookingRepository): Response
-    {
-        // Récupérer l'utilisateur connecté
+    public function index(
+        Request $request,
+        BookingRepository $bookingRepository,
+        PaginatorInterface $paginator
+    ): Response {
         /** @var User $user */
         $user = $this->getUser();
-        if(!$user){
-            $this->addFlash('error','You must be logged in to view your bookings.');
+        if (!$user) {
+            $this->addFlash('error', 'You must be logged in to view your bookings.');
             return $this->redirectToRoute('app_login');
         }
 
-        // Ne récupérer que ses propres réservations
-        $bookings = $bookingRepository->findBy(['client' => $user], ['bookingDate' => 'DESC']);
+        $filterData = new BookingFilterData();
+        $filterForm = $this->createForm(BookingSearchFilterFormType::class, $filterData, [
+            'method' => 'GET',
+        ]);
+        $filterForm->handleRequest($request);
+
+        $qb = $bookingRepository->findFilteredBookingsForUser($filterData, $user);
+
+        $pagination = $paginator->paginate(
+            $qb,
+            $request->query->getInt('page', 1),
+            10,
+            ['wrap-queries' => true, 'useOutputWalkers' => true]
+        );
 
         return $this->render('booking/index.html.twig', [
-            'bookings' => $bookings,
+            'bookings'    => $pagination,
+            'filterForm'  => $filterForm->createView(),
+            'showFilters' => $request->query->getBoolean('toggle_filters', false),
         ]);
     }
 
