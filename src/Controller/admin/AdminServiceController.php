@@ -5,6 +5,8 @@ namespace App\Controller\admin;
 use App\Entity\Service;
 use App\Form\admin\AdminServiceFormType;
 use App\Form\admin\AdminServiceRejectionFormType;
+use App\Form\admin\AdminServiceSearchFilterFormType;
+use App\Model\ServiceFilterData;
 use App\Repository\ServiceRepository;
 use App\Service\SendEmailService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -22,25 +24,50 @@ class AdminServiceController extends AbstractController
     #[Route('/', name: 'admin_service_index')]
     public function index(Request $request, ServiceRepository $serviceRepository, PaginatorInterface $paginator): Response
     {
-        $query = $serviceRepository->createQueryBuilder('s')
-            ->orderBy('s.id', 'ASC');
+        $filterData = new ServiceFilterData();
 
-        $pagination = $paginator->paginate(
-            $query,
-            $request->query->getInt('page', 1),
-            10
-        );
+        // Prepare service type choices dynamically
+        $serviceTypes = $serviceRepository->findDistinctServiceTypes();
+        $serviceTypeChoices = array_combine($serviceTypes, $serviceTypes);
+
+        // Create filter form with admin-specific options
+        $form = $this->createForm(AdminServiceSearchFilterFormType::class, $filterData, [
+            'service_type_choices' => $serviceTypeChoices,
+            'method' => 'GET',
+        ]);
+        $form->handleRequest($request);
+
+        // Admin query includes all filters: type, visibility, professional, etc.
+        $query = $serviceRepository->findFilteredServicesForAdmin($filterData);
+
+        // Paginate results
+        $pagination = $paginator->paginate($query, $request->query->getInt('page', 1), 10, [
+            'wrap-queries' => true,
+            'useOutputWalkers' => true,
+        ]);
 
         return $this->render('admin/service/index.html.twig', [
             'services' => $pagination,
+            'filterForm' => $form->createView(),
+            'showFilters' => $request->query->getBoolean('toggle_filters', false),
         ]);
     }
 
+
     #[Route('/{id}', name: 'admin_service_show', methods: ['GET'])]
-    public function show(Service $service): Response
+    public function show(Request $request, Service $service): Response
     {
-        return $this->render('admin/service/show.html.twig', compact('service'));
+        $stats = $service->getReviewStats();
+
+        return $this->render('admin/service/show.html.twig', [
+            'service' => $service,
+            'averageRating' => $stats['averageRating'],
+            'reviewCount' => $stats['reviewCount'],
+            'reviews' => $service->getApprovedReviews(),
+            'showReviews' => $request->query->getBoolean('showReviews', false),
+        ]);
     }
+
 
     #[Route('/{id}/edit', name: 'admin_service_edit')]
     public function edit(Request $request, Service $service, EntityManagerInterface $em): Response

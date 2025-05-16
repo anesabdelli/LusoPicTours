@@ -1,6 +1,8 @@
 <?php
 namespace App\Model;
 
+use App\Entity\User;
+
 class ServiceFilterData
 {
     public ?string $keywords = null;
@@ -11,9 +13,12 @@ class ServiceFilterData
     public ?string $sortBy = null;
     public ?float $minRating = null;
 
-    // Pro-specific additions:
+    // Pro-Admin-specific additions:
     public ?bool $isApproved = null;
-    public ?int $minReviews = null;
     public ?int $minDuration = null;
     public ?int $maxDuration = null;
+
+    // Admin-specific additions:
+    public ?bool $isVisible = null;
+
 }
