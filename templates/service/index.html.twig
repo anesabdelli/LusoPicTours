@@ -5,8 +5,7 @@
 {% block body %}
     <h1>Available Services</h1>
 
-    {# Include the generic search & filter bar #}
-    {% include 'partials/_service_filters.html.twig' %}
+    {% include 'partials/serviceFilters/_service_filters_user.html.twig' %}
 
     <table border="1" cellpadding="10" cellspacing="0">
         <thead>
@@ -17,7 +16,7 @@
             <th>Duration</th>
             <th>Location</th>
             <th>Provider</th>
-            <th>Rating</th>  {# New column for Rating #}
+            <th>Rating</th>
             <th>Actions</th>
         </tr>
         </thead>
@@ -40,19 +39,17 @@
                     {% if service.averageRating is not null %}
                         ⭐ {{ service.averageRating|number_format(1) }} / 5
                         ({{ service.reviewCount }} review{{ service.reviewCount > 1 ? 's' : '' }})
+                        {% if service.reviewCount > 0 %}
+                            <a href="{{ path('app_service_show', { id: service.id, showReviews: 1 }) }}" class="btn btn-sm btn-primary">View Reviews</a>
+                        {% endif %}
                     {% else %}
                         0 reviews
-                    {% endif %}
-                    {# Show View Reviews button if there are approved reviews #}
-                    {% if service.reviewCount > 0 %}
-                        <a href="{{ path('app_service_show', { id: service.id, showReviews: 1 }) }}" class="btn btn-sm btn-primary">View Reviews</a>
                     {% endif %}
                 </td>
                 <td>
                     <a href="{{ path('app_service_show', { id: service.id }) }}" class="btn btn-sm btn-info">View</a>
                     <a href="{{ path('app_booking_new', { serviceId: service.id }) }}" class="btn btn-sm btn-success">Book</a>
                 </td>
-
             </tr>
         {% else %}
             <tr><td colspan="8">No services found.</td></tr>

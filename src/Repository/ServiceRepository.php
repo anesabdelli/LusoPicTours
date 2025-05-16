@@ -8,7 +8,6 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\QueryBuilder;
 
-
 class ServiceRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
@@ -26,27 +25,55 @@ class ServiceRepository extends ServiceEntityRepository
 
         return array_column($qb->getQuery()->getResult(), 'serviceType');
     }
+
     public function findFilteredServicesForUser(ServiceFilterData $filters): QueryBuilder
     {
-        $qb = $this->createQueryBuilder('s')
-            ->where('s.isVisible = true')
+        $qb = $this->createBaseQueryBuilder($filters);
+        $qb->andWhere('s.isVisible = true')
             ->andWhere('s.isApproved = true');
+        return $qb;
+    }
 
+    public function findFilteredServicesForPro(ServiceFilterData $filters, int $professionalId): QueryBuilder
+    {
+        $qb = $this->createBaseQueryBuilder($filters);
+        $qb->andWhere('s.professionalProfile = :pro')
+            ->setParameter('pro', $professionalId);
+
+        if ($filters->isApproved !== null) {
+            $qb->andWhere('s.isApproved = :approved')
+                ->setParameter('approved', $filters->isApproved);
+        }
+
+        return $qb;
+    }
+
+    private function createBaseQueryBuilder(ServiceFilterData $filters): QueryBuilder
+    {
+        $qb = $this->createQueryBuilder('s')
+            ->leftJoin('s.bookings', 'b')
+            ->leftJoin('b.review', 'r', 'WITH', 'r.isApproved = true')
+            ->groupBy('s.id');
+
+        // Keywords
         if ($filters->keywords) {
             $qb->andWhere('LOWER(s.title) LIKE :keywords OR LOWER(s.description) LIKE :keywords')
                 ->setParameter('keywords', '%' . strtolower($filters->keywords) . '%');
         }
 
+        // Location
         if ($filters->location) {
             $qb->andWhere('LOWER(s.location) LIKE :location')
                 ->setParameter('location', '%' . strtolower($filters->location) . '%');
         }
 
+        // Service Type
         if ($filters->serviceType) {
             $qb->andWhere('s.serviceType = :type')
                 ->setParameter('type', $filters->serviceType);
         }
 
+        // Price Range
         if ($filters->minPrice !== null) {
             $qb->andWhere('s.price >= :minPrice')
                 ->setParameter('minPrice', $filters->minPrice);
@@ -57,7 +84,24 @@ class ServiceRepository extends ServiceEntityRepository
                 ->setParameter('maxPrice', $filters->maxPrice);
         }
 
-        // Sort handling
+        // Duration (only for Pro filter)
+        if ($filters->minDuration !== null) {
+            $qb->andWhere('s.duration >= :minDuration')
+                ->setParameter('minDuration', $filters->minDuration);
+        }
+
+        if ($filters->maxDuration !== null) {
+            $qb->andWhere('s.duration <= :maxDuration')
+                ->setParameter('maxDuration', $filters->maxDuration);
+        }
+
+        // Minimum Rating
+        if ($filters->minRating !== null) {
+            $qb->having('AVG(r.rating) >= :minRating')
+                ->setParameter('minRating', $filters->minRating);
+        }
+
+        // Sorting
         switch ($filters->sortBy) {
             case 'price_asc':
                 $qb->orderBy('s.price', 'ASC');
@@ -66,12 +110,10 @@ class ServiceRepository extends ServiceEntityRepository
                 $qb->orderBy('s.price', 'DESC');
                 break;
             default:
-                $qb->orderBy('s.id', 'DESC'); // Newest
+                $qb->orderBy('s.id', 'DESC');
                 break;
         }
 
         return $qb;
     }
-
-
 }

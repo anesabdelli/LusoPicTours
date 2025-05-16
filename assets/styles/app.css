@@ -126,3 +126,13 @@ button.submit-btn:hover {
     margin-right: 0.5rem;
 }
 
+/* styles.css : pour les filtres dans la pages des services 'user' (index) */
+.filter-sidebar {
+    display: none;  /* Hide the sidebar by default */
+}
+
+.filter-sidebar.visible {
+    display: block; /* Show the sidebar when the 'visible' class is added */
+}
+
+

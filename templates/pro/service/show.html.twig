@@ -1,54 +1,53 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Service{% endblock %}
+{% block title %}{{ service.title }}{% endblock %}
 
 {% block body %}
-    <h1>Service</h1>
+    <h1>{{ service.title }}</h1>
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ service.id }}</td>
-            </tr>
-            <tr>
-                <th>Title</th>
-                <td>{{ service.title }}</td>
-            </tr>
-            <tr>
-                <th>Description</th>
-                <td>{{ service.description }}</td>
-            </tr>
-            <tr>
-                <th>ServiceType</th>
-                <td>{{ service.serviceType }}</td>
-            </tr>
-            <tr>
-                <th>Price</th>
-                <td>{{ service.price }}</td>
-            </tr>
-            <tr>
-                <th>Duration</th>
-                <td>{{ service.duration }}</td>
-            </tr>
-            <tr>
-                <th>Availability</th>
-                <td>{{ service.availability ? service.availability|json_encode : '' }}</td>
-            </tr>
-            <tr>
-                <th>Location</th>
-                <td>{{ service.location }}</td>
-            </tr>
-            <tr>
-                <th>IsApproved</th>
-                <td>{{ service.isApproved ? 'Yes' : 'No' }}</td>
-            </tr>
-        </tbody>
-    </table>
+    <p><strong>Type:</strong> {{ service.serviceType ?: '—' }}</p>
+    <p><strong>Price:</strong> €{{ service.price ?: 'N/A' }}</p>
+    <p><strong>Duration:</strong> {{ service.duration ?: 'N/A' }} mins</p>
+    <p><strong>Location:</strong> {{ service.location ?: '—' }}</p>
+    <p><strong>Status:</strong>
+        {% if service.isApproved is same as(null) %}
+            ⏳ Pending
+        {% elseif service.isApproved %}
+            ✅ Approved
+        {% else %}
+            ❌ Rejected
+        {% endif %}
+    </p>
+    <p><strong>Description:</strong> {{ service.description }}</p>
 
-    <a href="{{ path('app_pro_service_index') }}">back to list</a>
+    {% if service.averageRating is not null %}
+        <p>
+            <strong>Rating:</strong>
+            ⭐ {{ service.averageRating|number_format(1) }} / 5 ({{ service.reviewCount }} review{{ service.reviewCount > 1 ? 's' : '' }})
+            —
+            {% if showReviews %}
+                <a href="{{ path('app_pro_service_show', {'id': service.id}) }}">Hide Reviews</a>
+            {% else %}
+                <a href="{{ path('app_pro_service_show', {'id': service.id, 'showReviews': 1}) }}">View Reviews</a>
+            {% endif %}
+        </p>
+    {% endif %}
 
-    <a href="{{ path('app_pro_service_edit', {'id': service.id}) }}">edit</a>
+    {% if showReviews and reviews|length > 0 %}
+        <h2>Customer Reviews</h2>
+        <ul>
+            {% for review in reviews %}
+                <li>
+                    <strong>⭐ {{ review.rating }}</strong> — <em>{{ review.user ? review.user.getFullName() : 'Unknown' }}</em>
+                    <p>{{ review.comment }}</p>
+                    <small>Published: {{ review.date|date('Y-m-d H:i') }}</small>
+                    {% if review.isEdited %}<em>(edited)</em>{% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% elseif showReviews %}
+        <p>No reviews yet.</p>
+    {% endif %}
 
-    {{ include('pro/service/_delete_form.html.twig') }}
+    <a href="{{ path('app_pro_service_index') }}">← Back to My Services</a>
 {% endblock %}
