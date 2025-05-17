@@ -7,6 +7,8 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+
 
 #[ORM\Entity(repositoryClass: ProfessionalProfileRepository::class)]
 class ProfessionalProfile
@@ -20,34 +22,23 @@ class ProfessionalProfile
     #[ORM\JoinColumn(nullable: false)]
     private ?User $userProfile = null;
 
-    /*
-     * @Assert\NotBlank(message="Bio is required.")
-     * @Assert\Length(max=500, maxMessage="Bio should not be longer than 500 characters.")
-     */
+    #[Assert\NotBlank(message: "Bio is required.")]
     #[ORM\Column(type: Types::TEXT, nullable: false)]
     private ?string $bio = null;
 
-    /**
-     * @Assert\NotBlank(message="Professional Type is required.")
-     */
+    #[Assert\NotBlank(message: "Professional Type is required.")]
     #[ORM\Column(length: 50, nullable: false)]
     private ?string $professionalType = null;
 
-    /**
-     * @Assert\NotBlank(message="Activity Location is required.")
-     */
+    #[Assert\NotBlank(message: "Activity Location is required.")]
     #[ORM\Column(length: 255, nullable: false)]
     private ?string $activityLocation = null;
 
-    /**
-     * @Assert\NotBlank(message="Covered Area is required.")
-     */
+    #[Assert\NotBlank(message: "Covered Area is required.")]
     #[ORM\Column(type: Types::TEXT, nullable: false)]
     private ?string $coveredArea = null;
 
-    /**
-     * @Assert\Url(message="Please provide a valid portfolio URL.")
-     */
+    #[Assert\Url(message: "Please provide a valid portfolio URL.")]
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $portfolioUrl = null;
 
@@ -168,4 +159,14 @@ class ProfessionalProfile
 
         return $this;
     }
+
+    public function getFullName(): string
+    {
+        if ($this->userProfile === null) {
+            return '';
+        }
+
+        return trim($this->userProfile->getFirstName() . ' ' . $this->userProfile->getLastName());
+    }
+
 }

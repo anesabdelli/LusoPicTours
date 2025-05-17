@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+{% block title %}Détails Paiement{% endblock %}
+
+{% block body %}
+    <h1>Détails du Paiement</h1>
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <tr><th>ID</th><td>{{ payment.id }}</td></tr>
+        <tr><th>Date de paiement</th><td>{{ payment.date ? payment.date|date('Y-m-d H:i') : '' }}</td></tr>
+        <tr><th>Montant</th><td>{{ payment.amount }}</td></tr>
+        <tr><th>Méthode</th><td>{{ payment.method }}</td></tr>
+        <tr><th>Statut</th><td>{{ payment.status }}</td></tr>
+        <tr><th>Réservation (ID)</th><td>{{ payment.booking ? payment.booking.id : '❌' }}</td></tr>
+    </table>
+
+    <a href="{{ path('admin_payment_edit', {id: payment.id}) }}">✏️ Modifier</a> |
+    <a href="{{ path('admin_payment_index') }}">⬅️ Retour à la liste</a>
+{% endblock %}
