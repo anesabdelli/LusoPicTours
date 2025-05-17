@@ -6,15 +6,38 @@ use App\Entity\Booking;
 use App\Entity\Payment;
 use App\Service\SendEmailService;
 use Doctrine\ORM\EntityManagerInterface;
+use Knp\Component\Pager\PaginatorInterface;
 use Stripe\Checkout\Session;
 use Stripe\Stripe;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class PaymentController extends AbstractController
 {
+    #[Route('/my-payments', name: 'client_payment_index')]
+    #[IsGranted('ROLE_USER')]
+    public function index(
+        EntityManagerInterface $em,
+        PaginatorInterface $paginator,
+        Request $request
+    ): Response {
+        $user = $this->getUser();
+        $query = $em->getRepository(Payment::class)->getUserPaymentsQuery($user);
+
+        $pagination = $paginator->paginate(
+            $query,
+            $request->query->getInt('page', 1),
+            10 // items per page
+        );
+
+        return $this->render('payment/index.html.twig', [
+            'payments' => $pagination,
+        ]);
+    }
     #[Route('/booking/{id}/pay', name: 'app_payment_checkout')]
     public function checkout(Booking $booking, EntityManagerInterface $em): Response
     {

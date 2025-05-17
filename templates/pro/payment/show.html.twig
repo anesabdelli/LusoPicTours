@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Payment Details{% endblock %}
+
+{% block body %}
+    <h1>Payment Details</h1>
+
+    <ul>
+        <li><strong>Date:</strong> {{ payment.date|date('Y-m-d H:i') }}</li>
+        <li><strong>Amount:</strong> {{ payment.amount }} €</li>
+        <li><strong>Method:</strong> {{ payment.method|capitalize }}</li>
+        <li><strong>Status:</strong> {{ payment.status|capitalize }}</li>
+        <li><strong>Booking ID:</strong> #{{ payment.booking.id }}</li>
+        <li><strong>Client:</strong> {{ payment.booking.client.email }}</li>
+        <li><strong>Service:</strong> {{ payment.booking.service.title }}</li>
+    </ul>
+
+    <a href="{{ path('pro_payment_index') }}">← Back to list</a>
+{% endblock %}

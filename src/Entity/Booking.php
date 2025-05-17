@@ -22,7 +22,7 @@ class Booking
     private ?\DateTimeInterface $bookingDate = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private ?string $status = 'en attente'; // TODO : change to english 'pending'
+    private ?string $status = null;
 
     #[ORM\Column(nullable: true)]
     private ?int $numberOfPeople = null;
@@ -40,7 +40,7 @@ class Booking
     public function __construct()
     {
         $this->bookingDate = new \DateTime();
-        $this->status = 'en attente'; // TODO : change to english 'pending'
+        $this->status = 'pending';
     }
 
     public function getId(): ?int

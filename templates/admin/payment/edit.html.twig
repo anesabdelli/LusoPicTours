@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+{% block title %}Modifier Paiement{% endblock %}
+
+{% block body %}
+    <h1>Modifier Paiement</h1>
+
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button type="submit">Enregistrer</button>
+    {{ form_end(form) }}
+
+    <a href="{{ path('admin_payment_show', {id: payment.id}) }}">⬅️ Retour aux détails</a> |
+    <a href="{{ path('admin_payment_index') }}">⬅️ Retour à la liste</a>
+{% endblock %}

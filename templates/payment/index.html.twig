@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes paiements{% endblock %}
+
+{% block body %}
+    <h1>Mes paiements</h1>
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+        <tr>
+            <th>Date</th>
+            <th>Montant</th>
+            <th>Méthode</th>
+            <th>Statut</th>
+            <th>Service</th>
+            <th>Prestataire</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for payment in payments %}
+            <tr>
+                <td>{{ payment.date ? payment.date|date('Y-m-d H:i') : '' }}</td>
+                <td>{{ payment.amount }} €</td>
+                <td>{{ payment.method|capitalize }}</td>
+                <td>{{ payment.status|capitalize }}</td>
+                <td>{{ payment.booking.service.title }}</td>
+                <td>{{ payment.booking.service.professionalProfile.fullName }}</td>
+                <td>
+                    <a href="{{ path('app_booking_show', {id: payment.booking.id}) }}">👁️ Détails réservation</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="7">Aucun paiement trouvé.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="navigation d-flex justify-content-center mt-4">
+        {{ knp_pagination_render(payments) }}
+    </div>
+{% endblock %}
