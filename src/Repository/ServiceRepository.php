@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Service;
+use App\Entity\User;
 use App\Model\ServiceFilterData;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -134,4 +135,16 @@ class ServiceRepository extends ServiceEntityRepository
 
         return $qb;
     }
+    public function findServicesByProfessional(User $user): array
+    {
+        return $this->createQueryBuilder('s')
+            ->join('s.professionalProfile', 'pp')
+            ->join('pp.userProfile', 'u')
+            ->where('u = :user')
+            ->setParameter('user', $user)
+            ->orderBy('s.title', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
 }

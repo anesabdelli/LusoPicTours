@@ -4,6 +4,9 @@ namespace App\Controller;
 
 use App\Entity\Booking;
 use App\Entity\Payment;
+use App\Entity\User;
+use App\Form\PaymentSearchFilterFormType;
+use App\Model\PaymentFilterData;
 use App\Service\SendEmailService;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
@@ -25,19 +28,39 @@ class PaymentController extends AbstractController
         PaginatorInterface $paginator,
         Request $request
     ): Response {
+        /** @var User $user */
         $user = $this->getUser();
-        $query = $em->getRepository(Payment::class)->getUserPaymentsQuery($user);
 
+        // 1. Prepare filter data and form
+        $filterData = new PaymentFilterData();
+        $filterForm = $this->createForm(PaymentSearchFilterFormType::class, $filterData, [
+            'method' => 'GET',
+        ]);
+        $filterForm->handleRequest($request);
+
+        // 2. Get query builder from repository with filters applied
+        $paymentRepository = $em->getRepository(Payment::class);
+        $queryBuilder = $paymentRepository->findFilteredPaymentsForUser($user, $filterData);
+
+        // 3. Paginate results
         $pagination = $paginator->paginate(
-            $query,
+            $queryBuilder,
             $request->query->getInt('page', 1),
-            10 // items per page
+            10, // items per page
+            [
+                'wrap-queries' => true,
+                'useOutputWalkers' => true,
+            ]
         );
 
+        // 4. Render template
         return $this->render('payment/index.html.twig', [
             'payments' => $pagination,
+            'filterForm' => $filterForm->createView(),
+            'showFilters' => $request->query->getBoolean('toggle_filters', false),
         ]);
     }
+
     #[Route('/booking/{id}/pay', name: 'app_payment_checkout')]
     public function checkout(Booking $booking, EntityManagerInterface $em): Response
     {

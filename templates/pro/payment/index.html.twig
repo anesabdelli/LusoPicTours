@@ -5,6 +5,8 @@
 {% block body %}
     <h1>Liste de mes paiements</h1>
 
+    {% include 'partials/paymentFilters/_payment_filters_pro.html.twig' %}
+
     <table border="1" cellpadding="10" cellspacing="0">
         <thead>
         <tr>
@@ -13,7 +15,8 @@
             <th>Montant</th>
             <th>Méthode</th>
             <th>Statut</th>
-            <th>Réservation (ID)</th>
+            <th>Service</th>
+            <th>Client Email</th>
             <th>Actions</th>
         </tr>
         </thead>
@@ -25,16 +28,26 @@
                 <td>{{ payment.amount }}</td>
                 <td>{{ payment.method|capitalize }}</td>
                 <td>{{ payment.status|capitalize }}</td>
-                <td>{{ payment.booking ? payment.booking.id : '❌' }}</td>
+                <td>
+                    {{ payment.booking and payment.booking.service
+                    ? payment.booking.service.title
+                    : 'N/A' }}
+                </td>
+                <td>
+                    {{ payment.booking and payment.booking.client
+                    ? payment.booking.client.email
+                    : 'N/A' }}
+                </td>
                 <td>
                     <a href="{{ path('pro_payment_show', {id: payment.id}) }}">👁️ Details</a>
                 </td>
             </tr>
         {% else %}
-            <tr><td colspan="7">Aucun paiement trouvé.</td></tr>
+            <tr><td colspan="8">Aucun paiement trouvé.</td></tr>
         {% endfor %}
         </tbody>
     </table>
+
 
     <div class="navigation d-flex justify-content-center mt-4">
         {{ knp_pagination_render(payments) }}
