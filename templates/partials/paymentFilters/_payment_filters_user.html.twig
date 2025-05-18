@@ -1,0 +1,50 @@
+{% extends 'partials/_listing_filters.html.twig' %}
+
+{% block extra_filters %}
+    <div class="payment-filters">
+
+        <h3>Filter by Amount</h3>
+        <div class="filter-group">
+            <div>
+                {{ form_label(filterForm.minAmount, 'Min Amount') }}
+                {{ form_widget(filterForm.minAmount, {
+                    'attr': {
+                        'class': 'min-amount-input',
+                        'placeholder': 'Min'
+                    }
+                }) }}
+            </div>
+            <div>
+                {{ form_label(filterForm.maxAmount, 'Max Amount') }}
+                {{ form_widget(filterForm.maxAmount, {
+                    'attr': {
+                        'class': 'max-amount-input',
+                        'placeholder': 'Max'
+                    }
+                }) }}
+            </div>
+        </div>
+
+        <h3>Filter by Payment Method</h3>
+        <div class="filter-group">
+            {{ form_label(filterForm.paymentMethod, 'Method') }}
+            {{ form_widget(filterForm.paymentMethod, {
+                'attr': {
+                    'class': 'method-select',
+                    'placeholder': 'All Methods'
+                }
+            }) }}
+        </div>
+
+        <h3>Filter by Status</h3>
+        <div class="filter-group">
+            {{ form_label(filterForm.status, 'Status') }}
+            {{ form_widget(filterForm.status, {
+                'attr': {
+                    'class': 'status-select',
+                    'placeholder': 'All Statuses'
+                }
+            }) }}
+        </div>
+    </div>
+{% endblock %}

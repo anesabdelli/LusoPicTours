@@ -5,6 +5,8 @@ namespace App\Controller\admin;
 
 use App\Entity\Payment;
 use App\Form\admin\AdminPaymentFormType;
+use App\Form\admin\AdminPaymentSearchFilterFormType;
+use App\Model\PaymentFilterData;
 use App\Repository\PaymentRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface; // <-- import paginator
@@ -18,22 +20,37 @@ class AdminPaymentController extends AbstractController
 {
     #[Route('/', name: 'admin_payment_index', methods: ['GET'])]
     public function index(
-        PaymentRepository $paymentRepository,
+        Request $request,
         PaginatorInterface $paginator,
-        Request $request
+        EntityManagerInterface $em
     ): Response {
-        // Use query builder or DQL for pagination, better than findAll()
-        $queryBuilder = $paymentRepository->createQueryBuilder('p')
-            ->orderBy('p.date', 'DESC');
+        // 1. Prepare filter data and form
+        $filterData = new PaymentFilterData();
+        $filterForm = $this->createForm(AdminPaymentSearchFilterFormType::class, $filterData, [
+            'method' => 'GET',
+        ]);
+        $filterForm->handleRequest($request);
 
+        // 2. Get repository and query builder with filters
+        $paymentRepository = $em->getRepository(Payment::class);
+        $queryBuilder = $paymentRepository->findFilteredPaymentsForAdmin($filterData);
+
+        // 3. Paginate results
         $pagination = $paginator->paginate(
-            $queryBuilder, // query, not result
-            $request->query->getInt('page', 1), // current page, default 1
-            10 // limit per page, adjust as needed
+            $queryBuilder,
+            $request->query->getInt('page', 1),
+            10,
+            [
+                'wrap-queries' => true,
+                'useOutputWalkers' => true,
+            ]
         );
 
+        // 4. Render template with pagination and filter form
         return $this->render('admin/payment/index.html.twig', [
-            'payments' => $pagination, // pass pagination to twig
+            'payments' => $pagination,
+            'filterForm' => $filterForm->createView(),
+            'showFilters' => $request->query->getBoolean('toggle_filters', false),
         ]);
     }
 
