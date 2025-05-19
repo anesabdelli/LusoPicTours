@@ -181,6 +181,7 @@
       <path value="$PROJECT_DIR$/vendor/paypal/paypal-server-sdk" />
       <path value="$PROJECT_DIR$/vendor/paypal/paypal-checkout-sdk" />
       <path value="$PROJECT_DIR$/vendor/paypal/paypalhttp" />
+      <path value="$PROJECT_DIR$/vendor/dama/doctrine-test-bundle" />
     </include_path>
   </component>
   <component name="PhpInterpreters">

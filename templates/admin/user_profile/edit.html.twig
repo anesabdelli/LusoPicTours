@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'utilisateur{% endblock %}
+
+{% block body %}
+    <h1>Modifier l'utilisateur #{{ user.id }}</h1>
+
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button class="btn btn-primary">✅ Enregistrer</button>
+    {{ form_end(form) }}
+
+    <form method="post" action="{{ path('admin_user_profile_delete', {id: user.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?');">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ user.id) }}">
+        <button class="btn btn-danger mt-3">🗑️ Supprimer ce compte</button>
+    </form>
+
+    <br>
+    <a href="{{ path('admin_user_profile_index') }}">← Retour à la liste</a>
+{% endblock %}

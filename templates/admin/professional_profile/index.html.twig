@@ -5,11 +5,16 @@
 {% block body %}
     <h1>Liste des profils professionnels</h1>
 
+    {% include 'partials/professional_profile/professional_profile_filters_admin.html.twig' %}
+
     <table border="1" cellpadding="10" cellspacing="0">
         <thead>
         <tr>
             <th>ID</th>
-            <th>Utilisateur</th>
+            <th>Prénom</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Bio</th>
             <th>Type</th>
             <th>Lieu</th>
             <th>Statut</th>
@@ -21,7 +26,10 @@
         {% for profile in profiles %}
             <tr>
                 <td>{{ profile.id }}</td>
+                <td>{{ profile.userProfile.firstName }}</td>
+                <td>{{ profile.userProfile.lastName }}</td>
                 <td>{{ profile.userProfile.email }}</td>
+                <td>{{ profile.bio }}</td>
                 <td>{{ profile.professionalType }}</td>
                 <td>{{ profile.activityLocation }}</td>
                 <td>
