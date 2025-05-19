@@ -43,7 +43,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $firstName = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
-    private ?string $profilePictureUrl = null;
+    private ?string $profilePicture = null;
 
     #[ORM\Column(length: 20, nullable: true)]
     private ?string $language = null;
@@ -202,14 +202,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     }
 
 
-    public function getProfilePictureUrl(): ?string
+    public function getProfilePicture(): ?string
     {
-        return $this->profilePictureUrl;
+        return $this->profilePicture;
     }
 
-    public function setProfilePictureUrl(?string $profilePictureUrl): static
+    public function setProfilePicture(?string $profilePicture): static
     {
-        $this->profilePictureUrl = $profilePictureUrl;
+        $this->profilePicture = $profilePicture;
 
         return $this;
     }

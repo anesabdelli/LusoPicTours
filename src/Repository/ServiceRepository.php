@@ -141,6 +141,8 @@ class ServiceRepository extends ServiceEntityRepository
             ->join('s.professionalProfile', 'pp')
             ->join('pp.userProfile', 'u')
             ->where('u = :user')
+            ->andWhere('pp.status = true')
+            ->andWhere('pp.isVisible = true')
             ->setParameter('user', $user)
             ->orderBy('s.title', 'ASC')
             ->getQuery()

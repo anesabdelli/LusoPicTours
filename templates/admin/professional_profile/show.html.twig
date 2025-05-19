@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin - Profil Professionnel #{{ profile.id }}{% endblock %}
+
+{% block body %}
+    <h1>Détails du profil professionnel #{{ profile.id }}</h1>
+
+    <ul>
+        <li><strong>Utilisateur:</strong> {{ profile.userProfile.email }}</li>
+        <li><strong>Bio:</strong> {{ profile.bio ?: 'Non renseigné' }}</li>
+        <li><strong>Type:</strong> {{ profile.professionalType ?: 'Non renseigné' }}</li>
+        <li><strong>Lieu:</strong> {{ profile.activityLocation ?: 'Non renseigné' }}</li>
+        <li><strong>Portfolio:</strong>
+            {% if profile.portfolioUrl %}
+                <a href="{{ profile.portfolioUrl }}" target="_blank">{{ profile.portfolioUrl }}</a>
+            {% else %}
+                Non renseigné
+            {% endif %}
+        </li>
+        <li><strong>Visibilité:</strong> {{ profile.isVisible ? '✅' : '❌' }}</li>
+        <li><strong>Statut:</strong>
+            {% if profile.status is same as(null) %}
+                ⏳
+            {% elseif profile.status %}
+                ✅
+            {% else %}
+                ❌
+            {% endif %}
+        </li>
+    </ul>
+
+    <a href="{{ path('admin_professional_profile_edit', {'id': profile.id}) }}">✏️ Modifier</a> |
+    <a href="{{ path('admin_professional_profile_index') }}">🔙 Retour</a>
+{% endblock %}

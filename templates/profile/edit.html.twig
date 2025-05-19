@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+{% block title %}Edit My Profile{% endblock %}
+{% block body %}
+    <div class="container mt-4">
+        <h2>Edit My Profile</h2>
+
+        {# Show current profile picture if exists #}
+        {% if app.user.profilePicture %}
+            <div class="mb-3">
+                <label>Current Profile Picture:</label><br>
+                <img src="{{ asset('uploads/profile_pictures/' ~ app.user.profilePicture) }}" alt="Profile Picture" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%;">
+            </div>
+        {% endif %}
+
+        {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-primary mt-2">Save</button>
+        {{ form_end(form) }}
+
+        <a href="{{ path('app_profile') }}" class="btn btn-link mt-2">← Back to my profile</a>
+    </div>
+{% endblock %}

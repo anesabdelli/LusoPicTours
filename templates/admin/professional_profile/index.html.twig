@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin - Profils Professionnels{% endblock %}
+
+{% block body %}
+    <h1>Liste des profils professionnels</h1>
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Utilisateur</th>
+            <th>Type</th>
+            <th>Lieu</th>
+            <th>Statut</th>
+            <th>Visibilité</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for profile in profiles %}
+            <tr>
+                <td>{{ profile.id }}</td>
+                <td>{{ profile.userProfile.email }}</td>
+                <td>{{ profile.professionalType }}</td>
+                <td>{{ profile.activityLocation }}</td>
+                <td>
+                    {% if profile.status is same as(null) %}
+                        ⏳
+                    {% elseif profile.status %}
+                        ✅
+                    {% else %}
+                        ❌
+                    {% endif %}
+                </td>
+                <td>{{ profile.isVisible ? '✅' : '❌' }}</td>
+                <td>
+                    <a href="{{ path('admin_professional_profile_show', {'id': profile.id}) }}">👁️ Détails</a> |
+                    <a href="{{ path('admin_professional_profile_edit', {'id': profile.id}) }}">✏️ Modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="7">Aucun profil professionnel trouvé.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="navigation d-flex justify-content-center mt-4">
+        {{ knp_pagination_render(profiles) }}
+    </div>
+{% endblock %}

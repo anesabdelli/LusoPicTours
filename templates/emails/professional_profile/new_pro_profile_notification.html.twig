@@ -1,0 +1,16 @@
+<h2>New Professional Profile Submitted – Moderation Required</h2>
+
+<ul>
+    <li><strong>User:</strong> {{ user.fullName }} ({{ user.email }})</li>
+    <li><strong>Profile Type:</strong> {{ professionalProfile.professionalType }}</li>
+    <li><strong>Activity Location:</strong> {{ professionalProfile.activityLocation }}</li>
+</ul>
+
+<p>Please visit the admin panel to approve or reject this professional profile.</p>
+
+<p>
+    <a href="{{ absolute_url(path('admin_professional_profile_edit', { id: professionalProfile.id })) }}"
+       style="display: inline-block; padding: 10px 20px; background-color: #009e22; color: white; text-decoration: none; border-radius: 4px;">
+        ✅ Approve Professional Profile
+    </a>
+</p>

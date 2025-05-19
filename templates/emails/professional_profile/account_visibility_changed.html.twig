@@ -1,0 +1,11 @@
+<h2>Professional Account {{ isVisible ? 'Reactivated' : 'Deactivated' }}</h2>
+
+<p>
+    The professional account of <strong>{{ user.fullName }}</strong> has been {{ isVisible ? 're-activated' : 'deactivated' }}.
+</p>
+
+<ul>
+    <li>Email: {{ user.email }}</li>
+    <li>Professional Type: {{ professionalProfile.professionalType }}</li>
+    <li>Location: {{ professionalProfile.activityLocation }}</li>
+</ul>

@@ -48,9 +48,18 @@ class ProfessionalProfile
     #[ORM\OneToMany(targetEntity: Service::class, mappedBy: 'professionalProfile')]
     private Collection $services;
 
+    #[ORM\Column(type: 'boolean', nullable: true)]
+    private ?bool $status = null; // null = pending, true = approved, false = refused
+
+    // pour masquer un profil pro pour tous les acteurs (sauf admin)
+    #[ORM\Column(options: ["default" => true])]
+    private ?bool $isVisible = true;
+
     public function __construct()
     {
         $this->services = new ArrayCollection();
+        $this->isVisible = true;
+        $this->status = null;
     }
 
     public function getId(): ?int
@@ -167,6 +176,44 @@ class ProfessionalProfile
         }
 
         return trim($this->userProfile->getFirstName() . ' ' . $this->userProfile->getLastName());
+    }
+
+    public function getStatus(): ?bool
+    {
+        return $this->status;
+    }
+
+    public function setStatus(?bool $status): self
+    {
+        $this->status = $status;
+        return $this;
+    }
+
+    // Optional helper methods for readability
+    public function isApproved(): bool
+    {
+        return $this->status === true;
+    }
+
+    public function isRefused(): bool
+    {
+        return $this->status === false;
+    }
+
+    public function isPending(): bool
+    {
+        return $this->status === null;
+    }
+
+    public function isVisible(): ?bool
+    {
+        return $this->isVisible;
+    }
+
+    public function setIsVisible(bool $isVisible): static
+    {
+        $this->isVisible = $isVisible;
+        return $this;
     }
 
 }
