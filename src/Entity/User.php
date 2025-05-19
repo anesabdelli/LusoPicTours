@@ -73,6 +73,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         $this->bookings = new ArrayCollection();
         $this->reviews = new ArrayCollection();
+        $this->roles=['ROLE_USER'];
     }
 
     public function getId(): ?int

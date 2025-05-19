@@ -4,7 +4,9 @@ namespace App\Controller\admin;
 
 use App\Entity\ProfessionalProfile;
 use App\Entity\User;
+use App\Form\admin\AdminProfessionalProfileSearchFilterFormType;
 use App\Form\AdminProfessionalProfileType;
+use App\Model\ProfessionalProfileFilterData;
 use App\Repository\ProfessionalProfileRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
@@ -19,20 +21,34 @@ use App\Service\SendEmailService; // add your email service
 // TODO : uncomment #[IsGranted('ROLE_ADMIN')]
 class AdminProfessionalProfileController extends AbstractController
 {
-    #[Route('/', name: 'admin_professional_profile_index')]
-    public function index(Request $request, ProfessionalProfileRepository $repository, PaginatorInterface $paginator): Response
-    {
-        $query = $repository->createQueryBuilder('p')
-            ->orderBy('p.id', 'ASC');
+    #[Route('/', name: 'admin_professional_profile_index', methods: ['GET'])]
+    public function index(
+        Request $request,
+        PaginatorInterface $paginator,
+        ProfessionalProfileRepository $repository // inject directly!
+    ): Response {
+        $filterData = new ProfessionalProfileFilterData();
+        $filterForm = $this->createForm(AdminProfessionalProfileSearchFilterFormType::class, $filterData, [
+            'method' => 'GET',
+        ]);
+        $filterForm->handleRequest($request);
 
-        $profiles = $paginator->paginate(
-            $query,
+        $queryBuilder = $repository->findFilteredProfilesForAdmin($filterData);
+
+        $pagination = $paginator->paginate(
+            $queryBuilder,
             $request->query->getInt('page', 1),
-            10
+            10,
+            [
+                'wrap-queries' => true,
+                'useOutputWalkers' => true,
+            ]
         );
 
         return $this->render('admin/professional_profile/index.html.twig', [
-            'profiles' => $profiles,
+            'profiles' => $pagination,
+            'filterForm' => $filterForm->createView(),
+            'showFilters' => $request->query->getBoolean('toggle_filters', false),
         ]);
     }
 
@@ -58,17 +74,33 @@ class AdminProfessionalProfileController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
 
-            // Si le status est "rejeté" (false), on rend le profil invisible
+            // Force visibility off if status is false
             if ($professionalProfile->getStatus() === false) {
                 $professionalProfile->setIsVisible(false);
             }
+            // If status is true, do NOT force visibility; keep what admin set manually
 
-            $em->flush();
-
-            // Notifier si le status a changé
+            // User roles update as before
             if ($originalStatus !== $professionalProfile->getStatus()) {
+                $user = $professionalProfile->getUserProfile();
+                $roles = $user->getRoles();
+
+                if ($professionalProfile->getStatus() === true) {
+                    if (!in_array('ROLE_PRO', $roles, true)) {
+                        $roles[] = 'ROLE_PRO';
+                        $user->setRoles($roles);
+                    }
+                } else {
+                    if (in_array('ROLE_PRO', $roles, true)) {
+                        $roles = array_filter($roles, fn($r) => $r !== 'ROLE_PRO');
+                        $user->setRoles(array_values($roles));
+                    }
+                }
+
                 $this->notifyStatusChange($professionalProfile, $sendEmailService);
             }
+
+            $em->flush();
 
             $this->addFlash('success', 'Profil professionnel mis à jour avec succès.');
 

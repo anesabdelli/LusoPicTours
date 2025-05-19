@@ -3,6 +3,7 @@
 namespace App\Controller\admin;
 
 use App\Entity\Booking;
+use App\Entity\User;
 use App\Form\admin\AdminBookingFormType;
 use App\Form\admin\AdminBookingSearchFilterFormType;
 use App\Model\BookingFilterData;

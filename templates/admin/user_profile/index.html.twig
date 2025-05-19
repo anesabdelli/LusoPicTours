@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin - Utilisateurs{% endblock %}
+
+{% block body %}
+    <h1>Liste des utilisateurs</h1>
+
+    {% include 'partials/userFilters/user_filters_admin.html.twig' %}
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Email</th>
+            <th>Nom</th>
+            <th>Vérifié</th>
+            <th>Rôles</th>
+            <th>Inscription</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.getFullName() ?: 'N/A' }}</td>
+                <td>{{ user.isVerified ? '✅' : '❌' }}</td>
+                <td>
+                    {% for role in user.roles %}
+                        <span class="badge bg-primary">{{ role }} |</span>
+                    {% endfor %}
+                </td>
+                <td>{{ user.registrationDate ? user.registrationDate|date('Y-m-d H:i') : 'N/A' }}</td>
+                <td>
+                    <a href="{{ path('admin_user_profile_show', {id: user.id}) }}">👁️ Voir</a> |
+                    <a href="{{ path('admin_user_profile_edit', {id: user.id}) }}">✏️ Modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="7">Aucun utilisateur trouvé.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,28 @@
+{# templates/professional_profile/professional_profile_filters_admin.html.twig #}
+{% extends 'partials/_listing_filters.html.twig' %}
+
+{% block extra_filters %}
+    <div class="professional-profile-filters">
+
+        <h3>Filter by Approval Status</h3>
+        <div class="filter-group">
+            {{ form_label(filterForm.isApproved, 'Approval Status') }}
+            {{ form_widget(filterForm.isApproved, {
+                'attr': {
+                    'class': 'approval-status-select'
+                }
+            }) }}
+        </div>
+
+        <h3>Filter by Visibility</h3>
+        <div class="filter-group">
+            {{ form_label(filterForm.isVisible, 'Visibility') }}
+            {{ form_widget(filterForm.isVisible, {
+                'attr': {
+                    'class': 'visibility-select'
+                }
+            }) }}
+        </div>
+
+    </div>
+{% endblock %}
