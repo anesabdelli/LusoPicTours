@@ -1,5 +1,4 @@
 {% extends 'base.html.twig' %}
-
 {% block title %}My Dashboard{% endblock %}
 
 {% block body %}
@@ -10,12 +9,20 @@
             <li><strong>First name:</strong> {{ user.firstName }}</li>
             <li><strong>Last name:</strong> {{ user.lastName }}</li>
             <li><strong>Email:</strong> {{ user.email }}</li>
-            {% if user.profilePictureUrl %}
-                <li><strong>Profile Picture:</strong> <img src="{{ user.profilePictureUrl }}" alt="Profile Picture" style="width: 100px; height: 100px;"></li>
+
+            {% if user.profilePicture %}
+                <li>
+                    <strong>Profile Picture:</strong><br>
+                    <img src="{{ asset('uploads/profile_pictures/' ~ user.profilePicture) }}" alt="Profile Picture"
+                         style="width: 100px; height: 100px; object-fit: cover; border-radius: 50%;">
+                </li>
             {% endif %}
+
             <li><strong>Language:</strong> {{ user.language }}</li>
             <li><strong>Registered on:</strong> {{ user.registrationDate|date('Y-m-d') }}</li>
         </ul>
+
+        <a href="{{ path('app_user_profile_edit') }}" class="btn btn-secondary">Edit My Profile</a>
 
         {% if professionalProfile is null %}
             <div class="mt-3">
@@ -37,10 +44,30 @@
                         Not provided
                     {% endif %}
                 </li>
+                <li><strong>Validation Status:</strong>
+                    {% if professionalProfile.status is null %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    {% elseif professionalProfile.status %}
+                        <span class="badge bg-success">Approved</span>
+                    {% else %}
+                        <span class="badge bg-danger">Refused</span>
+                    {% endif %}
+                </li>
             </ul>
 
-            <div class="mt-3">
+            <div class="mt-3 d-flex gap-2">
                 <a href="{{ path('app_professional_profile_edit') }}" class="btn btn-warning">Edit My Professional Info</a>
+
+                {# On affiche le bouton uniquement si status est approuvé (true) #}
+                {% if professionalProfile.status is same as(true) %}
+                    <form method="post" action="{{ path('app_professional_profile_toggle_visibility') }}"
+                          onsubmit="return confirm('Are you sure you want to {{ professionalProfile.isVisible ? 'deactivate' : 'reactivate' }} your professional account?');">
+                        <input type="hidden" name="_token" value="{{ csrf_token('toggle_visibility' ~ professionalProfile.id) }}">
+                        <button class="btn btn-outline-danger" type="submit">
+                            {{ professionalProfile.isVisible ? 'Deactivate Account' : 'Reactivate Account' }}
+                        </button>
+                    </form>
+                {% endif %}
             </div>
         {% endif %}
     </div>
