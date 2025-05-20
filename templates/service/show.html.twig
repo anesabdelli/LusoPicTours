@@ -1,58 +1,134 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ service.title }}{% endblock %}
+{% block title %}LusoPic Tours - {{ service.title }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    {{ encore_entry_link_tags('app') }}
+{% endblock %}
 
 {% block body %}
-    <h1>{{ service.title }}</h1>
+    <section class="page-header">
+        <h1 class="section-title">{{ service.title }}</h1>
+    </section>
 
-    <p><strong>Type:</strong> {{ service.serviceType ?: '—' }}</p>
-    <p><strong>Price:</strong> €{{ service.price ?: 'N/A' }}</p>
-    <p><strong>Duration:</strong> {{ service.duration ?: 'N/A' }} mins</p>
-    <p><strong>Location:</strong> {{ service.location ?: '—' }}</p>
+    <section class="service-detail">
+        <div class="service-info">
+            <div class="service-info-grid">
+                <div class="service-info-item">
+                    <span class="info-label"><i class="fas fa-tag"></i> Type</span>
+                    <span class="info-value">{{ service.serviceType ?: '—' }}</span>
+                </div>
 
-    <p><strong>Provider:</strong>
-        {% if service.professionalProfile %}
-            {{ service.professionalProfile.userProfile.firstName }} {{ service.professionalProfile.userProfile.lastName }}
-        {% else %}
-            Unknown
-        {% endif %}
-    </p>
+                <div class="service-info-item">
+                    <span class="info-label"><i class="fas fa-euro-sign"></i> Prix</span>
+                    <span class="info-value price">{{ service.price ? service.price ~ ' €' : 'Sur demande' }}</span>
+                </div>
 
-    <p><strong>Description:</strong> {{ service.description }}</p>
+                <div class="service-info-item">
+                    <span class="info-label"><i class="fas fa-hourglass-half"></i> Durée</span>
+                    <span class="info-value">{{ service.duration ?: '—' }} minutes</span>
+                </div>
 
-    {% if service.averageRating is not null %}
-        <p>
-            <strong>Rating:</strong>
-            ⭐ {{ service.averageRating|number_format(1) }} / 5 ({{ service.reviewCount }} review{{ service.reviewCount > 1 ? 's' : '' }})
-            —
-            {% if showReviews %}
-                <a href="{{ path('app_service_show', {'id': service.id}) }}">Hide Reviews</a>
-            {% else %}
-                <a href="{{ path('app_service_show', {'id': service.id, 'showReviews': 1}) }}">View Reviews</a>
+                <div class="service-info-item">
+                    <span class="info-label"><i class="fas fa-map-marker-alt"></i> Lieu</span>
+                    <span class="info-value">{{ service.location ?: '—' }}</span>
+                </div>
+
+                <div class="service-info-item">
+                    <span class="info-label"><i class="fas fa-user"></i> Guide</span>
+                    <span class="info-value">
+                        {% if service.professionalProfile %}
+                            {{ service.professionalProfile.userProfile.firstName }} {{ service.professionalProfile.userProfile.lastName }}
+                        {% else %}
+                            Non assigné
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+
+            <div class="service-description">
+                <h3>Description</h3>
+                <p>{{ service.description }}</p>
+            </div>
+
+            {% if service.averageRating is not null %}
+                <div class="service-rating-detail">
+                    <span class="stars">
+                        {% for i in 1..5 %}
+                            {% if i <= service.averageRating|round(0, 'floor') %}
+                                <i class="fas fa-star"></i>
+                            {% elseif i <= service.averageRating|round(0, 'ceil') and service.averageRating|round(1) - service.averageRating|round(0, 'floor') >= 0.5 %}
+                                <i class="fas fa-star-half-alt"></i>
+                            {% else %}
+                                <i class="far fa-star"></i>
+                            {% endif %}
+                        {% endfor %}
+                    </span>
+                    <span class="rating-text">
+                        {{ service.averageRating|number_format(1) }}/5 ({{ service.reviewCount }} avis)
+                        —
+                        {% if showReviews %}
+                            <a href="{{ path('app_service_show', {'id': service.id}) }}" class="review-toggle">Masquer les avis</a>
+                        {% else %}
+                            <a href="{{ path('app_service_show', {'id': service.id, 'showReviews': 1}) }}" class="review-toggle">Voir les avis</a>
+                        {% endif %}
+                    </span>
+                </div>
             {% endif %}
-        </p>
-    {% endif %}
+        </div>
 
-    {% if showReviews and reviews|length > 0 %}
-        <h2>Customer Reviews</h2>
-        <ul>
-            {% for review in reviews %}
-                <li>
-                    <strong>⭐ {{ review.rating }}</strong> — <em>{{ review.user ? review.user.getFullName() : 'Unknown' }}</em>
-                    <p>{{ review.comment }}</p>
-                    <small>Published: {{ review.date|date('Y-m-d H:i') }}</small>
-                    {% if review.isEdited %}<em>(edited)</em>{% endif %}
-                    {% if review.user == app.user %}
-                        <div>
-                            <a href="{{ path('app_review_edit', {'id': review.id, 'redirectService': service.id}) }}">Edit</a>
-                            {% include 'review/_delete.html.twig' with { review: review } %}
-                        </div>
-                    {% endif %}
-                </li>
-            {% endfor %}
-        </ul>
-    {% endif %}
+        {% if showReviews and reviews|length > 0 %}
+            <section class="service-reviews">
+                <h2 class="reviews-title">Avis des clients</h2>
+                <ul class="reviews-list">
+                    {% for review in reviews %}
+                        <li class="review-card">
+                            <div class="review-header">
+                                <span class="review-stars">
+                                    {% for i in 1..5 %}
+                                        {% if i <= review.rating %}
+                                            <i class="fas fa-star"></i>
+                                        {% else %}
+                                            <i class="far fa-star"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </span>
+                                <span class="review-author">
+                                    {{ review.user ? review.user.getFullName() : 'Anonyme' }}
+                                </span>
+                            </div>
 
-    <a href="{{ path('app_booking_new', { serviceId: service.id }) }}">Book this Service</a>
-    <a href="{{ path('app_service_index') }}">Back</a>
+                            <div class="review-content">
+                                <p>{{ review.comment }}</p>
+                            </div>
+
+                            <div class="review-footer">
+                                <small>Publié le {{ review.date|date('d/m/Y à H:i') }}</small>
+                                {% if review.isEdited %}<em>(modifié)</em>{% endif %}
+
+                                {% if review.user == app.user %}
+                                    <div class="review-actions">
+                                        <a href="{{ path('app_review_edit', {'id': review.id, 'redirectService': service.id}) }}" class="edit-link">
+                                            <i class="fas fa-edit"></i> Modifier
+                                        </a>
+                                        {% include 'review/_delete.html.twig' with { review: review } %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endif %}
+
+        <div class="service-buttons">
+            <a href="{{ path('app_booking_new', { serviceId: service.id }) }}" class="btn btn-primary">
+                <i class="fas fa-calendar-check"></i> Réserver ce service
+            </a>
+            <a href="{{ path('app_service_index') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Retour aux services
+            </a>
+        </div>
+    </section>
 {% endblock %}

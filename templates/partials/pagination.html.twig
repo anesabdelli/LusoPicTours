@@ -1,0 +1,48 @@
+<div class="pagination-container">
+    <nav class="pagination-nav">
+        {% if first is defined and current != first %}
+            <a class="pagination-arrow prev" href="{{ path(route, query|merge({(pageParameterName): first})) }}">
+                <i class="fas fa-angle-double-left"></i>
+            </a>
+        {% endif %}
+
+        {% if previous is defined %}
+            <a class="pagination-arrow prev" href="{{ path(route, query|merge({(pageParameterName): previous})) }}">
+                <i class="fas fa-angle-left"></i>
+            </a>
+        {% endif %}
+
+        <ul class="pagination-list">
+            {% for page in pagesInRange %}
+                {% if page != current %}
+                    <li class="pagination-item">
+                        <a class="pagination-link" href="{{ path(route, query|merge({(pageParameterName): page})) }}" data-page="{{ page }}">
+                            {{ page }}
+                        </a>
+                    </li>
+                {% else %}
+                    <li class="pagination-item active">
+                        <span class="pagination-link current" data-page="{{ page }}">
+                            {{ page }}
+                        </span>
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+
+        {% if next is defined %}
+            <a class="pagination-arrow next" href="{{ path(route, query|merge({(pageParameterName): next})) }}">
+                <i class="fas fa-angle-right"></i>
+            </a>
+        {% endif %}
+
+        {% if last is defined and current != last %}
+            <a class="pagination-arrow next" href="{{ path(route, query|merge({(pageParameterName): last})) }}">
+                <i class="fas fa-angle-double-right"></i>
+            </a>
+        {% endif %}
+    </nav>
+    <div class="pagination-info">
+        Page {{ current }} sur {{ last }}
+    </div>
+</div>

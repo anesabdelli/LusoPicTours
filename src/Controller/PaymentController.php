@@ -46,10 +46,11 @@ class PaymentController extends AbstractController
         $pagination = $paginator->paginate(
             $queryBuilder,
             $request->query->getInt('page', 1),
-            10, // items per page
+            12, // items per page
             [
                 'wrap-queries' => true,
                 'useOutputWalkers' => true,
+                'template' => 'Pagination/pagination.html.twig',
             ]
         );
 

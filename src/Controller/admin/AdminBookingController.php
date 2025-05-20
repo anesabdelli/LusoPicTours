@@ -41,8 +41,11 @@ final class AdminBookingController extends AbstractController
         $pagination = $paginator->paginate(
             $qb,
             $request->query->getInt('page', 1),
-            10,
-            ['wrap-queries' => true, 'useOutputWalkers' => true]
+            12,
+            [
+                'wrap-queries' => true,
+                'useOutputWalkers' => true,
+            ]
         );
 
         return $this->render('admin/booking/index.html.twig', [

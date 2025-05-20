@@ -1,0 +1,26 @@
+<nav class="main-nav">
+    <div class="nav-container">
+        <div class="logo">
+            <a href="{{ path('app_home') }}">LusoPic Tours</a>
+        </div>
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="{{ path('app_home') }}" class="active">Accueil</a></li>
+            <li><a href="{{ path('app_service_index') }}">Services</a></li>
+            <li><a href="{{ path('app_booking_index') }}">Réservations</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="{{ path('app_login') }}" class="login-btn">Connexion</a></li>
+        </ul>
+    </div>
+</nav>
+
+<script>
+    document.getElementById('menuToggle').addEventListener('click', function() {
+        document.querySelector('.nav-links').classList.toggle('active');
+        this.classList.toggle('active');
+    });
+</script>

@@ -1,46 +1,34 @@
 {% extends 'partials/_listing_filters.html.twig' %}
 
 {% block extra_filters %}
-    <div class="payment-filters">
-        {# === Common User Filters === #}
-
+    <div class="booking-filters commune admin">
         <h3>Filter by Payment Method</h3>
         <div class="filter-group">
             {{ form_label(filterForm.paymentMethod, 'Method') }}
-            {{ form_widget(filterForm.paymentMethod, {
-                'attr': {'class': 'payment-method-select'}
-            }) }}
+            {{ form_widget(filterForm.paymentMethod, {'attr': {'class': 'method-select'}}) }}
         </div>
 
         <h3>Filter by Professional</h3>
         <div class="filter-group">
             {{ form_label(filterForm.professionalEmail, 'Professional') }}
-            {{ form_widget(filterForm.professionalEmail, {
-                'attr': {'class': 'professional-select'}
-            }) }}
+            {{ form_widget(filterForm.professionalEmail, {'attr': {'class': 'professional-select'}}) }}
         </div>
 
         <h3>Filter by Status</h3>
         <div class="filter-group">
             {{ form_label(filterForm.status, 'Status') }}
-            {{ form_widget(filterForm.status, {
-                'attr': {'class': 'payment-status-select'}
-            }) }}
+            {{ form_widget(filterForm.status, {'attr': {'class': 'status-select'}}) }}
         </div>
 
         <h3>Filter by Date Range</h3>
         <div class="filter-group">
             <div>
                 {{ form_label(filterForm.startDate, 'Start Date') }}
-                {{ form_widget(filterForm.startDate, {
-                    'attr': {'class': 'start-date-input'}
-                }) }}
+                {{ form_widget(filterForm.startDate, {'attr': {'class': 'start-date-input'}}) }}
             </div>
             <div>
                 {{ form_label(filterForm.endDate, 'End Date') }}
-                {{ form_widget(filterForm.endDate, {
-                    'attr': {'class': 'end-date-input'}
-                }) }}
+                {{ form_widget(filterForm.endDate, {'attr': {'class': 'end-date-input'}}) }}
             </div>
         </div>
 
@@ -48,44 +36,30 @@
         <div class="filter-group">
             <div>
                 {{ form_label(filterForm.minAmount, 'Min Amount') }}
-                {{ form_widget(filterForm.minAmount, {
-                    'attr': {'class': 'min-amount-input', 'placeholder': 'e.g. 10'}
-                }) }}
+                {{ form_widget(filterForm.minAmount, {'attr': {'class': 'min-amount-input'}}) }}
             </div>
             <div>
                 {{ form_label(filterForm.maxAmount, 'Max Amount') }}
-                {{ form_widget(filterForm.maxAmount, {
-                    'attr': {'class': 'max-amount-input', 'placeholder': 'e.g. 500'}
-                }) }}
+                {{ form_widget(filterForm.maxAmount, {'attr': {'class': 'max-amount-input'}}) }}
             </div>
         </div>
 
         <h3>Filter by Service Title</h3>
         <div class="filter-group">
             {{ form_label(filterForm.serviceTitle, 'Service Title') }}
-            {{ form_widget(filterForm.serviceTitle, {
-                'attr': {'class': 'service-title-input', 'placeholder': 'Keyword...'}
-            }) }}
+            {{ form_widget(filterForm.serviceTitle, {'attr': {'class': 'service-title-input'}}) }}
         </div>
-
-        {# === Admin-Specific Filters === #}
 
         <h3>Filter by Client</h3>
         <div class="filter-group">
             {{ form_label(filterForm.clientId, 'Client') }}
-            {{ form_widget(filterForm.clientId, {
-                'attr': {'class': 'client-select'}
-            }) }}
+            {{ form_widget(filterForm.clientId, {'attr': {'class': 'client-select'}}) }}
         </div>
-
 
         <h3>Filter by Specific Service</h3>
         <div class="filter-group">
             {{ form_label(filterForm.service, 'Service') }}
-            {{ form_widget(filterForm.service, {
-                'attr': {'class': 'service-select'}
-            }) }}
+            {{ form_widget(filterForm.service, {'attr': {'class': 'service-select'}}) }}
         </div>
-
     </div>
 {% endblock %}

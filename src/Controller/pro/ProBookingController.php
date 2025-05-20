@@ -40,8 +40,11 @@ final class ProBookingController extends AbstractController
         $pagination = $paginator->paginate(
             $qb,
             $request->query->getInt('page', 1),
-            10,
-            ['wrap-queries' => true, 'useOutputWalkers' => true]
+            12,
+            [
+                'wrap-queries' => true,
+                'useOutputWalkers' => true,
+            ]
         );
 
         return $this->render('pro/booking/index.html.twig', [

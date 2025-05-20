@@ -2,7 +2,6 @@
 
 {% block extra_filters %}
     <div class="booking-filters">
-
         <h3>Filter by Status</h3>
         <div class="filter-group">
             {{ form_label(filterForm.status) }}
@@ -12,7 +11,7 @@
         </div>
 
         <h3>Filter by Date Range</h3>
-        <div class="filter-group d-flex flex-column gap-2">
+        <div class="filter-group">
             <div>
                 {{ form_label(filterForm.fromDate) }}
                 {{ form_widget(filterForm.fromDate, {
@@ -50,6 +49,5 @@
                 attr: { class: 'service-select' }
             }) }}
         </div>
-
     </div>
 {% endblock %}

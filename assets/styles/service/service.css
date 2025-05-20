@@ -1,0 +1,646 @@
+/* Reviews Section */
+.service-reviews {
+    background-color: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    margin: 2rem 0;
+}
+
+.reviews-title {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f9f9f9;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', 'Arial', sans-serif;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+/* Page Header */
+.page-header {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 5rem 2rem;
+    position: relative;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+    padding-bottom: 1rem;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 4px;
+    background-color: #e74c3c;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.page-subtitle {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+/* Filters Section */
+.filters-section {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    padding: 2rem;
+    margin: -2rem auto 2rem;
+    max-width: 1200px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Service Grid */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.service-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid #f1f1f1;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+.service-card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.service-title {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: #2c3e50;
+}
+
+.service-type {
+    background-color: #3498db;
+    color: white;
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    align-self: flex-start;
+}
+
+.service-price {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #e74c3c;
+    margin-bottom: 0.8rem;
+}
+
+.service-duration, .service-location, .service-provider {
+    margin-bottom: 0.8rem;
+    color: #7f8c8d;
+}
+
+.service-rating {
+    margin: 1rem 0;
+    font-weight: 600;
+}
+
+.review-link {
+    color: #3498db;
+    margin-left: 0.5rem;
+    font-size: 0.9rem;
+    text-decoration: underline;
+}
+
+.service-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 1rem;
+}
+
+.btn {
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s ease;
+    display: inline-block;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.btn-view {
+    background-color: #f8f9fa;
+    color: #2c3e50;
+    border: 1px solid #dee2e6;
+    flex: 1;
+}
+
+.btn-view:hover {
+    background-color: #e9ecef;
+}
+
+.btn-book {
+    background-color: #e74c3c;
+    color: white;
+    box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+    flex: 1;
+}
+
+.btn-book:hover {
+    background-color: #c0392b;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(231, 76, 60, 0.4);
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem;
+    font-size: 1.2rem;
+    color: #7f8c8d;
+}
+
+/* Pagination */
+.pagination-container {
+    max-width: 1200px;
+    margin: 3rem auto 4rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.pagination-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 240, 240, 0.95));
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1), inset 0 0 10px rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.pagination-list {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 0.3rem;
+}
+
+.pagination-item {
+    transition: transform 0.3s ease;
+}
+
+.pagination-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.8);
+    color: #2c3e50;
+    font-family: 'Poppins', 'Arial', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-decoration: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.pagination-link:hover {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+}
+
+.current {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.pagination-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.8);
+    color: #2c3e50;
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.pagination-arrow i {
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: #2c3e50;
+    display: inline-block;
+    line-height: 1;
+    opacity: 1;
+}
+
+.pagination-arrow:hover i {
+    color: white;
+}
+
+.pagination-arrow:hover {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+}
+
+.pagination-arrow.disabled {
+    color: #bdc3c7;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: not-allowed;
+    opacity: 0.7;
+    box-shadow: none;
+}
+
+.pagination-arrow.disabled i {
+    color: #bdc3c7;
+}
+
+.pagination-arrow::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1px solid #2c3e50;
+    opacity: 0.3;
+}
+
+.pagination-arrow.disabled::after {
+    border-color: #bdc3c7;
+}
+
+.pagination-info {
+    margin-top: 0.5rem;
+    font-family: 'Poppins', 'Arial', sans-serif;
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    font-weight: 500;
+}
+
+/* Service Detail Page */
+.service-detail {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+}
+
+.service-detail .section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.service-info {
+    background-color: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
+}
+
+.service-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.service-info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin-bottom: 0.3rem;
+}
+
+.info-label i {
+    margin-right: 0.5rem;
+    color: #3498db;
+}
+
+.info-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.info-value.price {
+    color: #e74c3c;
+}
+
+.service-description {
+    border-top: 1px solid #f1f1f1;
+    padding-top: 1.5rem;
+    margin-top: 1rem;
+}
+
+.service-description h3 {
+    margin-bottom: 1rem;
+    color: #2c3e50;
+    font-size: 1.3rem;
+}
+
+.service-description p {
+    line-height: 1.8;
+    color: #555;
+}
+
+.service-rating-detail {
+    display: flex;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #f1f1f1;
+}
+
+.stars {
+    margin-right: 1rem;
+    color: #f39c12;
+}
+
+.stars i {
+    margin-right: 0.2rem;
+}
+
+.service-buttons {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.btn-primary {
+    background-color: #e74c3c;
+    color: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+    flex: 1;
+}
+
+.btn-primary:hover {
+    background-color: #c0392b;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(231, 76, 60, 0.4);
+}
+
+.btn-secondary {
+    background-color: #f8f9fa;
+    color: #2c3e50;
+    border: 1px solid #dee2e6;
+    padding: 1rem 2rem;
+    flex: 1;
+}
+
+.btn-secondary:hover {
+    background-color: #e9ecef;
+}
+
+/* Reviews Section */
+.service-reviews {
+    background-color: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    margin: 2rem 0;
+}
+
+.reviews-title {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: #2c3e50;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.reviews-title::after {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 3px;
+    background-color: #e74c3c;
+    bottom: 0;
+    left: 0;
+    border-radius: 2px;
+}
+
+.reviews-list {
+    list-style: none;
+}
+
+.review-card {
+    padding: 1.5rem;
+    border-bottom: 1px solid #f1f1f1;
+    position: relative;
+}
+
+.review-card:last-child {
+    border-bottom: none;
+}
+
+.review-card p {
+    margin: 0.8rem 0;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.review-card small {
+    color: #7f8c8d;
+    font-size: 0.85rem;
+}
+
+.review-card em {
+    color: #7f8c8d;
+    font-style: italic;
+}
+
+.review-actions {
+    margin-top: 0.8rem;
+}
+
+.review-actions a {
+    color: #3498db;
+    margin-right: 1rem;
+    font-size: 0.9rem;
+}
+
+.review-toggle {
+    color: #3498db;
+    font-size: 0.9rem;
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .services-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        padding: 1.5rem;
+    }
+
+    .service-detail {
+        padding: 0 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        padding: 4rem 1.5rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-buttons {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .service-detail .section-title {
+        font-size: 2rem;
+    }
+
+    .pagination-nav {
+        flex-wrap: wrap;
+        padding: 0.5rem;
+        justify-content: center;
+    }
+
+    .pagination-item,
+    .pagination-arrow {
+        margin: 0.2rem;
+    }
+
+    .pagination-link,
+    .pagination-arrow {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+
+    .pagination-arrow i {
+        font-size: 1.2rem;
+    }
+
+    .pagination-info {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-header {
+        padding: 3rem 1rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .filters-section {
+        padding: 1.5rem;
+        margin: -1.5rem auto 1.5rem;
+    }
+
+    .service-info, .service-reviews {
+        padding: 1.5rem;
+    }
+
+    .pagination-nav {
+        padding: 0.3rem;
+    }
+
+    .pagination-link,
+    .pagination-arrow {
+        width: 30px;
+        height: 30px;
+        font-size: 0.9rem;
+    }
+
+    .pagination-arrow i {
+        font-size: 1rem;
+    }
+
+    .pagination-info {
+        font-size: 0.7rem;
+    }
+}
