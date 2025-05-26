@@ -1,14 +1,28 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Modifier ma réservation{% endblock %}
+{% block title %}Edit My Booking{% endblock %}
 
 {% block body %}
-    <h1>Modifier ma réservation</h1>
+    <div class="booking-container">
+        <h1>Edit My Booking</h1>
 
-    {{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn btn-primary">Sauvegarder</button>
-    {{ form_end(form) }}
+        <div class="booking-form">
+            {{ form_start(form) }}
+            {% for child in form.children %}
+                {% if child.vars.name != '_token' and not child.rendered %}
+                    <div class="form-group">
+                        {{ form_label(child) }}
+                        {{ form_widget(child) }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+            {{ form_rest(form) }}
+            <button class="btn btn-primary">Save</button>
+            {{ form_end(form) }}
+        </div>
 
-    <a href="{{ path('app_booking_show', {'id': booking.id}) }}" class="btn btn-secondary">Annuler</a>
+        <div class="actions-wrapper">
+            <a href="{{ path('app_booking_show', {'id': booking.id}) }}" class="btn btn-secondary">Back to booking details</a>
+        </div>
+    </div>
 {% endblock %}

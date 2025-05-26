@@ -35,7 +35,7 @@ class AdminUsersController extends AbstractController
         $pagination = $paginator->paginate(
             $queryBuilder,
             $request->query->getInt('page', 1),
-            10,
+            12,
             [
                 'wrap-queries' => true,
                 'useOutputWalkers' => true,

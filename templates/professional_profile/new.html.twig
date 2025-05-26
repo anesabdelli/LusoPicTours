@@ -1,11 +1,17 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New ProfessionalProfile{% endblock %}
+{% block title %}Create Professional Profile{% endblock %}
 
 {% block body %}
-    <h1>Create new ProfessionalProfile</h1>
+    <div class="booking-container">
+        <h1 class="profile-header">Create Professional Profile</h1>
 
-    {{ include('professional_profile/_form.html.twig') }}
+        <div class="details-card profile-card">
+            {{ include('professional_profile/_form.html.twig', {'button_label': 'Create'}) }}
 
-    <a href="{{ path('app_profile') }}">back to list</a>
+            <div class="profile-actions mt-3">
+                <a href="{{ path('app_profile') }}" class="btn btn-link">Back to Profile</a>
+            </div>
+        </div>
+    </div>
 {% endblock %}

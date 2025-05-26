@@ -12,8 +12,20 @@ use Symfony\Component\Form\Extension\Core\Type\UrlType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
+/**
+ * Form type for creating and editing professional profiles.
+ *
+ * This form handles the input fields for a user's professional profile, including bio, location,
+ * covered area, portfolio URL, and professional type.
+ */
 class ProfessionalProfileFormType extends AbstractType
 {
+    /**
+     * Builds the form fields for the professional profile.
+     *
+     * @param FormBuilderInterface $builder The form builder
+     * @param array                $options The options for the form
+     */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -39,6 +51,11 @@ class ProfessionalProfileFormType extends AbstractType
             ]);
     }
 
+    /**
+     * Configures the options for this form type.
+     *
+     * @param OptionsResolver $resolver The resolver for the form options
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([

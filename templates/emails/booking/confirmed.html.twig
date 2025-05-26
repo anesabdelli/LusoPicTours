@@ -2,15 +2,30 @@
     <h1>Votre réservation a été confirmée !</h1>
 
     <p>Bonjour {{ booking.client.fullIdentifier }},</p>
-    <p>Votre réservation pour le service "{{ booking.service.title }}" a été confirmée.</p>
+
+    <p>
+        Votre réservation pour le service <strong>"{{ booking.service.title }}"</strong> a été confirmée par le prestataire.
+    </p>
+
     <p><strong>Détails de la réservation :</strong></p>
     <ul>
-        <li><strong>ID de la réservation:</strong> {{ booking.id }}</li>
-        <li><strong>Date de la réservation:</strong> {{ booking.bookingDate|date('d/m/Y H:i') }}</li>
-        <li><strong>Nombre de personnes:</strong> {{ booking.numberOfPeople }}</li>
-        <li><strong>Message du client:</strong> {{ booking.clientMessage ?: '— Aucun message —' }}</li>
+        <li><strong>ID de la réservation :</strong> {{ booking.id }}</li>
+        <li><strong>Date de la réservation :</strong> {{ booking.bookingDate|date('d/m/Y H:i') }}</li>
+        <li><strong>Nombre de personnes :</strong> {{ booking.numberOfPeople }}</li>
+        <li><strong>Message du client :</strong> {{ booking.clientMessage ?: '— Aucun message —' }}</li>
+        <li><strong>Montant à payer :</strong> {{ booking.service.price|number_format(2, ',', ' ') }} €</li>
     </ul>
 
-    <p>Nous vous remercions pour votre confiance et avons hâte de vous accueillir.</p>
-    <p>Cordialement,<br>L'équipe LusoPicTours</p>
+    <p>
+        Veuillez procéder au paiement pour finaliser votre réservation.
+    </p>
+
+    <p>
+        <a href="{{ url('app_payment_checkout', { id: booking.id }) }}" style="display:inline-block; padding:10px 20px; background-color:#1a73e8; color:#fff; text-decoration:none; border-radius:5px;">
+            📎 Payer maintenant
+        </a>
+    </p>
+
+    <p>Merci pour votre confiance,</p>
+    <p>L'équipe <strong>LusoPicTours</strong></p>
 {% endblock %}

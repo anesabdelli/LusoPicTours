@@ -28,6 +28,8 @@ class AdminBookingFormType extends AbstractType
                     'Cancelled' => 'cancelled',
                     'Completed' => 'completed',
                     'Refunded' => 'refunded',
+                    'Paid' => 'paid',
+
                 ],
             ])
             ->add('numberOfPeople')

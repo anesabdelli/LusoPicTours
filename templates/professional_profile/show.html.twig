@@ -1,20 +1,40 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Your Professional Profile{% endblock %}
+     {% block title %}Your Professional Profile{% endblock %}
 
-{% block body %}
-    <h1>Your Professional Profile</h1>
+     {% block body %}
+         <div class="booking-container">
+             <h1 class="profile-header">Your Professional Profile</h1>
 
-    <table class="table">
-        <tbody>
-        <tr><th>Bio</th><td>{{ professional_profile.bio }}</td></tr>
-        <tr><th>Activity Location</th><td>{{ professional_profile.activityLocation }}</td></tr>
-        <tr><th>Covered Area</th><td>{{ professional_profile.coveredArea }}</td></tr>
-        <tr><th>Portfolio Url</th><td>{{ professional_profile.portfolioUrl }}</td></tr>
-        </tbody>
-    </table>
+             <div class="details-card profile-card">
+                 <div class="profile-header-section">
+                     <div class="profile-info">
+                         <h2 class="profile-name">Professional Details</h2>
+                     </div>
+                 </div>
 
-    <a href="{{ path('app_professional_profile_edit') }}">Edit</a>
+                 <div class="professional-section">
+                     <div class="professional-grid">
+                         <div class="professional-item"><strong>Bio:</strong> {{ professional_profile.bio|default('Not provided') }}</div>
+                         <div class="professional-item"><strong>Activity Location:</strong> {{ professional_profile.activityLocation|default('Not provided') }}</div>
+                         <div class="professional-item"><strong>Covered Area:</strong> {{ professional_profile.coveredArea|default('Not provided') }}</div>
+                         <div class="professional-item"><strong>Portfolio URL:</strong> {% if professional_profile.portfolioUrl %}<a href="{{ professional_profile.portfolioUrl }}" target="_blank">{{ professional_profile.portfolioUrl }}</a>{% else %}Not provided{% endif %}</div>
+                         <div class="professional-item"><strong>Professional Type:</strong> {{ professional_profile.professionalType|default('Not provided') }}</div>
+                         <div class="professional-item"><strong>Validation Status:</strong>
+                             {% if professional_profile.status is null %}
+                                 <span class="badge bg-warning text-dark">Pending</span>
+                             {% elseif professional_profile.status %}
+                                 <span class="badge bg-success">Approved</span>
+                             {% else %}
+                                 <span class="badge bg-danger">Refused</span>
+                             {% endif %}
+                         </div>
+                     </div>
 
-    {{ include('professional_profile/_delete_form.html.twig') }}
-{% endblock %}
+                     <div class="professional-actions mt-3 d-flex gap-2">
+                         <a href="{{ path('app_professional_profile_edit') }}" class="btn btn-warning">Edit Professional Info</a>
+                     </div>
+                 </div>
+             </div>
+         </div>
+     {% endblock %}

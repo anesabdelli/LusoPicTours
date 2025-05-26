@@ -46,10 +46,11 @@ class PaymentController extends AbstractController
         $pagination = $paginator->paginate(
             $queryBuilder,
             $request->query->getInt('page', 1),
-            10, // items per page
+            12, // items per page
             [
                 'wrap-queries' => true,
                 'useOutputWalkers' => true,
+                'template' => 'Pagination/pagination.html.twig',
             ]
         );
 
@@ -125,6 +126,8 @@ class PaymentController extends AbstractController
         $payment->setDate(new \DateTime());
         $payment->setMethod('stripe');
         $payment->setStatus('completed');
+        // ✅ Update booking status to "paid"
+        $booking->setStatus('paid');
 
         $em->persist($payment);
         $em->flush();

@@ -1,0 +1,153 @@
+/* registration.css - Specific Styles for Registration Page */
+
+/* Container Styles */
+.registration-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.registration-content {
+    display: flex;
+    max-width: 1200px;
+    width: 100%;
+    gap: 2rem;
+}
+
+/* Welcome Section */
+.welcome-section {
+    flex: 1;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 400px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.welcome-text {
+    margin-bottom: auto;
+}
+
+.welcome-section h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.welcome-section p {
+    font-size: 1rem;
+    color: var(--secondary-text-color);
+    line-height: 1.6;
+}
+
+.welcome-logo {
+    max-width: 200px;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: auto;
+    margin-top: -2rem;
+}
+
+/* Form Section */
+.form-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.registration-card {
+    padding: 2rem;
+    width: 100%;
+    max-width: 400px;
+    transition: all 0.3s ease;
+}
+
+.registration-form h1 {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.form-footer {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin-top: 1rem;
+}
+
+.form-footer a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.form-footer a:hover {
+    color: #c0392b;
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .registration-content {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .welcome-section,
+    .form-section {
+        flex: none;
+        width: 100%;
+    }
+
+    .registration-card {
+        max-width: 100%;
+    }
+
+    .welcome-logo {
+        max-width: 150px;
+        margin-top: -1.5rem;
+    }
+
+    .welcome-section h2 {
+        font-size: 1.8rem;
+    }
+
+    .welcome-section p {
+        font-size: 0.95rem;
+    }
+
+    .registration-form h1 {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-section {
+        padding: 1.5rem;
+        min-height: 300px;
+    }
+
+    .welcome-section h2 {
+        font-size: 1.5rem;
+    }
+
+    .welcome-section p {
+        font-size: 0.9rem;
+    }
+
+    .welcome-logo {
+        max-width: 120px;
+        margin-top: -1rem;
+    }
+
+    .registration-card {
+        padding: 1.5rem;
+    }
+
+    .registration-form h1 {
+        font-size: 1.5rem;
+    }
+}

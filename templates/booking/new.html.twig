@@ -3,12 +3,25 @@
 {% block title %}New Booking{% endblock %}
 
 {% block body %}
-    <h1>Book a Service: {{ service.title }}</h1>
+    <div class="booking-container">
+        <h1>Book a Service: {{ service.title }}</h1>
 
-    {{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn btn-success">{{ button_label|default('Book Now') }}</button>
-    {{ form_end(form) }}
+        <div class="booking-form">
+            {{ form_start(form) }}
+            {% for child in form.children %}
+                {% if child.vars.name != '_token' and not child.rendered %}
+                    <div class="form-group">
+                        {{ form_label(child) }}
+                        {{ form_widget(child) }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+            <button class="btn btn-success">{{ button_label|default('Book Now') }}</button>
+            {{ form_end(form) }}
+        </div>
 
-    <a href="{{ path('app_booking_index') }}" class="btn btn-secondary">Back to My Bookings</a>
+        <div class="actions-wrapper">
+            <a href="{{ path('app_booking_index') }}" class="btn btn-secondary">Back to My Bookings</a>
+        </div>
+    </div>
 {% endblock %}

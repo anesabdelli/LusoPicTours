@@ -56,7 +56,7 @@
         </tbody>
     </table>
 
-    <div class="navigation d-flex justify-content-center mt-4">
-        {{ knp_pagination_render(reviews) }}
+    <div class="pagination-wrapper">
+        {{ knp_pagination_render(reviews, 'partials/pagination.html.twig') }}
     </div>
 {% endblock %}

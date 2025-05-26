@@ -1,0 +1,164 @@
+/* user.css - Specific Styles for User Profile */
+
+.profile-header {
+    font-size: 2.5rem;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.profile-card {
+    padding: 25px;
+}
+
+.profile-header-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.profile-picture-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    cursor: pointer;
+}
+
+.profile-picture {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #ecf0f1;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.profile-picture:hover {
+    border-color: var(--secondary-color);
+}
+
+.modify-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modify-permanent {
+    opacity: 1 !important;
+}
+
+.profile-picture-container:hover .modify-overlay {
+    opacity: 1;
+}
+
+.profile-picture-input {
+    display: none !important;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-name {
+    font-size: 1.8rem;
+    margin: 0 0 10px;
+}
+
+.profile-email,
+.profile-language,
+.profile-date {
+    font-size: 1rem;
+    color: var(--secondary-text-color);
+    margin: 5px 0;
+}
+
+.profile-actions,
+.profile-cta,
+.professional-actions,
+.profile-picture-actions {
+    margin-top: 20px;
+}
+
+.btn-edit {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 5px;
+    background-color: #95a5a6;
+    color: #fff;
+}
+
+.btn-edit:hover {
+    background-color: #7f8c8d;
+}
+
+.btn-become-pro {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 5px;
+}
+
+.btn-become-pro:hover {
+    background-color: #2980b9;
+}
+
+.btn-save {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 5px;
+}
+
+.professional-section {
+    margin-top: 30px;
+}
+
+.professional-title {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.professional-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.professional-item {
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ecf0f1;
+}
+
+.professional-item strong {
+    color: var(--text-color);
+}
+
+.portfolio-link {
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+.portfolio-link:hover {
+    text-decoration: underline;
+}
+
+.toggle-visibility-form,
+.delete-picture-form {
+    margin: 0;
+}
+
+.profile-form {
+    margin-top: 20px;
+}

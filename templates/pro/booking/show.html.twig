@@ -8,7 +8,7 @@
     <p><strong>Client email:</strong> {{ booking.client.email }}</p>
     <p><strong>Service title:</strong> {{ booking.service.title }}</p>
     <p><strong>Booking date:</strong> {{ booking.bookingDate|date('Y-m-d H:i') }}</p>
-    <p><strong>Status:</strong> {{ booking.status }}</p>
+    <p><strong>Status:</strong> {{ booking.status|capitalize }}</p>
     <p><strong>Client message:</strong> {{ booking.clientMessage }}</p>
 
     <a href="{{ path('app_pro_booking_index') }}">Back to list</a>

@@ -52,10 +52,13 @@ final class ProServiceController extends AbstractController
 
         $query = $serviceRepository->findFilteredServicesForPro($filterData, $professionalId);
 
-        $pagination = $paginator->paginate($query, $request->query->getInt('page', 1), 10, [
-            'wrap-queries' => true,
-            'useOutputWalkers' => true,
-        ]);
+        $pagination = $paginator->paginate($query, $request->query->getInt('page', 1),
+            12,
+            [
+              'wrap-queries' => true,
+              'useOutputWalkers' => true,
+            ]
+        );
 
         return $this->render('pro/service/index.html.twig', [
             'services' => $pagination,

@@ -1,49 +1,73 @@
-{% extends 'base.html.twig' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Log In{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    {% block stylesheets %}
+        {{ encore_entry_link_tags('app') }} {# Remove this if you're not using Webpack Encore #}
+    {% endblock %}
 
-{% block title %}Connection{% endblock %}
-
-{% block body %}
-    <div class="page-container">
-        <div class="page-left">
-            <h2>Welcome to LusoPicTours</h2>
-            <p>Work with talented people at the most affordable price to get the most out of your time and cost</p>
+    {% block javascripts %}
+        {% block importmap %}{{ importmap('app') }}{% endblock %}
+    {% endblock %}
+</head>
+<body>
+<div class="registration-container">
+    <div class="registration-content">
+        <div class="welcome-section">
+            <div class="welcome-text">
+                <h2>Welcome to LusoPicTours</h2>
+                <p>Collaborate with skilled professionals at competitive rates to maximize your time and budget.</p>
+            </div>
+            <img src="{{ asset('uploads/logo/lusopictours_black.png') }}" alt="LusoPicTours Logo" class="welcome-logo">
         </div>
-        <div class="page-right">
-            <form method="post" class="auth-form">
-                <h1 class="h3 mb-3 font-weight-normal">Connection</h1>
+        <div class="form-section">
+            <div class="login-card">
+                <form method="post" class="login-form">
+                    <h1>Log In</h1>
 
-                {% if error %}
-                    <div class="error-message">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-                {% endif %}
+                    {% if error %}
+                        <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                    {% endif %}
+                    {% for flash_message in app.flashes('success') %}
+                        <div class="alert alert-success">{{ flash_message }}</div>
+                    {% endfor %}
+                    {% for flash_message in app.flashes('danger') %}
+                        <div class="alert alert-danger">{{ flash_message }}</div>
+                    {% endfor %}
 
-                <div class="form-group">
-                    <label for="inputEmail">Email</label>
-                    <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-control" autocomplete="email" required autofocus>
-                </div>
+                    <div class="form-group">
+                        <label for="inputEmail" class="form-label">Email</label>
+                        <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-input" autocomplete="email" required autofocus>
+                    </div>
 
-                <div class="form-group">
-                    <label for="inputPassword">Password</label>
-                    <input type="password" name="password" id="inputPassword" class="form-control" autocomplete="current-password" required>
-                </div>
+                    <div class="form-group">
+                        <label for="inputPassword" class="form-label">Password</label>
+                        <input type="password" name="password" id="inputPassword" class="form-input" autocomplete="current-password" required>
+                    </div>
 
-                <input type="hidden" name="_csrf_token"
-                       value="{{ csrf_token('authenticate') }}"
-                >
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
 
-                <div class="checkbox mb-3">
-                    <label>
-                        <input type="checkbox" name="_remember_me"> Remember me
-                    </label>
-                </div>
+                    <div class="form-group">
+                        <label class="form-label checkbox-label">
+                            <input type="checkbox" name="_remember_me" class="form-checkbox"> Remember me
+                        </label>
+                    </div>
 
-                <button class="submit-btn" type="submit">Login</button>
-                <p><a href="{{ path('forgotten_password') }}">Forgotten your password?</a></p>
+                    <button class="btn btn-primary" type="submit">Log In</button>
 
-                <p class="form-footer">
-                    You don't have an account ?
-                    <a href="{{ path('app_register') }}">Create an account</a>
-                </p>
-            </form>
+                    <p class="form-footer">
+                        <a href="{{ path('forgotten_password') }}">Forgot your password?</a>
+                    </p>
+                    <p class="form-footer">
+                        Don’t have an account? <a href="{{ path('app_register') }}">Sign Up</a>
+                    </p>
+                </form>
+            </div>
         </div>
     </div>
-{% endblock %}
+</div>
+</body>
+</html>

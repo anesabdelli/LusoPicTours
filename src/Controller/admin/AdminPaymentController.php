@@ -1,5 +1,4 @@
 <?php
-// src/Controller/Admin/AdminPaymentController.php
 
 namespace App\Controller\admin;
 
@@ -39,7 +38,7 @@ class AdminPaymentController extends AbstractController
         $pagination = $paginator->paginate(
             $queryBuilder,
             $request->query->getInt('page', 1),
-            10,
+            12,
             [
                 'wrap-queries' => true,
                 'useOutputWalkers' => true,
@@ -49,7 +48,7 @@ class AdminPaymentController extends AbstractController
         // 4. Render template with pagination and filter form
         return $this->render('admin/payment/index.html.twig', [
             'payments' => $pagination,
-            'filterForm' => $filterForm->createView(),
+            'filterForm' => $filterForm,
             'showFilters' => $request->query->getBoolean('toggle_filters', false),
         ]);
     }
@@ -78,7 +77,7 @@ class AdminPaymentController extends AbstractController
 
         return $this->render('admin/payment/edit.html.twig', [
             'payment' => $payment,
-            'form' => $form->createView(),
+            'form' => $form,
         ]);
     }
     #[Route('/{id}/delete', name: 'admin_payment_delete', methods: ['POST'])]

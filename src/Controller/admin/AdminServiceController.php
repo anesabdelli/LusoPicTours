@@ -41,10 +41,13 @@ class AdminServiceController extends AbstractController
         $query = $serviceRepository->findFilteredServicesForAdmin($filterData);
 
         // Paginate results
-        $pagination = $paginator->paginate($query, $request->query->getInt('page', 1), 10, [
-            'wrap-queries' => true,
-            'useOutputWalkers' => true,
-        ]);
+        $pagination = $paginator->paginate($query, $request->query->getInt('page', 1),
+            12,
+            [
+              'wrap-queries' => true,
+              'useOutputWalkers' => true,
+            ]
+        );
 
         return $this->render('admin/service/index.html.twig', [
             'services' => $pagination,

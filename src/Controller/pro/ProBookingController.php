@@ -8,6 +8,7 @@ use App\Form\pro\ProBookingFormType;
 use App\Form\pro\ProBookingSearchFilterFormType;
 use App\Model\BookingFilterData;
 use App\Repository\BookingRepository;
+use App\Service\BookingStatusUpdaterService;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -36,112 +37,64 @@ final class ProBookingController extends AbstractController
         $form->handleRequest($request);
 
         $qb = $bookingRepository->findFilteredBookingsForPro($filterData, $pro);
-
-        $pagination = $paginator->paginate(
-            $qb,
-            $request->query->getInt('page', 1),
-            10,
-            ['wrap-queries' => true, 'useOutputWalkers' => true]
-        );
+        $pagination = $paginator->paginate($qb, $request->query->getInt('page', 1), 12, [
+            'wrap-queries' => true,
+            'useOutputWalkers' => true,
+        ]);
 
         return $this->render('pro/booking/index.html.twig', [
-            'bookings'   => $pagination,
+            'bookings' => $pagination,
             'filterForm' => $form->createView(),
-            'showFilters'=> $request->query->getBoolean('toggle_filters', false),
+            'showFilters' => $request->query->getBoolean('toggle_filters', false),
         ]);
     }
 
     #[Route('/{id}', name: 'app_pro_booking_details', methods: ['GET'])]
-    public function viewBookingDetails(Booking $booking): Response
+    public function show(Booking $booking): Response
     {
-        if ($this->getUser() !== $booking->getService()->getProfessionalProfile()->getUserProfile()) {
-            throw $this->createAccessDeniedException('You do not have access to this booking.');
+        /** @var User $user */
+        $user = $this->getUser();
+
+        if ($booking->getService()->getProfessionalProfile()->getId() !== $user->getId()) {
+            throw $this->createAccessDeniedException();
         }
 
-        return $this->render('pro/booking/details.html.twig', [
+        return $this->render('pro/booking/show.html.twig', [
             'booking' => $booking,
         ]);
     }
 
-    #[Route('/confirm/{id}', name: 'app_pro_booking_confirm', methods: ['GET', 'POST'])]
-    public function confirmBooking(int $id, BookingRepository $bookingRepository, EntityManagerInterface $entityManager, Request $request): Response
-    {
-        $booking = $bookingRepository->find($id);
-        if (!$booking) {
-            throw $this->createNotFoundException('Booking not found.');
+    #[Route('/{id}/edit', name: 'app_pro_booking_edit', methods: ['GET', 'POST'])]
+    public function edit(
+        Request $request,
+        Booking $booking,
+        EntityManagerInterface $entityManager,
+        BookingStatusUpdaterService $bookingStatusUpdater
+    ): Response {
+        /** @var User $user */
+        $user = $this->getUser();
+
+        if ($booking->getService()->getProfessionalProfile()->getId() !== $user->getId()) {
+            throw $this->createAccessDeniedException();
         }
+
+        $originalStatus = $booking->getStatus();
 
         $form = $this->createForm(ProBookingFormType::class, $booking, [
             'service' => $booking->getService(),
             'client' => $booking->getClient(),
         ]);
-
         $form->handleRequest($request);
+
         if ($form->isSubmitted() && $form->isValid()) {
-            $booking->setStatus('confirmed');
             $entityManager->flush();
 
-            $this->addFlash('success', 'Booking confirmed successfully.');
+            if ($booking->getStatus() !== $originalStatus) {
+                $bookingStatusUpdater->notifyStatusChange($booking);
+            }
+
+            $this->addFlash('success', 'Réservation mise à jour avec succès.');
             return $this->redirectToRoute('app_pro_booking_index');
-        }
-
-        return $this->render('pro/booking/payment_confirmed.html.twig', [
-            'form' => $form->createView(),
-            'booking' => $booking,
-        ]);
-    }
-
-    #[Route('/cancel/{id}', name: 'app_pro_booking_cancel', methods: ['GET', 'POST'])]
-    public function cancelBooking(int $id, BookingRepository $bookingRepository, EntityManagerInterface $entityManager, Request $request): Response
-    {
-        $booking = $bookingRepository->find($id);
-        if (!$booking) {
-            throw $this->createNotFoundException('Booking not found.');
-        }
-
-        $form = $this->createForm(ProBookingFormType::class, $booking, [
-            'service' => $booking->getService(),
-            'client' => $booking->getClient(),
-        ]);
-
-        $form->handleRequest($request);
-        if ($form->isSubmitted() && $form->isValid()) {
-            $booking->setStatus('cancelled');
-            $entityManager->flush();
-
-            $this->addFlash('success', 'Booking cancelled successfully.');
-            return $this->redirectToRoute('app_pro_booking_index');
-        }
-
-        return $this->render('pro/booking/cancel.html.twig', [
-            'form' => $form->createView(),
-            'booking' => $booking,
-        ]);
-    }
-
-    #[Route('/edit/{id}', name: 'app_pro_booking_edit', methods: ['GET', 'POST'])]
-    public function editBooking(int $id, Request $request, BookingRepository $bookingRepository, EntityManagerInterface $entityManager): Response
-    {
-        $booking = $bookingRepository->find($id);
-        if (!$booking) {
-            throw $this->createNotFoundException('Booking not found.');
-        }
-
-        if ($this->getUser() !== $booking->getService()->getProfessionalProfile()->getUserProfile()) {
-            throw $this->createAccessDeniedException('You do not have access to edit this booking.');
-        }
-
-        $form = $this->createForm(ProBookingFormType::class, $booking, [
-            'service' => $booking->getService(),
-            'client' => $booking->getClient(),
-        ]);
-
-        $form->handleRequest($request);
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
-
-            $this->addFlash('success', 'Booking updated successfully.');
-            return $this->redirectToRoute('app_pro_booking_details', ['id' => $booking->getId()]);
         }
 
         return $this->render('pro/booking/edit.html.twig', [
@@ -149,4 +102,35 @@ final class ProBookingController extends AbstractController
             'booking' => $booking,
         ]);
     }
+
+    #[Route('/{id}/change-status', name: 'app_pro_booking_change_status', methods: ['POST'])]
+    public function changeStatus(
+        Request $request,
+        Booking $booking,
+        EntityManagerInterface $entityManager,
+        BookingStatusUpdaterService $bookingStatusUpdater
+    ): Response {
+        /** @var User $user */
+        $user = $this->getUser();
+
+        if ($booking->getService()->getProfessionalProfile()->getId() !== $user->getId()) {
+            throw $this->createAccessDeniedException();
+        }
+
+        $newStatus = $request->request->get('status');
+
+        if (in_array($newStatus, ['pending', 'confirmed', 'cancelled', 'completed', 'refunded', 'paid'], true)) {
+            $booking->setStatus($newStatus);
+            $entityManager->flush();
+
+            $bookingStatusUpdater->notifyStatusChange($booking);
+
+            $this->addFlash('success', 'Statut de la réservation mis à jour.');
+        } else {
+            $this->addFlash('error', 'Statut invalide.');
+        }
+
+        return $this->redirectToRoute('app_pro_booking_index');
+    }
+
 }

@@ -1,63 +1,100 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Available Services{% endblock %}
+{% block title %}LusoPic Tours - Services Disponibles{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    {{ encore_entry_link_tags('app') }}
+{% endblock %}
 
 {% block body %}
-    <h1>Available Services</h1>
+    <section class="page-header">
+        <h1 class="section-title">Services Disponibles</h1>
+        <p class="page-subtitle">Découvrez notre sélection de services exceptionnels</p>
+    </section>
 
-    {% include 'partials/serviceFilters/_service_filters_user.html.twig' %}
+    <section class="filters-section">
+        {% include 'partials/serviceFilters/_service_filters_user.html.twig' %}
+    </section>
 
-    <table border="1" cellpadding="10" cellspacing="0">
-        <thead>
-        <tr>
-            <th>Title</th>
-            <th>Type</th>
-            <th>Price</th>
-            <th>Duration</th>
-            <th>Location</th>
-            <th>Provider</th>
-            <th>Rating</th>
-            <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
+    <section class="services-grid">
         {% for service in services %}
-            <tr>
-                <td>{{ service.title }}</td>
-                <td>{{ service.serviceType }}</td>
-                <td>{{ service.price ? service.price ~ ' €' : 'N/A' }}</td>
-                <td>{{ service.duration ? service.duration ~ ' min' : 'N/A' }}</td>
-                <td>{{ service.location ?: 'N/A' }}</td>
-                <td>
-                    {% if service.professionalProfile %}
-                        {{ service.professionalProfile.userProfile.firstName }} {{ service.professionalProfile.userProfile.lastName }}
-                    {% else %}
-                        ❌ Unknown
-                    {% endif %}
-                </td>
-                <td>
-                    {% if service.averageRating is not null %}
-                        ⭐ {{ service.averageRating|number_format(1) }} / 5
-                        ({{ service.reviewCount }} review{{ service.reviewCount > 1 ? 's' : '' }})
-                        {% if service.reviewCount > 0 %}
-                            <a href="{{ path('app_service_show', { id: service.id, showReviews: 1 }) }}" class="btn btn-sm btn-primary">View Reviews</a>
-                        {% endif %}
-                    {% else %}
-                        0 reviews
-                    {% endif %}
-                </td>
-                <td>
-                    <a href="{{ path('app_service_show', { id: service.id }) }}" class="btn btn-sm btn-info">View</a>
-                    <a href="{{ path('app_booking_new', { serviceId: service.id }) }}" class="btn btn-sm btn-success">Book</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr><td colspan="8">No services found.</td></tr>
-        {% endfor %}
-        </tbody>
-    </table>
+            <div class="service-card">
+                <div class="service-card-body">
+                    <h3 class="service-title">{{ service.title }}</h3>
+                    <span class="service-type">{{ service.serviceType }}</span>
 
-    <div class="navigation d-flex justify-content-center mt-4">
-        {{ knp_pagination_render(services) }}
+                    <p class="service-price">
+                        {% if service.price %}
+                            {{ service.price }} €
+                        {% else %}
+                            Prix sur demande
+                        {% endif %}
+                    </p>
+
+                    <p class="service-duration">
+                        <i class="fas fa-clock"></i>
+                        {% if service.duration %}
+                            {{ service.duration }} minutes
+                        {% else %}
+                            Durée flexible
+                        {% endif %}
+                    </p>
+
+                    <p class="service-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        {{ service.location ?: 'À déterminer' }}
+                    </p>
+
+                    <p class="service-provider">
+                        <i class="fas fa-user"></i>
+                        <strong>Guide:</strong>
+                        {% if service.professionalProfile %}
+                            {{ service.professionalProfile.userProfile.firstName }} {{ service.professionalProfile.userProfile.lastName }}
+                        {% else %}
+                            Non assigné
+                        {% endif %}
+                    </p>
+
+                    <div class="service-footer">
+                        <div class="service-rating">
+                            {% if service.averageRating is not null %}
+                                <span class="stars">
+                                    {% for i in 1..5 %}
+                                        {% if i <= service.averageRating|round(0, 'floor') %}
+                                            <i class="fas fa-star"></i>
+                                        {% elseif i <= service.averageRating|round(0, 'ceil') and service.averageRating|round(1) - service.averageRating|round(0, 'floor') >= 0.5 %}
+                                            <i class="fas fa-star-half-alt"></i>
+                                        {% else %}
+                                            <i class="far fa-star"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </span>
+                                <span class="rating-text">
+                                    {{ service.averageRating|number_format(1) }}/5
+                                    ({{ service.reviewCount }} avis)
+                                    {% if service.reviewCount > 0 %}
+                                        <a href="{{ path('app_service_show', { id: service.id, showReviews: 1 }) }}" class="review-link">Voir les avis</a>
+                                    {% endif %}
+                                </span>
+                            {% else %}
+                                <span class="no-rating">Aucun avis</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="service-actions">
+                            <a href="{{ path('app_service_show', { id: service.id }) }}" class="btn btn-view">Détails</a>
+                            <a href="{{ path('app_booking_new', { serviceId: service.id }) }}" class="btn btn-book">Réserver</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p class="no-results">Aucun service ne correspond à votre recherche. Veuillez modifier vos critères de filtre.</p>
+        {% endfor %}
+    </section>
+
+    <div class="pagination-wrapper">
+        {{ knp_pagination_render(services, 'partials/pagination.html.twig') }}
     </div>
 {% endblock %}

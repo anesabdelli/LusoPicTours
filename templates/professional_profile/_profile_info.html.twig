@@ -1,0 +1,49 @@
+<div class="professional-section">
+    <h3 class="professional-title">Professional Information</h3>
+    <div class="professional-grid">
+        <div class="professional-item">
+            <strong>Bio:</strong> {{ professionalProfile.bio|default('Not provided') }}
+        </div>
+        <div class="professional-item">
+            <strong>Activity Location:</strong> {{ professionalProfile.activityLocation|default('Not provided') }}
+        </div>
+        <div class="professional-item">
+            <strong>Covered Area:</strong> {{ professionalProfile.coveredArea|default('Not provided') }}
+        </div>
+        <div class="professional-item">
+            <strong>Professional Type:</strong> {{ professionalProfile.professionalType|default('Not provided') }}
+        </div>
+        <div class="professional-item">
+            <strong>Portfolio:</strong>
+            {% if professionalProfile.portfolioUrl %}
+                <a href="{{ professionalProfile.portfolioUrl }}" target="_blank" class="portfolio-link">{{ professionalProfile.portfolioUrl }}</a>
+            {% else %}
+                Not provided
+            {% endif %}
+        </div>
+        <div class="professional-item">
+            <strong>Validation Status:</strong>
+            {% if professionalProfile.status is null %}
+                <span class="badge bg-warning text-dark">Pending</span>
+            {% elseif professionalProfile.status %}
+                <span class="badge bg-success">Approved</span>
+            {% else %}
+                <span class="badge bg-danger">Refused</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="professional-actions mt-3 d-flex gap-2">
+        <a href="{{ path('app_professional_profile_edit') }}" class="btn btn-warning">Edit Professional Info</a>
+        {% if professionalProfile.status is same as(true) %}
+            <form method="post" action="{{ path('app_professional_profile_toggle_visibility') }}"
+                  onsubmit="return confirm('Are you sure you want to {{ professionalProfile.isVisible ? 'deactivate' : 'reactivate' }} your professional account?');"
+                  class="toggle-visibility-form">
+                <input type="hidden" name="_token" value="{{ csrf_token('toggle_visibility' ~ professionalProfile.id) }}">
+                <button type="submit" class="btn btn-outline-danger">
+                    {{ professionalProfile.isVisible ? 'Deactivate Professional Account' : 'Reactivate Professional Account' }}
+                </button>
+            </form>
+        {% endif %}
+    </div>
+</div>

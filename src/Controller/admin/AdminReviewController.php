@@ -25,7 +25,7 @@ class AdminReviewController extends AbstractController
         $pagination = $paginator->paginate(
             $query,
             $request->query->getInt('page', 1),
-            10
+            12
         );
 
         return $this->render('admin/review/index.html.twig', [

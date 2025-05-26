@@ -3,11 +3,81 @@
 {% block title %}Edit Review{% endblock %}
 
 {% block body %}
-    <h1>Edit Your Review</h1>
-    {{ form_start(form) }}
-    {{ form_row(form.rating) }}
-    {{ form_row(form.comment) }}
-    <button type="submit">Update</button>
-    {{ form_end(form) }}
-    <a href="{{ path('app_booking_index') }}">Back</a>
+    <div class="booking-container">
+        <h1>Edit Your Review</h1>
+
+        <div class="details-card">
+            {{ form_start(form) }}
+            {% if form_errors(form) %}
+                <div class="alert alert-danger mt-3" role="alert">
+                    {{ form_errors(form) }}
+                </div>
+            {% endif %}
+            <div class="form-group">
+                {{ form_label(form.rating) }}
+                <div class="star-rating">
+                    {{ form_widget(form.rating, {'attr': {'class': 'rating-input'}}) }}
+                    <div class="star-display" data-max="5">
+                        {% for i in 5..1 %}
+                            <label for="review_rating" data-value="{{ i }}">★</label>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="text-danger">{{ form_errors(form.rating) }}</div>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.comment) }}
+                {{ form_widget(form.comment) }}
+                <div class="text-danger">{{ form_errors(form.comment) }}</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update</button>
+            {{ form_end(form) }}
+        </div>
+
+        <div class="actions-wrapper">
+            <a href="{{ path('app_booking_index') }}" class="btn btn-secondary">Back to My Bookings</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const ratingInput = document.querySelector('.rating-input');
+            const starLabels = document.querySelectorAll('.star-display label');
+            const maxStars = parseInt(document.querySelector('.star-display').getAttribute('data-max'), 10);
+
+            // Set initial value
+            let currentValue = {{ form.rating.vars.value|default(0) }};
+            if (currentValue < 1 || currentValue > maxStars) currentValue = 0;
+            updateStars(currentValue);
+
+            // Handle star clicks
+            starLabels.forEach(label => {
+                label.addEventListener('click', function () {
+                    const value = parseInt(this.getAttribute('data-value'), 10);
+                    ratingInput.value = value;
+                    updateStars(value);
+                });
+            });
+
+            // Update star display
+            function updateStars(value) {
+                starLabels.forEach(label => {
+                    const labelValue = parseInt(label.getAttribute('data-value'), 10);
+                    label.style.color = labelValue <= value ? '#ffd700' : '#ccc';
+                });
+            }
+
+            // Ensure a value is set before submission
+            document.querySelector('form').addEventListener('submit', function (e) {
+                if (!ratingInput.value || ratingInput.value < 1 || ratingInput.value > maxStars) {
+                    e.preventDefault();
+                    alert('Please select a rating before submitting.');
+                    ratingInput.value = 1; // Default to 1 if invalid
+                    updateStars(1);
+                }
+            });
+        });
+    </script>
 {% endblock %}

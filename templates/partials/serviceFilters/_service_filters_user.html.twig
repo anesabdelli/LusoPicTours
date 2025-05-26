@@ -1,46 +1,50 @@
 {% extends 'partials/_listing_filters.html.twig' %}
 
 {% block extra_filters %}
-    <div class="service-filters">
-        <h3>Filter by Service Type</h3>
-        <div class="filter-group">
-            {{ form_label(filterForm.serviceType, 'Type') }}
-            {{ form_widget(filterForm.serviceType, {
-                'attr': {
-                    'class': 'service-type-select',
-                    'placeholder': 'All Types'
-                }
-            }) }}
-        </div>
+    <div class="service">
+        <div class="commune user">
+            <div class="service-filters">
+                <h3>Filter by Service Type</h3>
+                <div class="filter-group">
+                    {{ form_label(filterForm.serviceType, 'Type') }}
+                    {{ form_widget(filterForm.serviceType, {
+                        'attr': {
+                            'class': 'service-type-select',
+                            'placeholder': 'All Types'
+                        }
+                    }) }}
+                </div>
 
-        <h3>Filter by Price Range</h3>
-        <div class="filter-group">
-            <div>
-                {{ form_label(filterForm.minPrice, 'Min Price') }}
-                {{ form_widget(filterForm.minPrice, {
-                    'attr': {'class': 'min-price-input', 'placeholder': 'Min Price'}
-                }) }}
-            </div>
-            <div>
-                {{ form_label(filterForm.maxPrice, 'Max Price') }}
-                {{ form_widget(filterForm.maxPrice, {
-                    'attr': {'class': 'max-price-input', 'placeholder': 'Max Price'}
-                }) }}
-            </div>
-        </div>
+                <h3>Filter by Price Range</h3>
+                <div class="filter-group">
+                    <div>
+                        {{ form_label(filterForm.minPrice, 'Min Price') }}
+                        {{ form_widget(filterForm.minPrice, {
+                            'attr': {'class': 'min-price-input', 'placeholder': 'Min Price'}
+                        }) }}
+                    </div>
+                    <div>
+                        {{ form_label(filterForm.maxPrice, 'Max Price') }}
+                        {{ form_widget(filterForm.maxPrice, {
+                            'attr': {'class': 'max-price-input', 'placeholder': 'Max Price'}
+                        }) }}
+                    </div>
+                </div>
 
-        <h3>Filter by Reviews</h3>
-        <div class="filter-group">
-            {{ form_label(filterForm.minRating, 'Minimum Rating') }}
-            {{ form_widget(filterForm.minRating, {
-                'attr': {
-                    'class': 'min-rating-input',
-                    'placeholder': 'Any',
-                    'step': '0.1',
-                    'min': '1',
-                    'max': '5',
-                }
-            }) }}
+                <h3>Filter by Reviews</h3>
+                <div class="filter-group">
+                    {{ form_label(filterForm.minRating, 'Minimum Rating') }}
+                    {{ form_widget(filterForm.minRating, {
+                        'attr': {
+                            'class': 'min-rating-input',
+                            'placeholder': 'Any',
+                            'step': '0.1',
+                            'min': '1',
+                            'max': '5',
+                        }
+                    }) }}
+                </div>
+            </div>
         </div>
     </div>
 {% endblock %}
