@@ -3,25 +3,52 @@
 {% block title %}Review Details{% endblock %}
 
 {% block body %}
-    <h1>Review Details</h1>
+    <div class="booking-container">
+        <h1>Review Details</h1>
 
-    <p><strong>Service:</strong> {{ review.booking.service.title }}</p>
-    <p><strong>Rating:</strong> ⭐ {{ review.rating }}</p>
-    <p><strong>Comment:</strong> {{ review.comment }}</p>
-    <p><strong>Submitted by:</strong> {{ review.user?.getFullName() ?? 'Unknown' }}</p>
-    <p><strong>Date:</strong> {{ review.date|date('Y-m-d H:i') }}</p>
-    {% if review.isEdited %}
-        <p><em>(edited)</em></p>
-    {% endif %}
-    <p><strong>Status:</strong> {{ review.isApproved ? 'Approved' : 'Pending moderation' }}</p>
+        <div class="details-card">
+            <div class="detail-item">
+                <strong>Service:</strong> {{ review.booking.service.title }}
+            </div>
+            <div class="detail-item">
+                <strong>Rating:</strong> ⭐ {{ review.rating }}
+            </div>
+            <div class="detail-item">
+                <strong>Comment:</strong> {{ review.comment }}
+            </div>
+            <div class="detail-item">
+                <strong>Submitted by:</strong> {{ review.user?.getFullName() ?? 'Unknown' }}
+            </div>
+            <div class="detail-item">
+                <strong>Date:</strong> {{ review.date|date('Y-m-d H:i') }}
+            </div>
+            {% if review.isEdited %}
+                <div class="detail-item">
+                    <em>(edited)</em>
+                </div>
+            {% endif %}
+            <div class="detail-item">
+                <strong>Status:</strong> {{ review.isApproved ? 'Approved' : 'Pending moderation' }}
+            </div>
+        </div>
 
-    {% if review.user == app.user %}
-        <a href="{{ path('app_review_edit', {'id': review.id}) }}">Edit</a>
-        <form action="{{ path('app_review_delete', {'id': review.id}) }}" method="post">
-            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ review.id) }}">
-            <button type="submit">Delete</button>
-        </form>
-    {% endif %}
+        {% if review.user != app.user %}
+            <div class="alert alert-warning mt-3" role="alert">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                You cannot edit or delete this review as it was not submitted by you.
+            </div>
+        {% endif %}
 
-    <a href="{{ path('app_booking_index') }}">Back to Bookings</a>
+        <div class="actions-wrapper">
+            <a href="{{ path('app_booking_index') }}" class="btn btn-secondary">Back to My Bookings</a>
+
+            {% if review.user == app.user %}
+                <a href="{{ path('app_review_edit', {'id': review.id}) }}" class="btn btn-primary">Edit</a>
+                <form action="{{ path('app_review_delete', {'id': review.id}) }}" method="post">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ review.id) }}">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
 {% endblock %}

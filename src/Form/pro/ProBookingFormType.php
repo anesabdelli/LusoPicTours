@@ -5,6 +5,7 @@ namespace App\Form\pro;
 use App\Entity\Booking;
 use App\Entity\Service;
 use App\Entity\User;
+use phpDocumentor\Reflection\PseudoTypes\False_;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -18,7 +19,7 @@ class ProBookingFormType extends AbstractType
         $builder
             ->add('bookingDate', null, [
                 'widget' => 'single_text',
-                'disabled' => true,
+                'disabled' => false,
             ])
             ->add('status', ChoiceType::class, [
                 'choices' => [
@@ -27,6 +28,7 @@ class ProBookingFormType extends AbstractType
                     'Cancelled' => 'cancelled',
                     'Completed' => 'completed',
                     'Refunded' => 'refunded',
+                    'Paid' => 'paid',
                 ],
                 'label' => 'Statut de la réservation',
             ])

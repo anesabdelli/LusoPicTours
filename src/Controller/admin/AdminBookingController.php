@@ -8,7 +8,7 @@ use App\Form\admin\AdminBookingFormType;
 use App\Form\admin\AdminBookingSearchFilterFormType;
 use App\Model\BookingFilterData;
 use App\Repository\BookingRepository;
-use App\Service\SendEmailService;
+use App\Service\BookingStatusUpdaterService;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -28,7 +28,7 @@ final class AdminBookingController extends AbstractController
         Security $security
     ): Response {
         /** @var User $admin */
-        $admin = $security->getUser(); // Get the logged-in admin
+        $admin = $security->getUser();
 
         $filterData = new BookingFilterData();
         $form = $this->createForm(AdminBookingSearchFilterFormType::class, $filterData, [
@@ -49,9 +49,9 @@ final class AdminBookingController extends AbstractController
         );
 
         return $this->render('admin/booking/index.html.twig', [
-            'bookings'    => $pagination,
-            'filterForm'  => $form->createView(),
-            'admin'       => $admin, // pass admin to Twig if needed
+            'bookings' => $pagination,
+            'filterForm' => $form->createView(),
+            'admin' => $admin,
             'showFilters' => $request->query->getBoolean('toggle_filters', false),
         ]);
     }
@@ -69,7 +69,7 @@ final class AdminBookingController extends AbstractController
         Request $request,
         Booking $booking,
         EntityManagerInterface $entityManager,
-        SendEmailService $sendEmailService
+        BookingStatusUpdaterService $bookingStatusUpdater
     ): Response {
         $originalStatus = $booking->getStatus();
 
@@ -81,7 +81,7 @@ final class AdminBookingController extends AbstractController
 
             $newStatus = $booking->getStatus();
             if ($newStatus !== $originalStatus) {
-                $this->sendBookingStatusEmail($sendEmailService, $booking);
+                $bookingStatusUpdater->notifyStatusChange($booking);
             }
 
             $this->addFlash('success', 'Réservation mise à jour avec succès.');
@@ -99,7 +99,7 @@ final class AdminBookingController extends AbstractController
         Request $request,
         Booking $booking,
         EntityManagerInterface $entityManager,
-        SendEmailService $sendEmailService
+        BookingStatusUpdaterService $bookingStatusUpdater
     ): Response {
         if (!$this->isCsrfTokenValid('change_status' . $booking->getId(), $request->request->get('_token'))) {
             throw $this->createAccessDeniedException('Jeton CSRF invalide.');
@@ -107,11 +107,11 @@ final class AdminBookingController extends AbstractController
 
         $newStatus = $request->request->get('status');
 
-        if (in_array($newStatus, ['pending', 'confirmed', 'cancelled', 'completed', 'refunded'], true)) {
+        if (in_array($newStatus, ['pending', 'confirmed', 'cancelled', 'completed', 'refunded', 'paid'], true)) {
             $booking->setStatus($newStatus);
             $entityManager->flush();
 
-            $this->sendBookingStatusEmail($sendEmailService, $booking);
+            $bookingStatusUpdater->notifyStatusChange($booking);
             $this->addFlash('success', 'Statut de la réservation mis à jour.');
         } else {
             $this->addFlash('error', 'Statut invalide.');
@@ -125,22 +125,4 @@ final class AdminBookingController extends AbstractController
     {
         return $this->redirectToRoute('app_admin_booking_edit', ['id' => $booking->getId()]);
     }
-
-    /**
-     * Sends an email to the client using the appropriate template based on the booking status.
-     */
-    private function sendBookingStatusEmail(SendEmailService $sendEmailService, Booking $booking): void
-    {
-        $status = $booking->getStatus();
-        $templatePath = sprintf('booking/%s', $status);
-
-        $sendEmailService->send(
-            'no-reply@lusopictours.com',
-            $booking->getClient()->getEmail(),
-            'Mise à jour de votre réservation',
-            $templatePath,
-            ['booking' => $booking]
-        );
-    }
-
 }

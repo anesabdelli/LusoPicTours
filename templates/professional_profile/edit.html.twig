@@ -3,11 +3,17 @@
 {% block title %}Edit Your Professional Profile{% endblock %}
 
 {% block body %}
-    <h1>Edit Your Professional Profile</h1>
+    <div class="booking-container">
+        <h1 class="profile-header">Edit Your Professional Profile</h1>
 
-    {{ include('professional_profile/_form.html.twig', {'button_label': 'Update'}) }}
+        <div class="details-card profile-card">
+            <div class="professional-section">
+                {{ include('professional_profile/_form.html.twig', {'button_label': 'Update'}) }}
+            </div>
 
-    <a href="{{ path('app_profile') }}">Back to your profile</a>
-
-    {{ include('professional_profile/_delete_form.html.twig') }}
+            <div class="profile-actions mt-3 d-flex gap-2">
+                <a href="{{ path('app_profile') }}" class="btn btn-link">Back to Profile</a>
+            </div>
+        </div>
+    </div>
 {% endblock %}

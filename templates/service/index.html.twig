@@ -56,34 +56,36 @@
                         {% endif %}
                     </p>
 
-                    <div class="service-rating">
-                        {% if service.averageRating is not null %}
-                            <span class="stars">
-                                {% for i in 1..5 %}
-                                    {% if i <= service.averageRating|round(0, 'floor') %}
-                                        <i class="fas fa-star"></i>
-                                    {% elseif i <= service.averageRating|round(0, 'ceil') and service.averageRating|round(1) - service.averageRating|round(0, 'floor') >= 0.5 %}
-                                        <i class="fas fa-star-half-alt"></i>
-                                    {% else %}
-                                        <i class="far fa-star"></i>
+                    <div class="service-footer">
+                        <div class="service-rating">
+                            {% if service.averageRating is not null %}
+                                <span class="stars">
+                                    {% for i in 1..5 %}
+                                        {% if i <= service.averageRating|round(0, 'floor') %}
+                                            <i class="fas fa-star"></i>
+                                        {% elseif i <= service.averageRating|round(0, 'ceil') and service.averageRating|round(1) - service.averageRating|round(0, 'floor') >= 0.5 %}
+                                            <i class="fas fa-star-half-alt"></i>
+                                        {% else %}
+                                            <i class="far fa-star"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </span>
+                                <span class="rating-text">
+                                    {{ service.averageRating|number_format(1) }}/5
+                                    ({{ service.reviewCount }} avis)
+                                    {% if service.reviewCount > 0 %}
+                                        <a href="{{ path('app_service_show', { id: service.id, showReviews: 1 }) }}" class="review-link">Voir les avis</a>
                                     {% endif %}
-                                {% endfor %}
-                            </span>
-                            <span class="rating-text">
-                                {{ service.averageRating|number_format(1) }}/5
-                                ({{ service.reviewCount }} avis)
-                                {% if service.reviewCount > 0 %}
-                                    <a href="{{ path('app_service_show', { id: service.id, showReviews: 1 }) }}" class="review-link">Voir les avis</a>
-                                {% endif %}
-                            </span>
-                        {% else %}
-                            <span class="no-rating">Aucun avis</span>
-                        {% endif %}
-                    </div>
+                                </span>
+                            {% else %}
+                                <span class="no-rating">Aucun avis</span>
+                            {% endif %}
+                        </div>
 
-                    <div class="service-actions">
-                        <a href="{{ path('app_service_show', { id: service.id }) }}" class="btn btn-view">Détails</a>
-                        <a href="{{ path('app_booking_new', { serviceId: service.id }) }}" class="btn btn-book">Réserver</a>
+                        <div class="service-actions">
+                            <a href="{{ path('app_service_show', { id: service.id }) }}" class="btn btn-view">Détails</a>
+                            <a href="{{ path('app_booking_new', { serviceId: service.id }) }}" class="btn btn-book">Réserver</a>
+                        </div>
                     </div>
                 </div>
             </div>

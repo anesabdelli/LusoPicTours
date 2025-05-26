@@ -1,0 +1,12 @@
+<h2>Booking Cancelled</h2>
+
+<ul>
+    <li><strong>Service:</strong> {{ booking.service.title }}</li>
+    <li><strong>Client:</strong> {{ booking.client.fullName }} ({{ booking.client.email }})</li>
+    <li><strong>Booking Date:</strong> {{ booking.bookingDate|date('d/m/Y H:i') }}</li>
+    <li><strong>Status:</strong> {{ booking.status|capitalize }}</li>
+    <li><strong>Number of People:</strong> {{ booking.numberOfPeople }}</li>
+    <li><strong>Client Message:</strong><br>{{ booking.clientMessage ?: '— No message —' }}</li>
+</ul>
+
+<p>The client has cancelled this booking. No further action is required at this time.</p>

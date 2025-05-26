@@ -3,28 +3,55 @@
 {% block title %}Booking Details{% endblock %}
 
 {% block body %}
-    <h1>Détails de ma réservation</h1>
+    <div class="booking-container">
+        <h1>Booking Details</h1>
 
-    <table class="table">
-        <tr><th>Service</th>           <td>{{ booking.service.title }}</td></tr>
-        <tr><th>Date de réservation</th><td>{{ booking.bookingDate|date('Y-m-d H:i') }}</td></tr>
-        <tr><th>Statut</th>            <td>{{ booking.status }}</td></tr>
-        <tr><th>Personnes</th>         <td>{{ booking.numberOfPeople ?: '—' }}</td></tr>
-        <tr><th>Message client</th>    <td>{{ booking.clientMessage ?: '—' }}</td></tr>
-    </table>
+        <div class="details-card">
+            <div class="detail-item">
+                <strong>Service</strong>
+                <span>{{ booking.service.title }}</span>
+            </div>
+            <div class="detail-item">
+                <strong>Booking Date</strong>
+                <span>{{ booking.bookingDate|date('Y-m-d H:i') }}</span>
+            </div>
+            <div class="detail-item">
+                <strong>Status</strong>
+                <span>{{ booking.status|capitalize }}</span>
+            </div>
+            <div class="detail-item">
+                <strong>People</strong>
+                <span>{{ booking.numberOfPeople ?: '—' }}</span>
+            </div>
+            <div class="detail-item">
+                <strong>Client Message</strong>
+                <span>{{ booking.clientMessage ?: '—' }}</span>
+            </div>
+            {% if booking.status != 'pending' %}
+                <div class="review-card">
+                    <div class="review-status waiting">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        Action Restricted (Status: {{ booking.status|capitalize }})
+                    </div>
+                </div>
+            {% endif %}
+        </div>
 
-    <a href="{{ path('app_booking_index') }}" class="btn btn-secondary">Retour à mes réservations</a>
+        <div class="actions-wrapper">
+            <a href="{{ path('app_booking_index') }}" class="btn btn-secondary">Back to My Bookings</a>
 
-    {% if booking.status == 'en attente' %}
-        <a href="{{ path('app_booking_edit', {'id': booking.id}) }}" class="btn btn-primary">Modifier</a>
-        <form
-                method="post"
-                action="{{ path('app_booking_delete', {'id': booking.id}) }}"
-                style="display:inline"
-                onsubmit="return confirm('Confirmer la suppression ?');"
-        >
-            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ booking.id) }}">
-            <button class="btn btn-danger">Annuler</button>
-        </form>
-    {% endif %}
+            {% if booking.status == 'pending' %}
+                <a href="{{ path('app_booking_edit', {'id': booking.id}) }}" class="btn btn-primary">Edit</a>
+                <form
+                        method="post"
+                        action="{{ path('app_booking_cancel', {'id': booking.id}) }}"
+                        style="display:inline"
+                        onsubmit="return confirm('Are you sure you want to cancel this booking?');"
+                >
+                    <input type="hidden" name="_token" value="{{ csrf_token('cancel' ~ booking.id) }}">
+                    <button class="btn btn-danger">Cancel My Booking</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
 {% endblock %}

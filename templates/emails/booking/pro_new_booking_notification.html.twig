@@ -1,0 +1,19 @@
+<h2>New Booking Received – Action Required</h2>
+
+<ul>
+    <li><strong>Service:</strong> {{ booking.service.title }}</li>
+    <li><strong>Client:</strong> {{ booking.client.fullName }} ({{ booking.client.email }})</li>
+    <li><strong>Booking Date:</strong> {{ booking.bookingDate|date('d/m/Y H:i') }}</li>
+    <li><strong>Status:</strong> {{ booking.status|capitalize }}</li>
+    <li><strong>Number of People:</strong> {{ booking.numberOfPeople }}</li>
+    <li><strong>Client Message:</strong><br>{{ booking.clientMessage ?: '— No message —' }}</li>
+</ul>
+
+<p>Please review this booking and take action to accept it.</p>
+
+<p>
+    <a href="{{ absolute_url(path('app_pro_booking_edit', { id: booking.id })) }}"
+       style="display: inline-block; padding: 10px 20px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">
+        See Booking
+    </a>
+</p>

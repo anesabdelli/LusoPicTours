@@ -1,44 +1,70 @@
-{% extends 'base.html.twig' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Registration{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    {% block stylesheets %}
+        {{ encore_entry_link_tags('app') }} {# Remove this if you're not using Webpack Encore #}
+    {% endblock %}
 
-{% block title %}Registration{% endblock %}
-
-{% block body %}
-    <div class="page-container">
-        <div class="page-left">
-            <h2>Welcome to LusoPicTours</h2>
-            <p>Work with talented people at the most affordable price to get the most out of your time and cost</p>
-        </div>
-        <div class="page-right">
-            {{ form_start(registrationForm, {'attr': {'class': 'auth-form'}}) }}
-            <h1>Create an account</h1>
-
-            {% for field in [
-                registrationForm.firstName,
-                registrationForm.lastName,
-                registrationForm.email,
-                registrationForm.plainPassword.first,
-                registrationForm.plainPassword.second
-            ] %}
-                <div class="form-group">
-                    {{ form_label(field) }}
-                    {{ form_widget(field) }}
-                    {{ form_errors(field) }}
-                </div>
-            {% endfor %}
-
-            <div class="agree-terms-checkbox">
-                {{ form_label(registrationForm.agreeTerms) }}
-                {{ form_widget(registrationForm.agreeTerms) }}
-                {{ form_errors(registrationForm.agreeTerms) }}
+    {% block javascripts %}
+        {% block importmap %}{{ importmap('app') }}{% endblock %}
+    {% endblock %}
+</head>
+<body>
+<div class="registration-container">
+    <div class="registration-content">
+        <div class="welcome-section">
+            <div class="welcome-text">
+                <h2>Welcome to LusoPicTours</h2>
+                <p>Collaborate with skilled professionals at competitive rates to maximize your time and budget.</p>
             </div>
+            <img src="{{ asset('uploads/logo/lusopictours_black.png') }}" alt="LusoPicTours Logo" class="welcome-logo">
+        </div>
+        <div class="form-section">
+            <div class="registration-card">
+                {{ form_start(registrationForm, {'attr': {'class': 'registration-form'}}) }}
+                <h1>Register</h1>
+                {% for flash_message in app.flashes('success') %}
+                    <div class="alert alert-success">{{ flash_message }}</div>
+                {% endfor %}
+                {% for flash_message in app.flashes('danger') %}
+                    <div class="alert alert-danger">{{ flash_message }}</div>
+                {% endfor %}
 
-            <button type="submit" class="submit-btn">Signup</button>
+                {% for field in [
+                    registrationForm.firstName,
+                    registrationForm.lastName,
+                    registrationForm.email,
+                    registrationForm.plainPassword.first,
+                    registrationForm.plainPassword.second
+                ] %}
+                    <div class="form-group">
+                        {{ form_label(field, null, {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(field, {'attr': {'class': 'form-input'}}) }}
+                        {{ form_errors(field) }}
+                    </div>
+                {% endfor %}
 
-            <p class="form-footer">
-                Already have an account ?
-                <a href="{{ path('app_login') }}">Login</a>
-            </p>
-            {{ form_end(registrationForm) }}
+                <div class="form-group">
+                    <label class="form-label checkbox-label">
+                        {{ form_widget(registrationForm.agreeTerms, {'attr': {'class': 'form-checkbox'}}) }}
+                        {{ form_label(registrationForm.agreeTerms, null, {'label_attr': {'class': 'form-label'}}) | raw }}
+                        {{ form_errors(registrationForm.agreeTerms) }}
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Sign Up</button>
+
+                <p class="form-footer">
+                    Already have an account? <a href="{{ path('app_login') }}">Log In</a>
+                </p>
+                {{ form_end(registrationForm) }}
+            </div>
         </div>
     </div>
-{% endblock %}
+</div>
+</body>
+</html>

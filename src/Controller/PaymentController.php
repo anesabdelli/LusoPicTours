@@ -126,6 +126,8 @@ class PaymentController extends AbstractController
         $payment->setDate(new \DateTime());
         $payment->setMethod('stripe');
         $payment->setStatus('completed');
+        // ✅ Update booking status to "paid"
+        $booking->setStatus('paid');
 
         $em->persist($payment);
         $em->flush();

@@ -1,41 +1,66 @@
 <?php
-// src/Form/UserProfileFormType.php
 namespace App\Form;
 
 use App\Entity\User;
-use App\Form\Type\ImageUploadType;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\{FileType, TextType, ChoiceType};
+use Symfony\Component\Form\Extension\Core\Type\{
+    FileType,
+    TextType,
+    ChoiceType
+};
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\File;
 
 class UserProfileFormType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('firstName', TextType::class)
-            ->add('lastName', TextType::class)
+            ->add('firstName', TextType::class, [
+                'label' => 'First Name',
+                'attr' => ['class' => 'form-control']
+            ])
+            ->add('lastName', TextType::class, [
+                'label' => 'Last Name',
+                'attr' => ['class' => 'form-control']
+            ])
             ->add('email', TextType::class, [
-                'disabled' => true,   // disables editing, but still shows the email
-                'label' => 'Email Address'
+                'disabled' => true,
+                'label' => 'Email Address',
+                'attr' => ['class' => 'form-control']
             ])
             ->add('language', ChoiceType::class, [
                 'choices' => [
                     'English' => 'en',
                     'French' => 'fr',
                     'Arabic' => 'ar',
-                    // TODO : add more languages
                 ],
+                'label' => 'Preferred Language',
+                'attr' => ['class' => 'form-select']
             ])
-            ->add('profilePicture', ImageUploadType::class, [
-                'label' => 'Upload Profile Picture',
-            ])
-        ;
+            ->add('profilePicture', FileType::class, [
+                'label' => 'Profile Picture',
+                'required' => false,
+                'mapped' => false,
+                'constraints' => [
+                    new File([
+                        'maxSize' => '5M',
+                        'mimeTypes' => ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/jpg'],
+                        'mimeTypesMessage' => 'Please upload a valid image file (JPEG, PNG, GIF)',
+                    ])
+                ],
+                'attr' => [
+                    'class' => 'form-control profile-picture-input',
+                    'accept' => 'image/*'
+                ],
+            ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
-        $resolver->setDefaults(['data_class' => User::class]);
+        $resolver->setDefaults([
+            'data_class' => User::class,
+        ]);
     }
 }

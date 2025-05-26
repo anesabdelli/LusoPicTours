@@ -14,13 +14,29 @@ use Symfony\Component\Validator\Constraints\IsTrue;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 
+/**
+ * Class RegistrationFormType
+ *
+ * This form type handles the registration process for new users, collecting personal details
+ * such as first name, last name, email, password, and terms agreement.
+ * It integrates with the User entity and enforces validation constraints.
+ */
 class RegistrationFormType extends AbstractType
 {
+    /**
+     * Builds the registration form with fields for user details and password.
+     *
+     * @param FormBuilderInterface $builder The form builder instance.
+     * @param array                $options The form options.
+     *
+     * @return void
+     */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
             ->add('firstName', TextType::class, [
                 'label' => 'First Name',
+                'attr' => ['class' => 'form-input'],
                 'constraints' => [
                     new NotBlank([
                         'message' => 'Please enter your first name',
@@ -29,30 +45,45 @@ class RegistrationFormType extends AbstractType
             ])
             ->add('lastName', TextType::class, [
                 'label' => 'Last Name',
+                'attr' => ['class' => 'form-input'],
                 'constraints' => [
                     new NotBlank([
                         'message' => 'Please enter your last name',
                     ]),
                 ],
             ])
-            ->add('email')
+            ->add('email', TextType::class, [
+                'label' => 'Email',
+                'attr' => ['class' => 'form-input'],
+                'constraints' => [
+                    new NotBlank([
+                        'message' => 'Please enter your email',
+                    ]),
+                ],
+            ])
             ->add('agreeTerms', CheckboxType::class, [
-                                'mapped' => false,
+                'mapped' => false,
+                'label' => 'I agree to the terms and conditions',
+                'attr' => ['class' => 'form-checkbox'],
                 'constraints' => [
                     new IsTrue([
-                        'message' => 'You should agree to our terms.',
+                        'message' => 'You must agree to our terms and conditions.',
                     ]),
                 ],
             ])
             ->add('plainPassword', RepeatedType::class, [
-                // instead of being set onto the object directly,
-                // this is read and encoded in the controller
                 'type' => PasswordType::class,
                 'mapped' => false,
-                'invalid_message' => 'Passwords must match',
+                'invalid_message' => 'The passwords must match',
                 'required' => true,
-                'first_options'  => ['label' => 'Password'],
-                'second_options' => ['label' => 'Confirm the password'],
+                'first_options' => [
+                    'label' => 'Password',
+                    'attr' => ['class' => 'form-input'],
+                ],
+                'second_options' => [
+                    'label' => 'Confirm Password',
+                    'attr' => ['class' => 'form-input'],
+                ],
                 'attr' => ['autocomplete' => 'new-password'],
                 'constraints' => [
                     new NotBlank([
@@ -60,14 +91,20 @@ class RegistrationFormType extends AbstractType
                     ]),
                     new Length([
                         'min' => 6,
-                        'minMessage' => 'Your password must have {{ limit }} characters',
+                        'minMessage' => 'Your password must be at least {{ limit }} characters long',
                         'max' => 4096,
                     ]),
                 ],
-            ])
-        ;
+            ]);
     }
 
+    /**
+     * Configures the options for the form, setting the default data class.
+     *
+     * @param OptionsResolver $resolver The options resolver instance.
+     *
+     * @return void
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
