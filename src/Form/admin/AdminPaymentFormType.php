@@ -1,5 +1,4 @@
 <?php
-// src/Form/Admin/PaymentFormType.php
 
 namespace App\Form\admin;
 
@@ -13,8 +12,19 @@ use Symfony\Component\Form\Extension\Core\Type\MoneyType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
+/**
+ * Form type for editing payment details in the admin interface.
+ *
+ * Allows administrators to modify payment method and status, with date and amount disabled.
+ */
 class AdminPaymentFormType extends AbstractType
 {
+    /**
+     * Builds the payment form with specified fields and options.
+     *
+     * @param FormBuilderInterface $builder The form builder.
+     * @param array $options The options for the form.
+     */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -45,10 +55,14 @@ class AdminPaymentFormType extends AbstractType
                 ],
                 'label' => 'Status',
                 'disabled' => false, // editable
-            ])
-        ;
+            ]);
     }
 
+    /**
+     * Configures the options for this form.
+     *
+     * @param OptionsResolver $resolver The resolver for the form options.
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([

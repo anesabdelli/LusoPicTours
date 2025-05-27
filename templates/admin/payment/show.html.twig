@@ -1,18 +1,27 @@
 {% extends 'base.html.twig' %}
-{% block title %}Détails Paiement{% endblock %}
+
+{% block title %}Payment Details{% endblock %}
 
 {% block body %}
-    <h1>Détails du Paiement</h1>
+    <div class="admin-payment-details">
+        <h1 class="admin-payment-title">Payment Details</h1>
 
-    <table border="1" cellpadding="10" cellspacing="0">
-        <tr><th>ID</th><td>{{ payment.id }}</td></tr>
-        <tr><th>Date de paiement</th><td>{{ payment.date ? payment.date|date('Y-m-d H:i') : '' }}</td></tr>
-        <tr><th>Montant</th><td>{{ payment.amount }}</td></tr>
-        <tr><th>Méthode</th><td>{{ payment.method }}</td></tr>
-        <tr><th>Statut</th><td>{{ payment.status }}</td></tr>
-        <tr><th>Réservation (ID)</th><td>{{ payment.booking ? payment.booking.id : '❌' }}</td></tr>
-    </table>
+        <div class="details-card">
+            <p><strong>ID:</strong> <span>{{ payment.id }}</span></p>
+            <p><strong>Payment Date:</strong> <span>{{ payment.date ? payment.date|date('Y-m-d H:i') : '' }}</span></p>
+            <p><strong>Amount:</strong> <span>{{ payment.amount }} EUR</span></p>
+            <p><strong>Method:</strong> <span>{{ payment.method }}</span></p>
+            <p><strong>Status:</strong>
+                <span class="status-label status-{{ payment.status }}">
+                    {{ payment.status|capitalize }}
+                </span>
+            </p>
+            <p><strong>Booking (ID):</strong> <span>{{ payment.booking ? payment.booking.id : 'N/A' }}</span></p>
+        </div>
 
-    <a href="{{ path('admin_payment_edit', {id: payment.id}) }}">✏️ Modifier</a> |
-    <a href="{{ path('admin_payment_index') }}">⬅️ Retour à la liste</a>
+        <div class="action-buttons">
+            <a href="{{ path('admin_payment_edit', {id: payment.id}) }}" class="btn btn-primary">Edit</a>
+            <a href="{{ path('admin_payment_index') }}" class="btn btn-secondary">← Back to List</a>
+        </div>
+    </div>
 {% endblock %}

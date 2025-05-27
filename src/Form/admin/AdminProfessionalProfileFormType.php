@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Form;
+namespace App\Form\admin;
 
 use App\Entity\ProfessionalProfile;
 use Symfony\Component\Form\AbstractType;
@@ -11,8 +11,19 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-class AdminProfessionalProfileType extends AbstractType
+/**
+ * Form type for editing professional profile details in the admin interface.
+ *
+ * Allows administrators to modify bio, type, location, portfolio URL, visibility, and status.
+ */
+class AdminProfessionalProfileFormType extends AbstractType
 {
+    /**
+     * Builds the professional profile form with specified fields and options.
+     *
+     * @param FormBuilderInterface $builder The form builder.
+     * @param array $options The options for the form.
+     */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -22,31 +33,36 @@ class AdminProfessionalProfileType extends AbstractType
             ])
             ->add('professionalType', TextType::class, [
                 'required' => false,
-                'label' => 'Type professionnel',
+                'label' => 'Professional Type',
             ])
             ->add('activityLocation', TextType::class, [
                 'required' => false,
-                'label' => 'Lieu d\'activité',
+                'label' => 'Activity Location',
             ])
             ->add('portfolioUrl', TextType::class, [
                 'required' => false,
-                'label' => 'URL du portfolio',
+                'label' => 'Portfolio URL',
             ])
             ->add('isVisible', CheckboxType::class, [
                 'required' => false,
-                'label' => 'Compte visible',
+                'label' => 'Is Visible',
             ])
             ->add('status', ChoiceType::class, [
                 'choices' => [
-                    'Approuvé' => true,
-                    'Refusé' => false,
+                    'Approved' => true,
+                    'Rejected' => false,
                 ],
-                'label' => 'Statut du compte',
-                'placeholder' => false,
-                'required' => true,
+                'label' => 'Status',
+                'placeholder' => 'Pending',
+                'required' => false,
             ]);
     }
 
+    /**
+     * Configures the options for this form.
+     *
+     * @param OptionsResolver $resolver The resolver for the form options.
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([

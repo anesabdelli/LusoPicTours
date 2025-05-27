@@ -1,5 +1,4 @@
 <?php
-// src/Controller/Pro/ProPaymentController.php
 
 namespace App\Controller\pro;
 
@@ -11,22 +10,42 @@ use App\Repository\PaymentRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\HttpFoundation\Request;
 use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
+/**
+ * Controller for managing payment-related actions for professionals.
+ *
+ * This controller handles the listing and detailed viewing of payments associated with a professional's services,
+ * with access restricted to users with the ROLE_PRO role.
+ *
+ */
 #[Route('/pro/payment')]
-class ProPaymentController extends AbstractController
+#[IsGranted('ROLE_PRO')]
+final class ProPaymentController extends AbstractController
 {
+    /**
+     * Displays a paginated list of payments for the authenticated professional.
+     *
+     * This action allows the professional to view and filter their payments based on various criteria.
+     * It supports pagination and dynamic filtering through a form.
+     *
+     * @param Request $request The HTTP request object.
+     * @param PaginatorInterface $paginator Service for paginating query results.
+     * @param EntityManagerInterface $em Doctrine entity manager for database operations.
+     *
+     * @return Response The rendered view with the list of payments and filter form.
+     */
     #[Route('/', name: 'pro_payment_index', methods: ['GET'])]
-    // TODO #[IsGranted('ROLE_PRO')]
     public function index(
         Request $request,
         PaginatorInterface $paginator,
         EntityManagerInterface $em
     ): Response {
-        /** @var User $user */
+        /** @var User $user The authenticated professional user */
         $user = $this->getUser();
 
         // 1. Prepare filter data and form
@@ -60,12 +79,22 @@ class ProPaymentController extends AbstractController
         ]);
     }
 
-
-
+    /**
+     * Displays the details of a specific payment.
+     *
+     * This action renders the details of a payment, ensuring that only the associated professional can view it.
+     * It validates the payment method and checks ownership before rendering.
+     *
+     * @param Payment $payment The payment entity to display.
+     *
+     * @return Response The rendered view with payment details.
+     *
+     * @throws AccessDeniedHttpException If the authenticated user is not the payment's professional or the payment method is invalid.
+     */
     #[Route('/{id}', name: 'pro_payment_show', methods: ['GET'])]
     public function show(Payment $payment): Response
     {
-        /** @var User $user */
+        /** @var User $user The authenticated professional user */
         $user = $this->getUser();
 
         // Security check: payment must belong to pro

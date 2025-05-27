@@ -25,7 +25,12 @@
                             <strong>People:</strong> <span>{{ booking.numberOfPeople ?: '-' }}</span>
                         </div>
                         <div class="actions-wrapper">
-                            <a href="{{ path('app_booking_show', {'id': booking.id}) }}" class="btn btn-info">View</a>
+                            <a href="{{ path('app_booking_show', {'id': booking.id}) }}" class="btn btn-info">Details</a>
+
+                            {% if booking.status == 'confirmed' %}
+                                <a href="{{ path('app_payment_checkout', {'id': booking.id}) }}" class="btn btn-warning">Pay</a>
+                            {% endif %}
+
                             {% if booking.status == 'pending' %}
                                 <a href="{{ path('app_booking_edit', {'id': booking.id}) }}" class="btn btn-warning">Edit</a>
                             {% endif %}

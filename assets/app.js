@@ -17,8 +17,21 @@ import './styles/_booking.css';
 import './styles/_review.css';
 import './styles/_user.css';
 import './styles/_professionalprofile.css';
-import './styles/_registration.css';
-import './styles/_login.css';
+//import './styles/_registration.css';
+//import './styles/_login.css';
+
+// pro styles
+import './styles/pro/_booking.css';
+import './styles/pro/_service.css';
+import './styles/pro/_payment.css';
+
+// admin styles
+import './styles/admin/_booking.css';
+import './styles/admin/_service.css';
+import './styles/admin/_payment.css';
+import './styles/admin/_professional_profile.css';
+import './styles/admin/_review.css';
+import './styles/admin/_users.css';
 
 
 

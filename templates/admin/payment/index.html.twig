@@ -1,44 +1,63 @@
 {% extends 'base.html.twig' %}
+
 {% block title %}Admin - Payments{% endblock %}
 
 {% block body %}
-    <h1>Liste des paiements</h1>
+    <div class="admin-payment-container">
+        <h1 class="admin-payment-title">Payments</h1>
 
-    {% include 'partials/paymentFilters/_payment_filters_admin.html.twig' %}
+        {% include 'partials/paymentFilters/_payment_filters_admin.html.twig' %}
 
-    <table border="1" cellpadding="10" cellspacing="0">
-        <thead>
-        <tr>
-            <th>ID</th>
-            <th>Date de paiement</th>
-            <th>Montant</th>
-            <th>Méthode</th>
-            <th>Statut</th>
-            <th>Réservation (ID)</th>
-            <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        {% for payment in payments %}
-            <tr>
-                <td>{{ payment.id }}</td>
-                <td>{{ payment.date ? payment.date|date('Y-m-d H:i') : '' }}</td>
-                <td>{{ payment.amount }}</td>
-                <td>{{ payment.method }}</td>
-                <td>{{ payment.status }}</td>
-                <td>{{ payment.booking ? payment.booking.id : '❌' }}</td>
-                <td>
-                    <a href="{{ path('admin_payment_show', {id: payment.id}) }}">👁️ Voir</a> |
-                    <a href="{{ path('admin_payment_edit', {id: payment.id}) }}">✏️ Modifier</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr><td colspan="7">Aucun paiement trouvé.</td></tr>
-        {% endfor %}
-        </tbody>
-    </table>
+        <div class="admin-payments-table-wrapper">
+            <table class="admin-payments-table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Payment Date</th>
+                    <th>Amount</th>
+                    <th>Method</th>
+                    <th>Status</th>
+                    <th>Booking (ID)</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for payment in payments %}
+                    <tr>
+                        <td>{{ payment.id }}</td>
+                        <td>{{ payment.date ? payment.date|date('Y-m-d H:i') : '' }}</td>
+                        <td>{{ payment.amount }} EUR</td>
+                        <td>{{ payment.method }}</td>
+                        <td>
+                            <form method="post" action="{{ path('admin_payment_index') }}" style="display: inline;">
+                                <input type="hidden" name="payment_id" value="{{ payment.id }}">
+                                <select name="status" class="status-select" onchange="this.form.submit()">
+                                    <option value="completed" {% if payment.status == 'completed' %}selected{% endif %}>Completed</option>
+                                    <option value="pending" {% if payment.status == 'pending' %}selected{% endif %}>Pending</option>
+                                    <option value="failed" {% if payment.status == 'failed' %}selected{% endif %}>Failed</option>
+                                </select>
+                                <input type="hidden" name="_token" value="{{ csrf_token('change_status' ~ payment.id) }}">
+                            </form>
+                        </td>
+                        <td>{{ payment.booking ? payment.booking.id : 'N/A' }}</td>
+                        <td class="actions-cell">
+                            <a href="{{ path('admin_payment_show', {id: payment.id}) }}" class="action-link">Details</a>
+                            <a href="{{ path('admin_payment_edit', {id: payment.id}) }}" class="action-link">Edit</a>
+                            <form method="post" action="{{ path('admin_payment_delete', {id: payment.id}) }}" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this payment?')">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ payment.id) }}">
+                                <button type="submit" class="action-link">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="7" class="no-payments">No payments found.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
 
-    <div class="pagination-wrapper">
-        {{ knp_pagination_render(payments, 'partials/pagination.html.twig') }}
+        <div class="pagination-wrapper">
+            {{ knp_pagination_render(payments, 'partials/pagination.html.twig') }}
+        </div>
     </div>
 {% endblock %}

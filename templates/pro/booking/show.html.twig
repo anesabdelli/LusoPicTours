@@ -1,15 +1,21 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Booking Details{% endblock %}
+{% block title %}Booking Details - Professional Dashboard{% endblock %}
 
 {% block body %}
-    <h1>Booking Details</h1>
+    <div class="pro-booking-details">
+        <h1 class="pro-booking-title">Booking Details</h1>
 
-    <p><strong>Client email:</strong> {{ booking.client.email }}</p>
-    <p><strong>Service title:</strong> {{ booking.service.title }}</p>
-    <p><strong>Booking date:</strong> {{ booking.bookingDate|date('Y-m-d H:i') }}</p>
-    <p><strong>Status:</strong> {{ booking.status|capitalize }}</p>
-    <p><strong>Client message:</strong> {{ booking.clientMessage }}</p>
+        <div class="details-card">
+            <p><strong>Client Email:</strong> {{ booking.client.email }}</p>
+            <p><strong>Service Title:</strong> {{ booking.service.title }}</p>
+            <p><strong>Booking Date:</strong> {{ booking.bookingDate|date('Y-m-d H:i') }}</p>
+            <p><strong>Status:</strong> <span class="status-label status-{{ booking.status }}">{{ booking.status|capitalize }}</span></p>
+            <p><strong>Client Message:</strong> {{ booking.clientMessage }}</p>
+        </div>
 
-    <a href="{{ path('app_pro_booking_index') }}">Back to list</a>
+        <div class="action-buttons">
+            <a href="{{ path('app_pro_booking_index') }}" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
 {% endblock %}

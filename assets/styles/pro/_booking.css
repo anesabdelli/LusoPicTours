@@ -1,0 +1,124 @@
+/* styles/pro/_booking.css - Professional Dashboard Booking Styles */
+
+/* Main Container */
+.pro-booking-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e0e6ef 100%);
+}
+
+.pro-booking-details,
+.pro-booking-edit {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+/* Title */
+.pro-booking-title {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.pro-booking-title::after {
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 4px;
+    background-color: var(--primary-color);
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+/* Table Wrapper */
+.pro-bookings-table-wrapper {
+    background: var(--card-background);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+    margin-bottom: 2rem;
+}
+
+/* Table Styles */
+.pro-bookings-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+}
+
+.pro-bookings-table th,
+.pro-bookings-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.pro-bookings-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: var(--text-color);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.pro-bookings-table tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* No Bookings Message */
+.no-bookings {
+    text-align: center;
+    padding: 2rem;
+    color: var(--secondary-text-color);
+    font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .pro-booking-container,
+    .pro-booking-details,
+    .pro-booking-edit {
+        padding: 2rem 1.5rem;
+    }
+
+    .pro-booking-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .pro-bookings-table th,
+    .pro-bookings-table td {
+        padding: 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    .pro-booking-title {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .pro-booking-container,
+    .pro-booking-details,
+    .pro-booking-edit {
+        padding: 1.5rem 1rem;
+    }
+
+    .pro-booking-title {
+        font-size: 1.6rem;
+    }
+
+    .pro-bookings-table th,
+    .pro-bookings-table td {
+        padding: 0.6rem;
+        font-size: 0.85rem;
+    }
+}

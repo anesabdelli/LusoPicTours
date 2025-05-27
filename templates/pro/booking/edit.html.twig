@@ -1,14 +1,20 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Booking{% endblock %}
+{% block title %}Edit Booking - Professional Dashboard{% endblock %}
 
 {% block body %}
-    <h1>Edit Booking</h1>
+    <div class="pro-booking-edit">
+        <h1 class="pro-booking-title">Edit Booking</h1>
 
-    {{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button type="submit">Update</button>
-    {{ form_end(form) }}
+        <div class="booking-form card">
+            {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <button type="submit" class="btn btn-primary">Update Booking</button>
+            {{ form_end(form) }}
+        </div>
 
-    <a href="{{ path('app_pro_booking_index') }}">Back to list</a>
+        <div class="action-buttons">
+            <a href="{{ path('app_pro_booking_index') }}" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
 {% endblock %}

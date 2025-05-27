@@ -1,72 +1,87 @@
 {% extends 'base.html.twig' %}
+
 {% block title %}Admin - Services{% endblock %}
 
 {% block body %}
-    <h1>Liste des services</h1>
+    <div class="admin-service-container">
+        <h1 class="admin-service-title">Services</h1>
 
-    {% include 'partials/serviceFilters/_service_filters_admin.html.twig' %}
+        {% include 'partials/serviceFilters/_service_filters_admin.html.twig' %}
 
-    <table border="1" cellpadding="10" cellspacing="0">
-        <thead>
-        <tr>
-            <th>ID</th>
-            <th>Prestataire</th>
-            <th>Titre</th>
-            <th>Type</th>
-            <th>Prix</th>
-            <th>Durée</th>
-            <th>Localisation</th>
-            <th>Visible</th>
-            <th>Approuvé</th>
-            <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        {% for service in services %}
-            <tr>
-                <td>{{ service.id }}</td>
-                <td>
-                    {% if service.professionalProfile %}
-                        {{ service.professionalProfile.userProfile.firstName ~ ' ' ~ service.professionalProfile.userProfile.lastName }}
-                    {% else %}
-                        ❌ Aucun
-                    {% endif %}
-                </td>
-                <td>{{ service.title }}</td>
-                <td>{{ service.serviceType }}</td>
-                <td>{{ service.price }}</td>
-                <td>{{ service.duration }}</td>
-                <td>{{ service.location }}</td>
-                <td>{{ service.isVisible ? '✅' : '❌' }}</td>
-                <td>
-                    {% if service.isApproved is same as(true) %}
-                        ✅
-                    {% elseif service.isApproved is same as(false) %}
-                        ❌
-                    {% else %}
-                        ⏳
-                    {% endif %}
-                </td>
-                <td>
-                    <a href="{{ path('admin_service_show', {id: service.id}) }}">👁️ Voir</a> |
-                    <a href="{{ path('admin_service_edit', {id: service.id}) }}">✏️ Modifier</a> |
-                    <a href="{{ path('admin_service_delete', {id: service.id}) }}" onclick="return confirm('Confirmer la suppression ?')">🗑️ Supprimer</a> |
-                    <a href="{{ path('admin_service_toggle_visibility', {id: service.id}) }}">
-                        {{ service.isVisible ? '🔒 Masquer' : '👁️ Afficher' }}
-                    </a>
-                    {% if service.isApproved is null %}
-                        | <a href="{{ path('admin_service_toggle_approval', {id: service.id}) }}">✅ Approuver</a>
-                        | <a href="{{ path('admin_service_reject', {id: service.id}) }}">❌ Refuser</a>
-                    {% endif %}
-                </td>
-            </tr>
-        {% else %}
-            <tr><td colspan="9">Aucun service trouvé.</td></tr>
-        {% endfor %}
-        </tbody>
-    </table>
-    <div class="navigation d-flex justify-content-center mt-4">
-        {{ knp_pagination_render(services) }}
+        <div class="admin-services-table-wrapper">
+            <table class="admin-services-table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Professional</th>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th>Price</th>
+                    <th>Visible</th>
+                    <th>Approved</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for service in services %}
+                    <tr>
+                        <td>{{ service.id }}</td>
+                        <td>
+                            {% if service.professionalProfile %}
+                                {{ service.professionalProfile.userProfile.firstName ~ ' ' ~ service.professionalProfile.userProfile.lastName }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                        <td>{{ service.title }}</td>
+                        <td>{{ service.serviceType }}</td>
+                        <td>{{ service.price }}</td>
+                        <td>
+                            <form method="post" action="{{ path('admin_service_index') }}" style="display: inline;">
+                                <input type="hidden" name="service_id" value="{{ service.id }}">
+                                <label>
+                                    <select name="isVisible" class="status-select" onchange="this.form.submit()">
+                                        <option value="true" {% if service.isVisible %}selected{% endif %}>Visible</option>
+                                        <option value="false" {% if not service.isVisible %}selected{% endif %}>Hidden</option>
+                                    </select>
+                                </label>
+                                <input type="hidden" name="_token" value="{{ csrf_token('change_visibility' ~ service.id) }}">
+                            </form>
+                        </td>
+                        <td>
+                            <form method="post" action="{{ path('admin_service_index') }}" style="display: inline;">
+                                <input type="hidden" name="service_id" value="{{ service.id }}">
+                                <label>
+                                    <select name="isApproved" class="status-select" onchange="this.form.submit()">
+                                        <option value="pending" {% if service.isApproved is null %}selected{% endif %}>Pending</option>
+                                        <option value="true" {% if service.isApproved is same as(true) %}selected{% endif %}>Approved</option>
+                                        <option value="false" {% if service.isApproved is same as(false) %}selected{% endif %}>Rejected</option>
+                                    </select>
+                                </label>
+                                <input type="hidden" name="_token" value="{{ csrf_token('change_approval' ~ service.id) }}">
+                            </form>
+                        </td>
+                        <td class="actions-cell">
+                            <a href="{{ path('admin_service_show', {id: service.id}) }}" class="action-link">Details</a>
+                            <a href="{{ path('admin_service_edit', {id: service.id}) }}" class="action-link">Edit</a>
+                            <form method="post" action="{{ path('admin_service_delete', {id: service.id}) }}" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this service?')">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ service.id) }}">
+                                <button type="submit" class="action-link">Delete</button>
+                            </form>
+                            {% if service.isApproved is null %}
+                                <a href="{{ path('admin_service_reject', {id: service.id}) }}" class="action-link">Reject with Reason</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="10" class="no-services">No services found.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination-wrapper">
+            {{ knp_pagination_render(services, 'partials/pagination.html.twig') }}
+        </div>
     </div>
-
 {% endblock %}

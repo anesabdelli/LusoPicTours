@@ -3,9 +3,13 @@
 {% block title %}New Service{% endblock %}
 
 {% block body %}
-    <h1>Create new Service</h1>
+    <div class="pro-service-edit">
+        <h1 class="pro-service-title">Create New Service</h1>
 
-    {{ include('pro/service/_form.html.twig') }}
+        {{ include('pro/service/_form.html.twig') }}
 
-    <a href="{{ path('app_pro_service_index') }}">back to list</a>
+        <div class="action-buttons">
+            <a href="{{ path('app_pro_service_index') }}" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
 {% endblock %}

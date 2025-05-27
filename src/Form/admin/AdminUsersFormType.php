@@ -1,5 +1,4 @@
 <?php
-// src/Form/admin/AdminUserProfileFormType.php
 
 namespace App\Form\admin;
 
@@ -12,8 +11,19 @@ use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
+/**
+ * Form type for editing user details in the admin interface.
+ *
+ * Allows administrators to modify email, name, language, verification status, and roles.
+ */
 class AdminUsersFormType extends AbstractType
 {
+    /**
+     * Builds the user form with specified fields and options.
+     *
+     * @param FormBuilderInterface $builder The form builder.
+     * @param array $options The options for the form.
+     */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -23,20 +33,27 @@ class AdminUsersFormType extends AbstractType
             ->add('language', TextType::class, ['required' => false])
             ->add('isVerified', CheckboxType::class, [
                 'required' => false,
-                'label' => 'Email vérifié',
+                'label' => 'Email Verified',
                 'disabled' => false,
             ])
             ->add('roles', ChoiceType::class, [
                 'choices' => [
                     'Admin' => 'ROLE_ADMIN',
-                    'Prestataire' => 'ROLE_PRO',
+                    'Provider' => 'ROLE_PRO',
+                    'User' => 'ROLE_USER',
                 ],
                 'multiple' => true,
                 'expanded' => true,
-                'label' => 'Rôles',
+                'label' => 'Roles',
+                'placeholder' => 'No roles',
             ]);
     }
 
+    /**
+     * Configures the options for this form.
+     *
+     * @param OptionsResolver $resolver The resolver for the form options.
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([

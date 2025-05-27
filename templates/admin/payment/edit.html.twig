@@ -1,14 +1,21 @@
 {% extends 'base.html.twig' %}
-{% block title %}Modifier Paiement{% endblock %}
+
+{% block title %}Edit Payment{% endblock %}
 
 {% block body %}
-    <h1>Modifier Paiement</h1>
+    <div class="admin-payment-edit">
+        <h1 class="admin-payment-title">Edit Payment</h1>
 
-    {{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button type="submit">Enregistrer</button>
-    {{ form_end(form) }}
+        {{ form_start(form) }}
+        {{ form_row(form.date) }}
+        {{ form_row(form.amount) }}
+        {{ form_row(form.method) }}
+        {{ form_row(form.status) }}
+        <button type="submit" class="btn btn-primary">Save</button>
+        {{ form_end(form) }}
 
-    <a href="{{ path('admin_payment_show', {id: payment.id}) }}">⬅️ Retour aux détails</a> |
-    <a href="{{ path('admin_payment_index') }}">⬅️ Retour à la liste</a>
+        <div class="action-buttons">
+            <a href="{{ path('admin_payment_index') }}" class="btn btn-secondary">← Back to List</a>
+        </div>
+    </div>
 {% endblock %}

@@ -1,59 +1,75 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Admin - Profils Professionnels{% endblock %}
+{% block title %}Admin - Professional Profiles{% endblock %}
 
 {% block body %}
-    <h1>Liste des profils professionnels</h1>
+    <div class="admin-professional-profile-container">
+        <h1 class="admin-professional-profile-title">Professional Profiles</h1>
 
-    {% include 'partials/professional_profile/professional_profile_filters_admin.html.twig' %}
+        {% include 'partials/professional_profile/professional_profile_filters_admin.html.twig' %}
 
-    <table border="1" cellpadding="10" cellspacing="0">
-        <thead>
-        <tr>
-            <th>ID</th>
-            <th>Prénom</th>
-            <th>Nom</th>
-            <th>Email</th>
-            <th>Bio</th>
-            <th>Type</th>
-            <th>Lieu</th>
-            <th>Statut</th>
-            <th>Visibilité</th>
-            <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        {% for profile in profiles %}
-            <tr>
-                <td>{{ profile.id }}</td>
-                <td>{{ profile.userProfile.firstName }}</td>
-                <td>{{ profile.userProfile.lastName }}</td>
-                <td>{{ profile.userProfile.email }}</td>
-                <td>{{ profile.bio }}</td>
-                <td>{{ profile.professionalType }}</td>
-                <td>{{ profile.activityLocation }}</td>
-                <td>
-                    {% if profile.status is same as(null) %}
-                        ⏳
-                    {% elseif profile.status %}
-                        ✅
-                    {% else %}
-                        ❌
-                    {% endif %}
-                </td>
-                <td>{{ profile.isVisible ? '✅' : '❌' }}</td>
-                <td>
-                    <a href="{{ path('admin_professional_profile_show', {'id': profile.id}) }}">👁️ Détails</a> |
-                    <a href="{{ path('admin_professional_profile_edit', {'id': profile.id}) }}">✏️ Modifier</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr><td colspan="7">Aucun profil professionnel trouvé.</td></tr>
-        {% endfor %}
-        </tbody>
-    </table>
+        <div class="admin-profiles-table-wrapper">
+            <table class="admin-profiles-table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Professional Type</th>
+                    <th>Status</th>
+                    <th>Visibility</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for profile in profiles %}
+                    <tr>
+                        <td>{{ profile.id }}</td>
+                        <td>{{ profile.userProfile.firstName }}</td>
+                        <td>{{ profile.userProfile.lastName }}</td>
+                        <td>{{ profile.professionalType|default('N/A') }}</td>
+                        <td>
+                            <form method="post" action="{{ path('admin_professional_profile_index') }}" style="display: inline;">
+                                <input type="hidden" name="profile_id" value="{{ profile.id }}">
+                                <label>
+                                    <select name="status" class="status-select" onchange="this.form.submit()">
+                                        <option value="true" {% if profile.status is same as(true) %}selected{% endif %}>Approved</option>
+                                        <option value="false" {% if profile.status is same as(false) %}selected{% endif %}>Rejected</option>
+                                    </select>
+                                </label>
+                                <input type="hidden" name="_token" value="{{ csrf_token('change_status' ~ profile.id) }}">
+                            </form>
+                        </td>
+                        <td>
+                            <form method="post" action="{{ path('admin_professional_profile_index') }}" style="display: inline;">
+                                <input type="hidden" name="profile_id" value="{{ profile.id }}">
+                                <label>
+                                    <select name="isVisible" class="status-select" onchange="this.form.submit()">
+                                        <option value="true" {% if profile.isVisible %}selected{% endif %}>Visible</option>
+                                        <option value="false" {% if not profile.isVisible %}selected{% endif %}>Hidden</option>
+                                    </select>
+                                </label>
+                                <input type="hidden" name="_token" value="{{ csrf_token('change_visibility' ~ profile.id) }}">
+                            </form>
+                        </td>
+                        <td class="actions-cell">
+                            <a href="{{ path('admin_professional_profile_show', {'id': profile.id}) }}" class="action-link">Details</a>
+                            <a href="{{ path('admin_professional_profile_edit', {'id': profile.id}) }}" class="action-link">Edit</a>
+                            <form method="post" action="{{ path('admin_professional_profile_delete', {'id': profile.id}) }}" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this profile?')">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ profile.id) }}">
+                                <button type="submit" class="action-link">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="10" class="no-profiles">No professional profiles found.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
 
-    <div class="pagination-wrapper">
-        {{ knp_pagination_render(profiles, 'partials/pagination.html.twig') }}
+        <div class="pagination-wrapper">
+            {{ knp_pagination_render(profiles, 'partials/pagination.html.twig') }}
+        </div>
     </div>
 {% endblock %}
