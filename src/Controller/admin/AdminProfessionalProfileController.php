@@ -3,9 +3,8 @@
 namespace App\Controller\admin;
 
 use App\Entity\ProfessionalProfile;
-use App\Entity\User;
+use App\Form\admin\AdminProfessionalProfileFormType;
 use App\Form\admin\AdminProfessionalProfileSearchFilterFormType;
-use App\Form\AdminProfessionalProfileType;
 use App\Model\ProfessionalProfileFilterData;
 use App\Repository\ProfessionalProfileRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -13,19 +12,24 @@ use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use App\Service\SendEmailService; // add your email service
+use App\Service\SendEmailService;
 
 #[Route('/admin/professional_profile')]
-// TODO : uncomment #[IsGranted('ROLE_ADMIN')]
-class AdminProfessionalProfileController extends AbstractController
+#[IsGranted('ROLE_ADMIN')]
+final class AdminProfessionalProfileController extends AbstractController
 {
-    #[Route('/', name: 'admin_professional_profile_index', methods: ['GET'])]
+    public function __construct(
+        private SendEmailService $sendEmailService
+    ) {}
+
+    #[Route('/', name: 'admin_professional_profile_index', methods: ['GET', 'POST'])]
     public function index(
         Request $request,
+        ProfessionalProfileRepository $repository,
         PaginatorInterface $paginator,
-        ProfessionalProfileRepository $repository // inject directly!
+        EntityManagerInterface $entityManager
     ): Response {
         $filterData = new ProfessionalProfileFilterData();
         $filterForm = $this->createForm(AdminProfessionalProfileSearchFilterFormType::class, $filterData, [
@@ -38,12 +42,46 @@ class AdminProfessionalProfileController extends AbstractController
         $pagination = $paginator->paginate(
             $queryBuilder,
             $request->query->getInt('page', 1),
-            12,
+            10,
             [
                 'wrap-queries' => true,
                 'useOutputWalkers' => true,
             ]
         );
+
+        if ($request->isMethod('POST') && $request->request->has('profile_id')) {
+            $profileId = $request->request->get('profile_id');
+            $profile = $repository->find($profileId);
+
+            if ($profile) {
+                if ($request->request->has('status')) {
+                    $newStatus = $request->request->get('status');
+                    if (in_array($newStatus, ['true', 'false'], true)) {
+                        $status = $newStatus === 'true';
+                        $profile->setStatus($status);
+                        if (!$status) {
+                            $profile->setIsVisible(false);
+                        }
+                        $entityManager->flush();
+
+                        $this->notifyStatusChange($profile);
+                        $this->addFlash('success', 'Profile status updated successfully.');
+                        return $this->redirectToRoute('admin_professional_profile_index');
+                    }
+                }
+
+                if ($request->request->has('isVisible')) {
+                    $newVisibility = $request->request->get('isVisible');
+                    if (in_array($newVisibility, ['true', 'false'], true)) {
+                        $isVisible = $newVisibility === 'true';
+                        $profile->setIsVisible($isVisible);
+                        $entityManager->flush();
+                        $this->addFlash('success', 'Profile visibility updated successfully.');
+                        return $this->redirectToRoute('admin_professional_profile_index');
+                    }
+                }
+            }
+        }
 
         return $this->render('admin/professional_profile/index.html.twig', [
             'profiles' => $pagination,
@@ -64,46 +102,37 @@ class AdminProfessionalProfileController extends AbstractController
     public function edit(
         Request $request,
         ProfessionalProfile $professionalProfile,
-        EntityManagerInterface $em,
-        SendEmailService $sendEmailService
+        EntityManagerInterface $em
     ): Response {
         $originalStatus = $professionalProfile->getStatus();
 
-        $form = $this->createForm(AdminProfessionalProfileType::class, $professionalProfile);
+        $form = $this->createForm(AdminProfessionalProfileFormType::class, $professionalProfile);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-
-            // Force visibility off if status is false
             if ($professionalProfile->getStatus() === false) {
                 $professionalProfile->setIsVisible(false);
             }
-            // If status is true, do NOT force visibility; keep what admin set manually
 
-            // User roles update as before
             if ($originalStatus !== $professionalProfile->getStatus()) {
                 $user = $professionalProfile->getUserProfile();
                 $roles = $user->getRoles();
 
-                if ($professionalProfile->getStatus() === true) {
-                    if (!in_array('ROLE_PRO', $roles, true)) {
-                        $roles[] = 'ROLE_PRO';
-                        $user->setRoles($roles);
-                    }
-                } else {
-                    if (in_array('ROLE_PRO', $roles, true)) {
-                        $roles = array_filter($roles, fn($r) => $r !== 'ROLE_PRO');
-                        $user->setRoles(array_values($roles));
-                    }
+                if ($professionalProfile->getStatus() === true && !in_array('ROLE_PRO', $roles, true)) {
+                    $roles[] = 'ROLE_PRO';
+                    $user->setRoles($roles);
                 }
 
-                $this->notifyStatusChange($professionalProfile, $sendEmailService);
+                if ($professionalProfile->getStatus() === false && in_array('ROLE_PRO', $roles, true)) {
+                    $roles = array_filter($roles, fn($r) => $r !== 'ROLE_PRO');
+                    $user->setRoles(array_values($roles));
+                }
+
+                $this->notifyStatusChange($professionalProfile);
             }
 
             $em->flush();
-
-            $this->addFlash('success', 'Profil professionnel mis à jour avec succès.');
-
+            $this->addFlash('success', 'Professional profile updated successfully.');
             return $this->redirectToRoute('admin_professional_profile_index');
         }
 
@@ -116,31 +145,29 @@ class AdminProfessionalProfileController extends AbstractController
     #[Route('/{id}/delete', name: 'admin_professional_profile_delete', methods: ['POST'])]
     public function delete(Request $request, ProfessionalProfile $professionalProfile, EntityManagerInterface $em): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$professionalProfile->getId(), $request->request->get('_token'))) {
-            $em->remove($professionalProfile);
-            $em->flush();
-
-            $this->addFlash('danger', 'Profil professionnel supprimé.');
+        if (!$this->isCsrfTokenValid('delete' . $professionalProfile->getId(), $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('Invalid CSRF token.');
         }
 
+        $em->remove($professionalProfile);
+        $em->flush();
+        $this->addFlash('success', 'Professional profile deleted successfully.');
         return $this->redirectToRoute('admin_professional_profile_index');
     }
 
-    private function notifyStatusChange(ProfessionalProfile $profile, SendEmailService $sendEmailService): void
+    private function notifyStatusChange(ProfessionalProfile $profile): void
     {
-        /** @var User $user */
         $user = $profile->getUserProfile();
-
         $statusText = match ($profile->getStatus()) {
-            null => 'En attente',
-            true => 'Approuvé',
-            false => 'Refusé',
+            null => 'Pending',
+            true => 'Approved',
+            false => 'Rejected',
         };
 
-        $sendEmailService->send(
+        $this->sendEmailService->send(
             'no-reply@lusopictours.com',
             $user->getEmail(),
-            'Changement de statut de votre profil professionnel',
+            'Change in your professional profile status',
             'professional_profile/professional_profile_status_change',
             [
                 'user' => $user,

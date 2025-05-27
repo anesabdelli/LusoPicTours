@@ -1,51 +1,60 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Détails de l'utilisateur{% endblock %}
+{% block title %}User Details{% endblock %}
 
 {% block body %}
-    <h1>Détails de l'utilisateur #{{ user.id }}</h1>
+    <div class="admin-user-details">
+        <h1 class="admin-users-title">User Details #{{ user.id }}</h1>
 
-    <table border="1" cellpadding="10" cellspacing="0">
-        <tr>
-            <th>Email</th>
-            <td>{{ user.email }}</td>
-        </tr>
-        <tr>
-            <th>Nom</th>
-            <td>{{ user.getFullName() ?: 'N/A' }}</td>
-        </tr>
-        <tr>
-            <th>Vérifié</th>
-            <td>{{ user.isVerified ? '✅' : '❌' }}</td>
-        </tr>
-        <tr>
-            <th>Rôles</th>
-            <td>
-                {% for role in user.roles %}
-                    <span class="badge bg-primary">{{ role }}</span>
-                {% endfor %}
-            </td>
-        </tr>
-        <tr>
-            <th>Date d'inscription</th>
-            <td>{{ user.registrationDate|date('Y-m-d H:i') }}</td>
-        </tr>
-        <tr>
-            <th>Langue</th>
-            <td>{{ user.language ?: 'N/A' }}</td>
-        </tr>
-        <tr>
-            <th>Photo de profil</th>
-            <td>
+        <div class="details-container">
+            <div class="details-header">
                 {% if user.profilePicture %}
-                    <img src="{{ asset(user.profilePicture) }}" alt="Profile Picture" style="max-height: 100px;">
+                    <img src="{{ asset(user.profilePicture) }}" alt="Profile Picture" class="profile-picture">
                 {% else %}
-                    N/A
+                    <div class="profile-picture-placeholder">No Picture</div>
                 {% endif %}
-            </td>
-        </tr>
-    </table>
+                <div class="user-info-header">
+                    <h2>{{ user.getFullName()|default('N/A') }}</h2>
+                    <p class="user-email">{{ user.email }}</p>
+                </div>
+            </div>
 
-    <a href="{{ path('admin_user_profile_index') }}">← Retour à la liste</a> |
-    <a href="{{ path('admin_user_profile_edit', {id: user.id}) }}">✏️ Modifier</a>
+            <div class="details-section">
+                <h3 class="details-section-title">Personal Information</h3>
+                <div class="details-item">
+                    <strong>Language:</strong>
+                    <span>{{ user.language|default('N/A') }}</span>
+                </div>
+            </div>
+
+            <div class="details-section">
+                <h3 class="details-section-title">Account Details</h3>
+                <div class="details-item">
+                    <strong>Verified:</strong>
+                    <span class="status-label status-{{ user.isVerified ? 'approved' : 'rejected' }}">
+                        {{ user.isVerified ? 'Yes' : 'No' }}
+                    </span>
+                </div>
+                <div class="details-item">
+                    <strong>Roles:</strong>
+                    <span>
+                        {% set roleLabels = user.roles|join(', ') %}
+                        {% if 'ROLE_USER' not in user.roles %}
+                            {% set roleLabels = roleLabels ~ (roleLabels ? ', ' : '') ~ 'User' %}
+                        {% endif %}
+                        <span class="roles-badge">{{ roleLabels }}</span>
+                    </span>
+                </div>
+                <div class="details-item">
+                    <strong>Registration:</strong>
+                    <span>{{ user.registrationDate|date('Y-m-d H:i') }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="{{ path('admin_user_profile_edit', {id: user.id}) }}" class="btn btn-primary">Edit User</a>
+            <a href="{{ path('admin_user_profile_index') }}" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
 {% endblock %}

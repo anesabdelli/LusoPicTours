@@ -1,42 +1,39 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Détails du service{% endblock %}
+{% block title %}Service Details{% endblock %}
 
 {% block body %}
-    <h1>Détails du service</h1>
+    <div class="admin-service-details">
+        <h1 class="admin-service-title">Service Details</h1>
 
-    <ul>
-        <li><strong>ID:</strong> {{ service.id }}</li>
-        <li><strong>Titre:</strong> {{ service.title }}</li>
-        <li><strong>Description:</strong> {{ service.description }}</li>
-        <li><strong>Type:</strong> {{ service.serviceType }}</li>
-        <li><strong>Prix:</strong> {{ service.price }}</li>
-        <li><strong>Durée:</strong> {{ service.duration }}</li>
-        <li><strong>Localisation:</strong> {{ service.location }}</li>
-        <li><strong>Visible:</strong> {{ service.isVisible ? '✅' : '❌' }}</li>
-        <li><strong>Statut:</strong>
-            {% if service.isApproved is same as(true) %}
-                ✅ Approuvé
-            {% elseif service.isApproved is same as(false) %}
-                ❌ Refusé
-            {% else %}
-                ⏳ En attente
-            {% endif %}
-        </li>
-    </ul>
-
-    {% if service.isApproved is same as(null) %}
-        <div style="margin-top: 10px;">
-            <a href="{{ path('admin_service_toggle_approval', {id: service.id}) }}"
-               style="display: inline-block; padding: 5px 10px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; margin-right: 10px;">
-                ✅ Approuver
-            </a>
-            <a href="{{ path('admin_service_reject', {id: service.id}) }}"
-               style="display: inline-block; padding: 5px 10px; background-color: #dc3545; color: white; text-decoration: none; border-radius: 4px;">
-                ❌ Refuser
-            </a>
+        <div class="details-card">
+            <p><strong>ID:</strong> <span>{{ service.id }}</span></p>
+            <p><strong>Title:</strong> <span>{{ service.title }}</span></p>
+            <p><strong>Description:</strong> <span>{{ service.description }}</span></p>
+            <p><strong>Type:</strong> <span>{{ service.serviceType }}</span></p>
+            <p><strong>Price:</strong> <span>{{ service.price }}</span></p>
+            <p><strong>Duration:</strong> <span>{{ service.duration }}</span></p>
+            <p><strong>Location:</strong> <span>{{ service.location }}</span></p>
+            <p><strong>Visible:</strong> <span>{{ service.isVisible ? 'Yes' : 'No' }}</span></p>
+            <p><strong>Status:</strong>
+                <span class="status-label status-{{ service.isApproved is same as(true) ? 'approved' : (service.isApproved is same as(false) ? 'rejected' : 'pending') }}">
+                    {{ service.isApproved is same as(true) ? 'Approved' : (service.isApproved is same as(false) ? 'Rejected' : 'Pending') }}
+                </span>
+            </p>
         </div>
-    {% endif %}
 
-    <a href="{{ path('admin_service_index') }}">↩ Retour à la liste</a>
+        {% if service.isApproved is null %}
+            <div class="action-buttons">
+                <form method="post" action="{{ path('admin_service_toggle_approval', {id: service.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('toggle_approval' ~ service.id) }}">
+                    <button type="submit" class="btn btn-success">Approve</button>
+                </form>
+                <a href="{{ path('admin_service_reject', {id: service.id}) }}" class="btn btn-danger">Reject</a>
+            </div>
+        {% endif %}
+
+        <div class="action-buttons">
+            <a href="{{ path('admin_service_index') }}" class="btn btn-secondary">← Back to List</a>
+        </div>
+    </div>
 {% endblock %}

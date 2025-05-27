@@ -3,11 +3,15 @@
 {% block title %}Edit Service{% endblock %}
 
 {% block body %}
-    <h1>Edit Service</h1>
+    <div class="pro-service-edit">
+        <h1 class="pro-service-title">Edit Service</h1>
 
-    {{ include('pro/service/_form.html.twig', {'button_label': 'Update'}) }}
+        {{ include('pro/service/_form.html.twig', {'button_label': 'Update'}) }}
 
-    <a href="{{ path('app_pro_service_index') }}">back to list</a>
+        <div class="action-buttons">
+            <a href="{{ path('app_pro_service_index') }}" class="btn btn-secondary">Back to List</a>
+        </div>
 
-    {{ include('pro/service/_delete_form.html.twig') }}
+        {{ include('pro/service/_delete_form.html.twig') }}
+    </div>
 {% endblock %}

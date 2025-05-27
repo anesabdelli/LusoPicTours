@@ -1,61 +1,40 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Détail de l'avis #{{ review.id }}{% endblock %}
+{% block title %}Review Details #{{ review.id }}{% endblock %}
 
 {% block body %}
-    <h1>Détail de l'avis</h1>
+    <div class="admin-review-details">
+        <h1 class="admin-review-title">Review Details</h1>
 
-    <table border="1" cellpadding="10" cellspacing="0">
-        <tr>
-            <th>ID de l'avis</th>
-            <td>{{ review.id }}</td>
-        </tr>
-        <tr>
-            <th>Date de publication</th>
-            <td>{{ review.date|date('d/m/Y H:i') }}</td>
-        </tr>
-        <tr>
-            <th>Utilisateur</th>
-            <td>{{ review.user.email }}</td>
-        </tr>
-        <tr>
-            <th>Note</th>
-            <td>{{ review.rating }}/5</td>
-        </tr>
-        <tr>
-            <th>Commentaire</th>
-            <td>{{ review.comment ?: 'Aucun commentaire' }}</td>
-        </tr>
-        <tr>
-            <th>Réservé pour</th>
-            <td>
-                {% set booking = review.booking %}
-                {{ booking.bookingDate|date('d/m/Y H:i') }} (ID: {{ booking.id }})
-            </td>
-        </tr>
-        <tr>
-            <th>Service concerné</th>
-            <td>
-                {% set service = review.booking.service %}
-                {{ service.title }} (ID: {{ service.id }})
-            </td>
-        </tr>
-        <tr>
-            <th>État</th>
-            <td>
-                {{ review.isApproved ? '✅ Approuvé' : '❌ Non approuvé' }}
-                {% if not review.isApproved %}
-                    <br><a href="{{ path('admin_review_approve', {id: review.id}) }}" class="btn btn-success">✅ Approuver</a>
-                {% endif %}
-            </td>
-        </tr>
-        <tr>
-            <th>Modifié ?</th>
-            <td>{{ review.isEdited ? '✏️ Oui' : 'Non' }}</td>
-        </tr>
-    </table>
+        <div class="details-card">
+            <p><strong>Review ID:</strong> <span>{{ review.id }}</span></p>
+            <p><strong>Publication Date:</strong> <span>{{ review.date|date('Y-m-d H:i') }}</span></p>
+            <p><strong>User:</strong> <span>{{ review.user.email }}</span></p>
+            <p><strong>Rating:</strong> <span>{{ review.rating }}/5</span></p>
+            <p><strong>Comment:</strong> <span>{{ review.comment|default('No comment') }}</span></p>
+            <p><strong>Booking:</strong> <span>{{ review.booking ? review.booking.bookingDate|date('Y-m-d H:i') ~ ' (ID: ' ~ review.booking.id ~ ')' : 'N/A' }}</span></p>
+            <p><strong>Service:</strong> <span>{{ review.booking.service ? review.booking.service.title ~ ' (ID: ' ~ review.booking.service.id ~ ')' : 'N/A' }}</span></p>
+            <p><strong>Status:</strong>
+                <span class="status-label status-{{ review.isApproved ? 'approved' : 'rejected' }}">
+                    {{ review.isApproved ? 'Approved' : 'Rejected' }}
+                </span>
+            </p>
+            <p><strong>Edited:</strong> <span>{{ review.isEdited ? 'Yes' : 'No' }}</span></p>
+        </div>
 
-    <p class="mt-3">
-        <a href="{{ path('admin_review_index') }}">⬅️ Retour à la liste</a>
-    </p>
+        <div class="action-buttons">
+            {% if not review.isApproved %}
+                <form method="post" action="{{ path('admin_review_approve', {id: review.id}) }}" style="display: inline;">
+                    <input type="hidden" name="_token" value="{{ csrf_token('approve' ~ review.id) }}">
+                    <button type="submit" class="btn btn-success">Approve</button>
+                </form>
+            {% else %}
+                <form method="post" action="{{ path('admin_review_reject', {id: review.id}) }}" style="display: inline;">
+                    <input type="hidden" name="_token" value="{{ csrf_token('reject' ~ review.id) }}">
+                    <button type="submit" class="btn btn-warning">Reject</button>
+                </form>
+            {% endif %}
+            <a href="{{ path('admin_review_index') }}" class="btn btn-secondary">← Back to List</a>
+        </div>
+    </div>
 {% endblock %}

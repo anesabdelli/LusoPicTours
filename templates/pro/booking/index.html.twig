@@ -1,59 +1,63 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Bookings{% endblock %}
+{% block title %}Professional Bookings Dashboard{% endblock %}
 
 {% block body %}
-    <h1>Bookings</h1>
+    <div class="pro-booking-container">
+        <h1 class="pro-booking-title">Professional Bookings Dashboard</h1>
 
-    {% include 'partials/bookingFilters/_booking_filters_pro.html.twig' with {'form': filterForm, 'show': showFilters} %}
+        {% include 'partials/bookingFilters/_booking_filters_pro.html.twig' with {'form': filterForm, 'show': showFilters} %}
 
-    <table border="1" cellpadding="10" cellspacing="0">
-        <thead>
-        <tr>
-            <th>Client</th>
-            <th>Service</th>
-            <th>Date</th>
-            <th>Status</th>
-            <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        {% for booking in bookings %}
-            <tr>
-                <td>{{ booking.client.email }}</td>
-                <td>{{ booking.service.title }}</td>
-                <td>{{ booking.bookingDate|date('Y-m-d H:i') }}</td>
-                <td>
-                    <form action="{{ path('app_pro_booking_change_status', {id: booking.id}) }}" method="POST">
-                        <input type="hidden" name="_token" value="{{ csrf_token('change_status' ~ booking.id) }}">
-                        <label>
-                            <select name="status" onchange="this.form.submit()">
-                                {% for label, value in {
-                                    'Pending': 'pending',
-                                    'Confirmed': 'confirmed',
-                                    'Cancelled': 'cancelled',
-                                    'Completed': 'completed',
-                                    'Refunded': 'refunded',
-                                    'Paid': 'paid'
-                                } %}
-                                    <option value="{{ value }}" {% if booking.status == value %}selected{% endif %}>{{ label }}</option>
-                                {% endfor %}
-                            </select>
-                        </label>
-                    </form>
-                </td>
-                <td>
-                    <a href="{{ path('app_pro_booking_details', {id: booking.id}) }}">View</a> |
-                    <a href="{{ path('app_pro_booking_edit', {id: booking.id}) }}">Edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr><td colspan="5">No bookings found.</td></tr>
-        {% endfor %}
-        </tbody>
-    </table>
+        <div class="pro-bookings-table-wrapper">
+            <table class="pro-bookings-table">
+                <thead>
+                <tr>
+                    <th>Client</th>
+                    <th>Service</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.client.email }}</td>
+                        <td>{{ booking.service.title }}</td>
+                        <td>{{ booking.bookingDate|date('Y-m-d H:i') }}</td>
+                        <td>
+                            <form action="{{ path('app_pro_booking_change_status', {id: booking.id}) }}" method="POST" class="status-form">
+                                <input type="hidden" name="_token" value="{{ csrf_token('change_status' ~ booking.id) }}">
+                                <label>
+                                    <select name="status" onchange="this.form.submit()" class="status-select">
+                                        {% for label, value in {
+                                            'Pending': 'pending',
+                                            'Confirmed': 'confirmed',
+                                            'Cancelled': 'cancelled',
+                                            'Completed': 'completed',
+                                            'Refunded': 'refunded',
+                                            'Paid': 'paid'
+                                        } %}
+                                            <option value="{{ value }}" {% if booking.status == value %}selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </label>
+                            </form>
+                        </td>
+                        <td class="actions-cell">
+                            <a href="{{ path('app_pro_booking_details', {id: booking.id}) }}" class="action-link">View</a>
+                            <a href="{{ path('app_pro_booking_edit', {id: booking.id}) }}" class="action-link">Edit</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="5" class="no-bookings">No bookings found.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
 
-    <div class="pagination-wrapper">
-        {{ knp_pagination_render(bookings, 'partials/pagination.html.twig') }}
+        <div class="pagination-wrapper">
+            {{ knp_pagination_render(bookings, 'partials/pagination.html.twig') }}
+        </div>
     </div>
 {% endblock %}

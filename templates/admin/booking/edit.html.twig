@@ -1,22 +1,24 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Modifier la réservation{% endblock %}
+{% block title %}Edit Booking{% endblock %}
 
 {% block body %}
-    <h1>Modifier la réservation</h1>
+    <div class="admin-booking-edit">
+        <h1 class="admin-booking-title">Edit Booking</h1>
 
-    {{ form_start(form) }}
-    {{ form_row(form.bookingDate) }}
-    {{ form_row(form.status) }}
-    {{ form_row(form.numberOfPeople) }}
-    {{ form_row(form.clientMessage) }}
-    {{ form_row(form.service) }}
-    {{ form_row(form.client) }}
-    <button type="submit">💾 Enregistrer</button>
-    {{ form_end(form) }}
+        {{ form_start(form) }}
+        {{ form_row(form.bookingDate) }}
+        {{ form_row(form.status) }}
+        {{ form_row(form.numberOfPeople) }}
+        {{ form_row(form.clientMessage) }}
+        {{ form_row(form.service) }}
+        {{ form_row(form.client) }}
+        <button type="submit" class="btn btn-primary">Save</button>
+        {{ form_end(form) }}
 
-    <p>
-        <a href="{{ path('app_admin_booking_show', { id: booking.id }) }}">↩ Retour aux détails</a> |
-        <a href="{{ path('app_admin_booking_index') }}">↩ Retour à la liste</a>
-    </p>
+        <div class="action-buttons">
+            <a href="{{ path('app_admin_booking_show', {id: booking.id}) }}" class="btn btn-secondary">← Back to Details</a>
+            <a href="{{ path('app_admin_booking_index') }}" class="btn btn-secondary">← Back to List</a>
+        </div>
+    </div>
 {% endblock %}

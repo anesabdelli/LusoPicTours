@@ -14,16 +14,38 @@ use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-// TODO : gestion des roles
-// #[IsGranted('ROLE_ADMIN')]
+
+/**
+ * Controller for managing service-related actions for administrators.
+ *
+ * Handles listing, viewing, editing, deleting, and approving/rejecting services, with inline status and visibility editing.
+ * Access is restricted to users with the ROLE_ADMIN role.
+ *
+ * @Route("/admin/service")
+ */
 #[Route('/admin/service')]
-class AdminServiceController extends AbstractController
+#[IsGranted('ROLE_ADMIN')]
+final class AdminServiceController extends AbstractController
 {
-    #[Route('/', name: 'admin_service_index')]
-    public function index(Request $request, ServiceRepository $serviceRepository, PaginatorInterface $paginator): Response
-    {
+    /**
+     * Displays a paginated list of services with filtering and inline status/visibility editing.
+     *
+     * @param Request $request The HTTP request object.
+     * @param ServiceRepository $serviceRepository Repository for service entities.
+     * @param PaginatorInterface $paginator Service for paginating query results.
+     * @param EntityManagerInterface $entityManager Doctrine entity manager for database operations.
+     *
+     * @return Response The rendered view with the list of services and filter form.
+     */
+    #[Route('/', name: 'admin_service_index', methods: ['GET', 'POST'])]
+    public function index(
+        Request $request,
+        ServiceRepository $serviceRepository,
+        PaginatorInterface $paginator,
+        EntityManagerInterface $entityManager
+    ): Response {
         $filterData = new ServiceFilterData();
 
         // Prepare service type choices dynamically
@@ -41,13 +63,47 @@ class AdminServiceController extends AbstractController
         $query = $serviceRepository->findFilteredServicesForAdmin($filterData);
 
         // Paginate results
-        $pagination = $paginator->paginate($query, $request->query->getInt('page', 1),
-            12,
+        $pagination = $paginator->paginate(
+            $query,
+            $request->query->getInt('page', 1),
+            10,
             [
-              'wrap-queries' => true,
-              'useOutputWalkers' => true,
+                'wrap-queries' => true,
+                'useOutputWalkers' => true,
             ]
         );
+
+        // Handle inline approval status change via POST
+        if ($request->isMethod('POST') && $request->request->has('service_id')) {
+            $serviceId = $request->request->get('service_id');
+            $service = $serviceRepository->find($serviceId);
+
+            if ($service) {
+                // Handle approval status change
+                if ($request->request->has('isApproved')) {
+                    $newApprovalStatus = $request->request->get('isApproved');
+                    if (in_array($newApprovalStatus, ['true', 'false', 'pending'], true)) {
+                        $isApproved = $newApprovalStatus === 'true' ? true : ($newApprovalStatus === 'false' ? false : null);
+                        $service->setIsApproved($isApproved);
+                        $entityManager->flush();
+                        $this->addFlash('success', 'Service approval status updated successfully.');
+                        return $this->redirectToRoute('admin_service_index');
+                    }
+                }
+
+                // Handle visibility change
+                if ($request->request->has('isVisible')) {
+                    $newVisibilityStatus = $request->request->get('isVisible');
+                    if (in_array($newVisibilityStatus, ['true', 'false'], true)) {
+                        $isVisible = $newVisibilityStatus === 'true';
+                        $service->setIsVisible($isVisible);
+                        $entityManager->flush();
+                        $this->addFlash('success', 'Service visibility updated successfully.');
+                        return $this->redirectToRoute('admin_service_index');
+                    }
+                }
+            }
+        }
 
         return $this->render('admin/service/index.html.twig', [
             'services' => $pagination,
@@ -56,7 +112,14 @@ class AdminServiceController extends AbstractController
         ]);
     }
 
-
+    /**
+     * Displays the details of a specific service, including its reviews.
+     *
+     * @param Request $request The HTTP request object.
+     * @param Service $service The service entity to display.
+     *
+     * @return Response The rendered view with service details and reviews.
+     */
     #[Route('/{id}', name: 'admin_service_show', methods: ['GET'])]
     public function show(Request $request, Service $service): Response
     {
@@ -71,15 +134,24 @@ class AdminServiceController extends AbstractController
         ]);
     }
 
-
-    #[Route('/{id}/edit', name: 'admin_service_edit')]
-    public function edit(Request $request, Service $service, EntityManagerInterface $em): Response
+    /**
+     * Edits a specific service.
+     *
+     * @param Request $request The HTTP request object.
+     * @param Service $service The service entity to edit.
+     * @param EntityManagerInterface $entityManager Doctrine entity manager for database operations.
+     *
+     * @return Response The rendered view with the edit form or a redirect on success.
+     */
+    #[Route('/{id}/edit', name: 'admin_service_edit', methods: ['GET', 'POST'])]
+    public function edit(Request $request, Service $service, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(AdminServiceFormType::class, $service);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $em->flush();
+            $entityManager->flush();
+            $this->addFlash('success', 'Service updated successfully.');
             return $this->redirectToRoute('admin_service_index');
         }
 
@@ -89,31 +161,52 @@ class AdminServiceController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/delete', name: 'admin_service_delete')]
-    public function delete(Service $service, EntityManagerInterface $em): Response
+    /**
+     * Deletes a specific service.
+     *
+     * @param Service $service The service entity to delete.
+     * @param EntityManagerInterface $entityManager Doctrine entity manager for database operations.
+     * @param Request $request The HTTP request object for CSRF validation.
+     *
+     * @return Response A redirect to the index page after deletion.
+     */
+    #[Route('/{id}/delete', name: 'admin_service_delete', methods: ['POST'])]
+    public function delete(Service $service, EntityManagerInterface $entityManager, Request $request): Response
     {
-        $em->remove($service);
-        $em->flush();
+        if (!$this->isCsrfTokenValid('delete' . $service->getId(), $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('Invalid CSRF token.');
+        }
+
+        $entityManager->remove($service);
+        $entityManager->flush();
+        $this->addFlash('success', 'Service deleted successfully.');
         return $this->redirectToRoute('admin_service_index');
     }
 
-    #[Route('/{id}/toggle-visibility', name: 'admin_service_toggle_visibility')]
-    public function toggleVisibility(Service $service, EntityManagerInterface $em): Response
-    {
-        $service->setIsVisible(!$service->isVisible());
-        $em->flush();
-        return $this->redirectToRoute('admin_service_index');
-    }
-
-    #[Route('/{id}/toggle-approval', name: 'admin_service_toggle_approval')]
+    /**
+     * Toggles the approval status of a service and notifies the professional.
+     *
+     * @param Service $service The service entity to toggle approval for.
+     * @param EntityManagerInterface $entityManager Doctrine entity manager for database operations.
+     * @param SendEmailService $sendEmailService Service to send email notifications.
+     * @param Request $request The HTTP request object for CSRF validation.
+     *
+     * @return Response A redirect to the index page after toggling approval.
+     */
+    #[Route('/{id}/toggle-approval', name: 'admin_service_toggle_approval', methods: ['POST'])]
     public function toggleApproval(
         Service $service,
-        EntityManagerInterface $em,
-        SendEmailService $sendEmailService
+        EntityManagerInterface $entityManager,
+        SendEmailService $sendEmailService,
+        Request $request
     ): Response {
+        if (!$this->isCsrfTokenValid('toggle_approval' . $service->getId(), $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('Invalid CSRF token.');
+        }
+
         $wasApproved = $service->isApproved();
         $service->setIsApproved(!$wasApproved);
-        $em->flush();
+        $entityManager->flush();
 
         if (!$wasApproved && $service->isApproved()) {
             $professionalProfile = $service->getProfessionalProfile();
@@ -123,21 +216,32 @@ class AdminServiceController extends AbstractController
                 $sendEmailService->send(
                     'no-reply@lusopictours.com',
                     $user->getEmail(),
-                    'Votre service a été approuvé !',
+                    'Your service has been approved!',
                     'service/confirmed',
                     ['service' => $service]
                 );
             }
         }
 
+        $this->addFlash('success', 'Service approval status updated successfully.');
         return $this->redirectToRoute('admin_service_index');
     }
 
-    #[Route('/{id}/reject', name: 'admin_service_reject')]
+    /**
+     * Rejects a service with an optional rejection reason and notifies the professional.
+     *
+     * @param Request $request The HTTP request object.
+     * @param Service $service The service entity to reject.
+     * @param EntityManagerInterface $entityManager Doctrine entity manager for database operations.
+     * @param SendEmailService $sendEmailService Service to send email notifications.
+     *
+     * @return Response The rendered rejection form or a redirect on success.
+     */
+    #[Route('/{id}/reject', name: 'admin_service_reject', methods: ['GET', 'POST'])]
     public function reject(
         Request $request,
         Service $service,
-        EntityManagerInterface $em,
+        EntityManagerInterface $entityManager,
         SendEmailService $sendEmailService
     ): Response {
         $form = $this->createForm(AdminServiceRejectionFormType::class);
@@ -149,7 +253,7 @@ class AdminServiceController extends AbstractController
 
             $service->setIsApproved(false);
             $service->setIsVisible(false);
-            $em->flush();
+            $entityManager->flush();
 
             $professionalProfile = $service->getProfessionalProfile();
             $user = $professionalProfile?->getUserProfile();
@@ -158,15 +262,16 @@ class AdminServiceController extends AbstractController
                 $sendEmailService->send(
                     'no-reply@lusopictours.com',
                     $user->getEmail(),
-                    'Votre service a été refusé',
+                    'Your service has been rejected',
                     'service/rejected',
                     [
                         'service' => $service,
-                        'rejectionReason' => $rejectionReason
+                        'rejectionReason' => $rejectionReason,
                     ]
                 );
             }
 
+            $this->addFlash('success', 'Service rejected successfully.');
             return $this->redirectToRoute('admin_service_index');
         }
 
@@ -175,6 +280,4 @@ class AdminServiceController extends AbstractController
             'service' => $service,
         ]);
     }
-
-
 }

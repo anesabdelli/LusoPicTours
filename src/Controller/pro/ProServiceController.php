@@ -1,7 +1,5 @@
 <?php
 
-// src/Controller/pro/ProServiceController.php
-
 namespace App\Controller\pro;
 
 use App\Entity\Service;
@@ -20,10 +18,30 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
+/**
+ * Controller for managing professional services.
+ *
+ * This controller handles CRUD operations for services from the professional's perspective,
+ * including listing, creating, viewing, editing, and deleting services, with access restricted
+ * to authenticated users with a professional profile.
+ *
+ */
+#[Route(path: "/pro/service")]
 #[IsGranted('ROLE_USER')]
-#[Route('pro/service')]
 final class ProServiceController extends AbstractController
 {
+    /**
+     * Displays a paginated list of services for the authenticated professional.
+     *
+     * This action allows the professional to view and filter their services based on various criteria.
+     * It supports pagination and dynamic service type filtering.
+     *
+     * @param Request $request The HTTP request object.
+     * @param ServiceRepository $serviceRepository Repository for accessing service data.
+     * @param PaginatorInterface $paginator Service for paginating query results.
+     *
+     * @return Response The rendered view with the list of services and filter form.
+     */
     #[Route(name: 'app_pro_service_index', methods: ['GET'])]
     public function index(Request $request, ServiceRepository $serviceRepository, PaginatorInterface $paginator): Response
     {
@@ -38,25 +56,26 @@ final class ProServiceController extends AbstractController
         ]);
         $form->handleRequest($request);
 
-        /** @var User $user */
+        /** @var User $user The authenticated user */
         $user = $this->getUser();
 
-        // Get the professional profile id (int) from logged-in user
         $professionalProfile = $user->getProfessionalProfile();
 
         if (!$professionalProfile) {
-            throw $this->createAccessDeniedException('Vous must have a professional profile.');
+            throw $this->createAccessDeniedException('You must have a professional profile.');
         }
 
-        $professionalId = $professionalProfile->getId(); // int
+        $professionalId = $professionalProfile->getId();
 
         $query = $serviceRepository->findFilteredServicesForPro($filterData, $professionalId);
 
-        $pagination = $paginator->paginate($query, $request->query->getInt('page', 1),
+        $pagination = $paginator->paginate(
+            $query,
+            $request->query->getInt('page', 1),
             12,
             [
-              'wrap-queries' => true,
-              'useOutputWalkers' => true,
+                'wrap-queries' => true,
+                'useOutputWalkers' => true,
             ]
         );
 
@@ -67,7 +86,21 @@ final class ProServiceController extends AbstractController
         ]);
     }
 
-
+    /**
+     * Creates a new service for the authenticated professional.
+     *
+     * This action provides a form for creating a new service, associates it with the professional's profile,
+     * and notifies admins via email. The service is initially set as unapproved.
+     *
+     * @param Request $request The HTTP request object.
+     * @param EntityManagerInterface $entityManager Doctrine entity manager for database operations.
+     * @param UserRepository $userRepository Repository for accessing user data.
+     * @param SendEmailService $sendEmailService Service for sending email notifications.
+     *
+     * @return Response The rendered form or a redirect response upon successful creation.
+     *
+     * @throws \Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException If the user lacks a professional profile.
+     */
     #[Route('/new', name: 'app_pro_service_new', methods: ['GET', 'POST'])]
     public function new(
         Request $request,
@@ -75,12 +108,12 @@ final class ProServiceController extends AbstractController
         UserRepository $userRepository,
         SendEmailService $sendEmailService
     ): Response {
-        /** @var User $user */
+        /** @var User $user The authenticated user */
         $user = $this->getUser();
         $professionalProfile = $user->getProfessionalProfile();
 
         if (!$professionalProfile) {
-            throw $this->createAccessDeniedException('Vous devez avoir un profil professionnel pour créer un service.');
+            throw $this->createAccessDeniedException('You must have a professional profile to create a service.');
         }
 
         $service = new Service();
@@ -94,13 +127,13 @@ final class ProServiceController extends AbstractController
             $entityManager->persist($service);
             $entityManager->flush();
 
-            // 🔔 Notify all admins
+            // Notify all admins
             $admins = $userRepository->findByRole('ROLE_ADMIN');
             foreach ($admins as $admin) {
                 $sendEmailService->send(
                     'no-reply@lusopictours.com',
                     $admin->getEmail(),
-                    '🆕 Nouveau service à valider',
+                    '🆕 New Service to Validate',
                     'service/admin_new_service_notification',
                     [
                         'service' => $service,
@@ -112,12 +145,25 @@ final class ProServiceController extends AbstractController
             return $this->redirectToRoute('app_pro_service_index');
         }
 
-        return $this->render('pro/service/checkout.html.twig', [
+        return $this->render('pro/service/new.html.twig', [
             'service' => $service,
             'form' => $form,
         ]);
     }
 
+    /**
+     * Displays the details of a specific service.
+     *
+     * This action renders the details of a service, including review statistics and approved reviews,
+     * ensuring that only the associated professional can view it.
+     *
+     * @param Request $request The HTTP request object.
+     * @param Service $service The service entity to display.
+     *
+     * @return Response The rendered view with service details and reviews.
+     *
+     * @throws \Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException If the authenticated user is not the service's professional.
+     */
     #[Route('/{id}', name: 'app_pro_service_show', methods: ['GET'])]
     public function show(Request $request, Service $service): Response
     {
@@ -136,6 +182,17 @@ final class ProServiceController extends AbstractController
         ]);
     }
 
+    /**
+     * Edits an existing service for the authenticated professional.
+     *
+     * This action provides a form for editing a service's details and persists changes to the database.
+     *
+     * @param Request $request The HTTP request object.
+     * @param Service $service The service entity to edit.
+     * @param EntityManagerInterface $entityManager Doctrine entity manager for database operations.
+     *
+     * @return Response The rendered form or a redirect response upon successful update.
+     */
     #[Route('/{id}/edit', name: 'app_pro_service_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Service $service, EntityManagerInterface $entityManager): Response
     {
@@ -154,6 +211,17 @@ final class ProServiceController extends AbstractController
         ]);
     }
 
+    /**
+     * Deletes a specific service.
+     *
+     * This action removes a service from the database after CSRF token validation and user confirmation.
+     *
+     * @param Request $request The HTTP request object containing the CSRF token.
+     * @param Service $service The service entity to delete.
+     * @param EntityManagerInterface $entityManager Doctrine entity manager for database operations.
+     *
+     * @return Response A redirect response to the service index page.
+     */
     #[Route('/{id}', name: 'app_pro_service_delete', methods: ['POST'])]
     public function delete(Request $request, Service $service, EntityManagerInterface $entityManager): Response
     {

@@ -3,51 +3,53 @@
 {% block title %}{{ service.title }}{% endblock %}
 
 {% block body %}
-    <h1>{{ service.title }}</h1>
+    <div class="pro-service-details">
+        <h1 class="pro-service-title">{{ service.title }}</h1>
 
-    <p><strong>Type:</strong> {{ service.serviceType ?: '—' }}</p>
-    <p><strong>Price:</strong> €{{ service.price ?: 'N/A' }}</p>
-    <p><strong>Duration:</strong> {{ service.duration ?: 'N/A' }} mins</p>
-    <p><strong>Location:</strong> {{ service.location ?: '—' }}</p>
-    <p><strong>Status:</strong>
-        {% if service.isApproved is same as(null) %}
-            ⏳ Pending
-        {% elseif service.isApproved %}
-            ✅ Approved
-        {% else %}
-            ❌ Rejected
+        <div class="details-card">
+            <p><strong>Type:</strong> <span>{{ service.serviceType ?: '—' }}</span></p>
+            <p><strong>Price:</strong> <span>€{{ service.price ?: 'N/A' }}</span></p>
+            <p><strong>Duration:</strong> <span>{{ service.duration ?: 'N/A' }} mins</span></p>
+            <p><strong>Location:</strong> <span>{{ service.location ?: '—' }}</span></p>
+            <p><strong>Status:</strong>
+                <span class="status-label status-{{ service.isApproved is same as(null) ? 'pending' : (service.isApproved ? 'approved' : 'rejected') }}">
+                    {{ service.isApproved is same as(null) ? 'Pending' : (service.isApproved ? 'Approved' : 'Rejected') }}
+                </span>
+            </p>
+            <p><strong>Description:</strong> <span>{{ service.description }}</span></p>
+        </div>
+
+        {% if service.averageRating is not null %}
+            <p>
+                <strong>Rating:</strong>
+                ⭐ {{ service.averageRating|number_format(1) }} / 5 ({{ service.reviewCount }} review{{ service.reviewCount > 1 ? 's' : '' }})
+                —
+                {% if showReviews %}
+                    <a href="{{ path('app_pro_service_show', {'id': service.id}) }}">Hide Reviews</a>
+                {% else %}
+                    <a href="{{ path('app_pro_service_show', {'id': service.id, 'showReviews': 1}) }}">View Reviews</a>
+                {% endif %}
+            </p>
         {% endif %}
-    </p>
-    <p><strong>Description:</strong> {{ service.description }}</p>
 
-    {% if service.averageRating is not null %}
-        <p>
-            <strong>Rating:</strong>
-            ⭐ {{ service.averageRating|number_format(1) }} / 5 ({{ service.reviewCount }} review{{ service.reviewCount > 1 ? 's' : '' }})
-            —
-            {% if showReviews %}
-                <a href="{{ path('app_pro_service_show', {'id': service.id}) }}">Hide Reviews</a>
-            {% else %}
-                <a href="{{ path('app_pro_service_show', {'id': service.id, 'showReviews': 1}) }}">View Reviews</a>
-            {% endif %}
-        </p>
-    {% endif %}
+        {% if showReviews and reviews|length > 0 %}
+            <h2>Customer Reviews</h2>
+            <ul class="reviews-list">
+                {% for review in reviews %}
+                    <li class="review-item">
+                        <strong>⭐ {{ review.rating }}</strong> — <em>{{ review.user ? review.user.getFullName() : 'Unknown' }}</em>
+                        <p>{{ review.comment }}</p>
+                        <small>Published: {{ review.date|date('Y-m-d H:i') }}</small>
+                        {% if review.isEdited %}<em>(edited)</em>{% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% elseif showReviews %}
+            <p class="no-reviews">No reviews yet.</p>
+        {% endif %}
 
-    {% if showReviews and reviews|length > 0 %}
-        <h2>Customer Reviews</h2>
-        <ul>
-            {% for review in reviews %}
-                <li>
-                    <strong>⭐ {{ review.rating }}</strong> — <em>{{ review.user ? review.user.getFullName() : 'Unknown' }}</em>
-                    <p>{{ review.comment }}</p>
-                    <small>Published: {{ review.date|date('Y-m-d H:i') }}</small>
-                    {% if review.isEdited %}<em>(edited)</em>{% endif %}
-                </li>
-            {% endfor %}
-        </ul>
-    {% elseif showReviews %}
-        <p>No reviews yet.</p>
-    {% endif %}
-
-    <a href="{{ path('app_pro_service_index') }}">← Back to My Services</a>
+        <div class="action-buttons">
+            <a href="{{ path('app_pro_service_index') }}" class="btn btn-secondary">← Back to My Services</a>
+        </div>
+    </div>
 {% endblock %}

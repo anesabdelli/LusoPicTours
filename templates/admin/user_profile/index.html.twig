@@ -1,45 +1,68 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Admin - Utilisateurs{% endblock %}
+{% block title %}Admin - Users{% endblock %}
 
 {% block body %}
-    <h1>Liste des utilisateurs</h1>
+    <div class="admin-users-container">
+        <h1 class="admin-users-title">Users List</h1>
 
-    {% include 'partials/userFilters/user_filters_admin.html.twig' %}
+        {% include 'partials/userFilters/user_filters_admin.html.twig' %}
 
-    <table border="1" cellpadding="10" cellspacing="0">
-        <thead>
-        <tr>
-            <th>ID</th>
-            <th>Email</th>
-            <th>Nom</th>
-            <th>Vérifié</th>
-            <th>Rôles</th>
-            <th>Inscription</th>
-            <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        {% for user in users %}
-            <tr>
-                <td>{{ user.id }}</td>
-                <td>{{ user.email }}</td>
-                <td>{{ user.getFullName() ?: 'N/A' }}</td>
-                <td>{{ user.isVerified ? '✅' : '❌' }}</td>
-                <td>
-                    {% for role in user.roles %}
-                        <span class="badge bg-primary">{{ role }} |</span>
-                    {% endfor %}
-                </td>
-                <td>{{ user.registrationDate ? user.registrationDate|date('Y-m-d H:i') : 'N/A' }}</td>
-                <td>
-                    <a href="{{ path('admin_user_profile_show', {id: user.id}) }}">👁️ Voir</a> |
-                    <a href="{{ path('admin_user_profile_edit', {id: user.id}) }}">✏️ Modifier</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr><td colspan="7">Aucun utilisateur trouvé.</td></tr>
-        {% endfor %}
-        </tbody>
-    </table>
+        <div class="admin-users-table-wrapper">
+            <table class="admin-users-table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Email</th>
+                    <th>Name</th>
+                    <th>Verified</th>
+                    <th>Roles</th>
+                    <th>Registration</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for user in users %}
+                    <tr>
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.getFullName()|default('N/A') }}</td>
+                        <td>
+                            <form method="post" action="{{ path('admin_user_profile_index') }}" class="status-form">
+                                <input type="hidden" name="user_id" value="{{ user.id }}">
+                                <select name="isVerified" class="status-select" onchange="this.form.submit()">
+                                    <option value="true" {% if user.isVerified %}selected{% endif %}>Yes</option>
+                                    <option value="false" {% if not user.isVerified %}selected{% endif %}>No</option>
+                                </select>
+                                <input type="hidden" name="_token" value="{{ csrf_token('change_verified' ~ user.id) }}">
+                            </form>
+                        </td>
+                        <td>
+                            {% set roleLabels = user.roles|join(', ') %}
+                            {% if 'ROLE_USER' not in user.roles %}
+                                {% set roleLabels = roleLabels ~ (roleLabels ? ', ' : '') ~ 'User' %}
+                            {% endif %}
+                            <span class="roles-badge">{{ roleLabels }}</span>
+                        </td>
+                        <td>{{ user.registrationDate ? user.registrationDate|date('Y-m-d H:i') : 'N/A' }}</td>
+                        <td class="actions-cell">
+                            <a href="{{ path('admin_user_profile_show', {id: user.id}) }}" class="action-link">Details</a>
+                            <a href="{{ path('admin_user_profile_edit', {id: user.id}) }}" class="action-link">Edit</a>
+                            <form method="post" action="{{ path('admin_user_profile_delete', {id: user.id}) }}" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this user?')">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ user.id) }}">
+                                <button type="submit" class="action-link action-link-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="7" class="no-users">No users found.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination-wrapper">
+            {{ knp_pagination_render(users, 'partials/pagination.html.twig') }}
+        </div>
+    </div>
 {% endblock %}

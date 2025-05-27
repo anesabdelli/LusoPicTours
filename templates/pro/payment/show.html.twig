@@ -3,17 +3,25 @@
 {% block title %}Payment Details{% endblock %}
 
 {% block body %}
-    <h1>Payment Details</h1>
+    <div class="pro-payment-details">
+        <h1 class="pro-payment-title">Payment Details</h1>
 
-    <ul>
-        <li><strong>Date:</strong> {{ payment.date|date('Y-m-d H:i') }}</li>
-        <li><strong>Amount:</strong> {{ payment.amount }} €</li>
-        <li><strong>Method:</strong> {{ payment.method|capitalize }}</li>
-        <li><strong>Status:</strong> {{ payment.status|capitalize }}</li>
-        <li><strong>Booking ID:</strong> #{{ payment.booking.id }}</li>
-        <li><strong>Client:</strong> {{ payment.booking.client.email }}</li>
-        <li><strong>Service:</strong> {{ payment.booking.service.title }}</li>
-    </ul>
+        <div class="details-card">
+            <p><strong>Date:</strong> <span>{{ payment.date ? payment.date|date('Y-m-d H:i') : 'N/A' }}</span></p>
+            <p><strong>Amount:</strong> <span>{{ payment.amount ? payment.amount ~ ' €' : 'N/A' }}</span></p>
+            <p><strong>Method:</strong> <span>{{ payment.method|capitalize }}</span></p>
+            <p><strong>Status:</strong>
+                <span class="status-label status-{{ payment.status|lower }}">
+                    {{ payment.status|capitalize }}
+                </span>
+            </p>
+            <p><strong>Booking ID:</strong> <span>#{{ payment.booking.id }}</span></p>
+            <p><strong>Client:</strong> <span>{{ payment.booking.client.email }}</span></p>
+            <p><strong>Service:</strong> <span>{{ payment.booking.service.title }}</span></p>
+        </div>
 
-    <a href="{{ path('pro_payment_index') }}">← Back to list</a>
+        <div class="action-buttons">
+            <a href="{{ path('pro_payment_index') }}" class="btn btn-secondary">← Back to List</a>
+        </div>
+    </div>
 {% endblock %}

@@ -3,63 +3,67 @@
 {% block title %}My Services{% endblock %}
 
 {% block body %}
-    <h1>My Services</h1>
+    <div class="pro-service-container">
+        <h1 class="pro-service-title">My Services</h1>
 
-    {% include 'partials/serviceFilters/_service_filters_pro.html.twig' %}
+        {% include 'partials/serviceFilters/_service_filters_pro.html.twig' %}
 
-    <table border="1" cellpadding="10" cellspacing="0">
-        <thead>
-        <tr>
-            <th>Title</th>
-            <th>Type</th>
-            <th>Price</th>
-            <th>Duration</th>
-            <th>Location</th>
-            <th>Status</th>
-            <th>Rating</th>
-            <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        {% for service in services %}
-            <tr>
-                <td>{{ service.title }}</td>
-                <td>{{ service.serviceType }}</td>
-                <td>{{ service.price ? service.price ~ ' €' : 'N/A' }}</td>
-                <td>{{ service.duration ? service.duration ~ ' min' : 'N/A' }}</td>
-                <td>{{ service.location ?: 'N/A' }}</td>
-                <td>
-                    {% if service.isApproved is same as(null) %}
-                        ⏳ Pending
-                    {% elseif service.isApproved %}
-                        ✅ Approved
-                    {% else %}
-                        ❌ Rejected
-                    {% endif %}
-                </td>
-                <td>
-                    {% if service.averageRating is not null %}
-                        ⭐ {{ service.averageRating|number_format(1) }} / 5
-                        ({{ service.reviewCount }} review{{ service.reviewCount > 1 ? 's' : '' }})
-                        {% if service.reviewCount > 0 %}
-                            <a href="{{ path('app_pro_service_show', { id: service.id, showReviews: 1 }) }}" class="btn btn-sm btn-primary">View Reviews</a>
-                        {% endif %}
-                    {% else %}
-                        0 reviews
-                    {% endif %}
-                </td>
-                <td>
-                    <a href="{{ path('app_pro_service_show', { id: service.id }) }}" class="btn btn-sm btn-info">View</a>
-                    <a href="{{ path('app_pro_service_edit', { id: service.id }) }}" class="btn btn-sm btn-warning">Edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr><td colspan="8">No services found.</td></tr>
-        {% endfor %}
-        </tbody>
-    </table>
+        <div class="action-buttons">
+            <a href="{{ path('app_pro_service_new') }}" class="btn btn-primary">Create New Service</a>
+        </div>
 
-    <div class="pagination-wrapper">
-        {{ knp_pagination_render(services, 'partials/pagination.html.twig') }}
+        <div class="pro-services-table-wrapper">
+            <table class="pro-services-table">
+                <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th>Price</th>
+                    <th>Duration</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Rating</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for service in services %}
+                    <tr>
+                        <td>{{ service.title }}</td>
+                        <td>{{ service.serviceType }}</td>
+                        <td>{{ service.price ? service.price ~ ' €' : 'N/A' }}</td>
+                        <td>{{ service.duration ? service.duration ~ ' min' : 'N/A' }}</td>
+                        <td>{{ service.location ?: 'N/A' }}</td>
+                        <td>
+                                <span class="status-label status-{{ service.isApproved is same as(null) ? 'pending' : (service.isApproved ? 'approved' : 'rejected') }}">
+                                    {{ service.isApproved is same as(null) ? 'Pending' : (service.isApproved ? 'Approved' : 'Rejected') }}
+                                </span>
+                        </td>
+                        <td>
+                            {% if service.averageRating is not null %}
+                                ⭐ {{ service.averageRating|number_format(1) }} / 5
+                                ({{ service.reviewCount }} review{{ service.reviewCount > 1 ? 's' : '' }})
+                                {% if service.reviewCount > 0 %}
+                                    <a href="{{ path('app_pro_service_show', { id: service.id, showReviews: 1 }) }}" class="btn btn-sm btn-primary">View Reviews</a>
+                                {% endif %}
+                            {% else %}
+                                0 reviews
+                            {% endif %}
+                        </td>
+                        <td class="actions-cell">
+                            <a href="{{ path('app_pro_service_show', { id: service.id }) }}" class="action-link">View</a>
+                            <a href="{{ path('app_pro_service_edit', { id: service.id }) }}" class="action-link">Edit</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="8" class="no-services">No services found.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination-wrapper">
+            {{ knp_pagination_render(services, 'partials/pagination.html.twig') }}
+        </div>
     </div>
 {% endblock %}
