@@ -1,40 +1,34 @@
 /* admin/_users.css - Admin Dashboard Users Styles */
 
 /* Main Container */
-.admin-users-container {
-    max-width: 90vw;
+.admin-booking-container {
+    max-width: 1400px;
     margin: 0 auto;
-    padding: 2rem;
-    background: var(--background-color);
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e0e6ef 100%);
 }
 
-.admin-edit-container {
-    padding: 2rem 0;
-    background: var(--background-color);
-}
-
-.admin-user-details,
-.admin-user-edit {
-    max-width: 1200px;
+.admin-booking-details,
+.admin-booking-edit {
+    max-width: 800px;
     margin: 0 auto;
-    padding: 0;
+    padding: 3rem 2rem;
 }
 
 /* Title */
-.admin-users-title {
-    font-size: 2rem;
+.admin-booking-title {
+    font-size: 2.2rem;
     text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem;
     position: relative;
-    padding-bottom: 0.8rem;
-    color: var(--text-color);
+    padding-bottom: 1rem;
 }
 
-.admin-users-title::after {
+.admin-booking-title::after {
     content: '';
     position: absolute;
-    width: 60px;
-    height: 3px;
+    width: 80px;
+    height: 4px;
     background-color: var(--primary-color);
     bottom: 0;
     left: 50%;
@@ -43,55 +37,50 @@
 }
 
 /* Table Wrapper */
-.admin-users-table-wrapper {
+.admin-bookings-table-wrapper {
     background: var(--card-background);
-    border-radius: 8px;
+    border-radius: 12px;
     box-shadow: var(--shadow);
     overflow-x: auto;
-    margin-bottom: 1.5rem;
+    margin-bottom: 2rem;
 }
 
 /* Table Styles */
-.admin-users-table {
+.admin-bookings-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.95rem;
+    font-size: 1rem;
 }
 
-.admin-users-table th,
-.admin-users-table td {
+.admin-bookings-table th,
+.admin-bookings-table td {
     padding: 1rem;
     text-align: left;
     border-bottom: 1px solid var(--border-color);
 }
 
-.admin-users-table th {
+.admin-bookings-table th {
     background-color: #f8f9fa;
     font-weight: 600;
     color: var(--text-color);
     text-transform: uppercase;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     letter-spacing: 0.5px;
     position: sticky;
     top: 0;
     z-index: 1;
 }
 
-.admin-users-table tr {
-    transition: background-color 0.3s ease;
-}
-
-.admin-users-table tr:hover {
-    background-color: #f9fbfc;
+.admin-bookings-table tr:hover {
+    background-color: #f9f9f9;
 }
 
 /* No Users Message */
-.no-users {
+.no-bookings {
     text-align: center;
-    padding: 1.5rem;
+    padding: 2rem;
     color: var(--secondary-text-color);
     font-style: italic;
-    font-size: 1rem;
 }
 
 /* Status Select */
@@ -120,33 +109,10 @@
     display: inline-block;
     padding: 0.4rem 0.8rem;
     background-color: var(--secondary-color);
-    color: #ffffff; /* White text for contrast against blue background */
+    color: #ffffff;
     border-radius: 16px;
     font-size: 0.85rem;
     font-weight: 500;
-}
-
-/* Action Links */
-.actions-cell .action-link {
-    margin-right: 0.8rem;
-    color: var(--secondary-color);
-    font-weight: 500;
-    transition: color 0.3s ease;
-}
-
-.actions-cell .action-link:hover {
-    color: #2980b9;
-    text-decoration: underline;
-}
-
-.actions-cell .action-link-danger {
-    color: var(--primary-color);
-    font-weight: 500;
-}
-
-.actions-cell .action-link-danger:hover {
-    color: #c0392b;
-    text-decoration: underline;
 }
 
 /* Edit Form Styles */
@@ -160,11 +126,11 @@
     box-shadow: var(--shadow);
 }
 
-.form-section {
+.admin-form-section {
     margin-bottom: 2.5rem;
 }
 
-.form-section-title {
+.admin-form-section .form-section-title {
     font-size: 1.3rem;
     color: var(--text-color);
     margin-bottom: 1.5rem;
@@ -179,38 +145,52 @@
 
 .user-edit-form .form-label {
     font-size: 0.95rem;
-    font-weight: 500;
+    font-weight: 600; /* Make the label bolder to distinguish as a title */
     color: var(--text-color);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.75rem; /* Increased spacing below for better separation */
+    display: block;
 }
 
 .user-edit-form .form-input {
     padding: 0.75rem;
     border-radius: 8px;
     width: 100%;
+    border: 1px solid var(--border-color);
+    transition: border-color 0.3s ease;
 }
 
-.roles-checkbox-group {
+.user-edit-form .form-input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+.roles-checkbox-list {
     display: flex;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    margin-top: 0.5rem;
+    flex-direction: column;
+    gap: 0.5rem; /* Space between each checkbox item */
 }
 
-.roles-checkbox-group label {
+.checkbox-item {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 0.9rem;
-    color: var(--text-color);
-    background: #f8f9fa;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
+    gap: 0.5rem; /* Space between checkbox and label */
+    padding: 0.5rem 0; /* Add padding for better touch area */
     transition: background-color 0.3s ease;
 }
 
-.roles-checkbox-group label:hover {
-    background-color: #e9ecef;
+.checkbox-item:hover {
+    background-color: #f8f9fa; /* Subtle hover effect for interactivity */
+}
+
+.checkbox-item .form-checkbox {
+    margin: 0; /* Remove default margin */
+}
+
+.checkbox-item .checkbox-label {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    font-weight: 400; /* Lighter weight to distinguish from the title */
 }
 
 /* Details Card Styles */
@@ -297,56 +277,20 @@
     color: var(--secondary-text-color);
 }
 
-/* Action Buttons */
-.action-buttons {
-    display: flex;
-    gap: 1rem;
-    justify-content: flex-end;
-    margin-top: 2rem;
-}
-
-.action-buttons .btn {
-    padding: 0.75rem 1.5rem;
-    font-size: 1rem;
-    border-radius: 8px;
-}
-
-.action-buttons .btn-primary {
-    background-color: var(--primary-color);
-    color: #ffffff;
-}
-
-.action-buttons .btn-primary:hover {
-    background-color: #c0392b;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.2);
-}
-
-.action-buttons .btn-secondary {
-    background-color: #f8f9fa;
-    color: var(--text-color);
-    border: 1px solid #dee2e6;
-}
-
-.action-buttons .btn-secondary:hover {
-    background-color: #e9ecef;
-}
-
 /* Responsive Design */
 @media (max-width: 992px) {
-    .admin-users-container,
-    .admin-edit-container,
-    .admin-user-details,
-    .admin-user-edit {
-        padding: 1.5rem;
+    .admin-booking-container,
+    .admin-booking-details,
+    .admin-booking-edit {
+        padding: 2rem 1.5rem;
     }
 
-    .admin-users-title {
-        font-size: 1.8rem;
+    .admin-booking-title {
+        font-size: 2rem;
     }
 
     .details-section-title,
-    .form-section-title {
+    .admin-form-section .form-section-title {
         font-size: 1.2rem;
     }
 
@@ -364,14 +308,14 @@
 }
 
 @media (max-width: 768px) {
-    .admin-users-table th,
-    .admin-users-table td {
+    .admin-bookings-table th,
+    .admin-bookings-table td {
         padding: 0.8rem;
         font-size: 0.9rem;
     }
 
-    .admin-users-title {
-        font-size: 1.6rem;
+    .admin-booking-title {
+        font-size: 1.8rem;
     }
 
     .details-item {
@@ -393,31 +337,21 @@
         width: 60px;
         height: 60px;
     }
-
-    .action-buttons {
-        flex-direction: column;
-        gap: 0.8rem;
-    }
-
-    .action-buttons .btn {
-        width: 100%;
-    }
 }
 
 @media (max-width: 480px) {
-    .admin-users-container,
-    .admin-edit-container,
-    .admin-user-details,
-    .admin-user-edit {
-        padding: 1rem;
+    .admin-booking-container,
+    .admin-booking-details,
+    .admin-booking-edit {
+        padding: 1.5rem 1rem;
     }
 
-    .admin-users-title {
-        font-size: 1.4rem;
+    .admin-booking-title {
+        font-size: 1.6rem;
     }
 
-    .admin-users-table th,
-    .admin-users-table td {
+    .admin-bookings-table th,
+    .admin-bookings-table td {
         padding: 0.6rem;
         font-size: 0.85rem;
     }
@@ -434,7 +368,7 @@
     }
 
     .details-section-title,
-    .form-section-title {
+    .admin-form-section .form-section-title {
         font-size: 1.1rem;
     }
 

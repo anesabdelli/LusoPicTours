@@ -3,10 +3,10 @@
 {% block title %}Edit My Profile{% endblock %}
 
 {% block body %}
-    <div class="booking-container">
-        <h1 class="profile-header">Edit My Profile</h1>
+    <div class="booking-container container container--booking">
+        <h1 class="profile-header title">Edit My Profile</h1>
 
-        <div class="details-card profile-card">
+        <div class="details-card profile-card card card--details">
             {{ form_start(form, {'id': 'profile-edit-form', 'attr': {'enctype': 'multipart/form-data'}}) }}
 
             <div class="profile-header-section">
@@ -26,13 +26,13 @@
             </div>
 
             <div class="profile-form">
-                {{ form_row(form.firstName) }}
-                {{ form_row(form.lastName) }}
-                {{ form_row(form.email) }}
-                {{ form_row(form.language) }}
+                {{ form_row(form.firstName, {'attr': {'class': 'form-input'}}) }}
+                {{ form_row(form.lastName, {'attr': {'class': 'form-input'}}) }}
+                {{ form_row(form.email, {'attr': {'class': 'form-input'}}) }}
+                {{ form_row(form.language, {'attr': {'class': 'form-input'}}) }}
             </div>
 
-            <div class="profile-picture-actions mt-3 d-flex gap-2">
+            <div class="profile-picture-actions action-buttons mt-3 d-flex gap-2">
                 <button type="submit" class="btn btn-primary btn-save">Save Changes</button>
                 {% if app.user.profilePicture %}
                     <button type="button" class="btn btn-outline-danger" id="delete-picture-btn">
@@ -55,50 +55,50 @@
 {% endblock %}
 
 {% block javascripts %}
-{{ parent() }}
-<script>
-    function initializeProfilePicture() {
-        const profilePictureContainer = document.getElementById('profile-picture-container');
-        const fileInput = profilePictureContainer.querySelector('.profile-picture-input');
-        const preview = document.getElementById('profile-picture-preview');
+    {{ parent() }}
+    <script>
+        function initializeProfilePicture() {
+            const profilePictureContainer = document.getElementById('profile-picture-container');
+            const fileInput = profilePictureContainer.querySelector('.profile-picture-input');
+            const preview = document.getElementById('profile-picture-preview');
 
-        if (profilePictureContainer && fileInput && preview) {
-            profilePictureContainer.addEventListener('click', function(e) {
-                if (!fileInput.contains(e.target)) {
-                    fileInput.click();
-                }
-            });
+            if (profilePictureContainer && fileInput && preview) {
+                profilePictureContainer.addEventListener('click', function(e) {
+                    if (!fileInput.contains(e.target)) {
+                        fileInput.click();
+                    }
+                });
 
-            fileInput.addEventListener('change', function() {
-                const file = this.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.onload = function(e) {
-                        preview.src = e.target.result;
-                    };
-                    reader.readAsDataURL(file);
-                }
-            });
+                fileInput.addEventListener('change', function() {
+                    const file = this.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            preview.src = e.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+
+            const deleteBtn = document.getElementById('delete-picture-btn');
+            const deleteForm = document.getElementById('delete-picture-form');
+
+            if (deleteBtn && deleteForm) {
+                deleteBtn.addEventListener('click', function() {
+                    if (confirm('Are you sure you want to delete your profile picture?')) {
+                        deleteForm.submit();
+                    }
+                });
+            }
         }
 
-        const deleteBtn = document.getElementById('delete-picture-btn');
-        const deleteForm = document.getElementById('delete-picture-form');
-
-        if (deleteBtn && deleteForm) {
-            deleteBtn.addEventListener('click', function() {
-                if (confirm('Are you sure you want to delete your profile picture?')) {
-                    deleteForm.submit();
-                }
-            });
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            initializeProfilePicture();
+        } else {
+            document.addEventListener('DOMContentLoaded', initializeProfilePicture);
         }
-    }
 
-    if (document.readyState === 'complete' || document.readyState === 'interactive') {
-        initializeProfilePicture();
-    } else {
-        document.addEventListener('DOMContentLoaded', initializeProfilePicture);
-    }
-
-    document.addEventListener('turbo:load', initializeProfilePicture);
-</script>
+        document.addEventListener('turbo:load', initializeProfilePicture);
+    </script>
 {% endblock %}

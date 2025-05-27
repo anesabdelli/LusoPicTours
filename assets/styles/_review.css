@@ -1,14 +1,6 @@
-/* Custom styles for review contact to align with booking design */
+/* review.css - Specific Styles for Review Pages */
 
-.details-card {
-    background-color: #ffffff;
-    border: 1px solid #dee2e6;
-    border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
+/* Review Card */
 .review-card {
     background-color: #f8f9fa;
     border: 1px solid #e9ecef;
@@ -29,39 +21,8 @@
     color: #343a40;
 }
 
-.actions-wrapper {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.actions-wrapper .btn {
-    margin-bottom: 10px;
-}
-
-.alert-warning {
-    background-color: #fff3cd;
-    color: #856404;
-    border-color: #ffeeba;
-}
-
-.alert-warning i {
-    vertical-align: middle;
-}
-
-.form-group {
-    margin-bottom: 20px;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: 500;
-}
-
 .form-group input[type="text"],
 .form-group textarea {
-    width: 100%;
     padding: 8px;
     border: 1px solid #ced4da;
     border-radius: 4px;
@@ -70,31 +31,4 @@
     resize: vertical;
 }
 
-/* Star Rating Styles */
-.star-rating {
-    position: relative;
-    display: inline-block;
-}
-
-.rating-input {
-    display: none; /* Hide the default input */
-}
-
-.star-display {
-    display: flex;
-    direction: rtl;
-    gap: 5px;
-}
-
-.star-display label {
-    font-size: 24px;
-    color: #ccc;
-    cursor: pointer;
-    transition: color 0.3s;
-}
-
-.star-display label:hover,
-.star-display label:hover ~ label,
-.star-display input:checked ~ label {
-    color: #ffd700;
-}
+/* Responsive (inherited from app.css) */

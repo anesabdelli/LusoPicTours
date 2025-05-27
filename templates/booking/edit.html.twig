@@ -3,7 +3,7 @@
 {% block title %}Edit My Booking{% endblock %}
 
 {% block body %}
-    <div class="booking-container">
+    <div class="booking-container container container--booking">
         <h1>Edit My Booking</h1>
 
         <div class="booking-form">
@@ -21,7 +21,7 @@
             {{ form_end(form) }}
         </div>
 
-        <div class="actions-wrapper">
+        <div class="action-buttons">
             <a href="{{ path('app_booking_show', {'id': booking.id}) }}" class="btn btn-secondary">Back to booking details</a>
         </div>
     </div>

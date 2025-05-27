@@ -8,8 +8,8 @@
 {% endblock %}
 
 {% block body %}
-    <section class="page-header">
-        <h1 class="section-title">{{ service.title }}</h1>
+    <section class="page-header header header--page" style="background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <h1 class="title">{{ service.title }}</h1>
     </section>
 
     <section class="service-detail">
@@ -108,8 +108,8 @@
                                 {% if review.isEdited %}<em>(modifié)</em>{% endif %}
 
                                 {% if review.user == app.user %}
-                                    <div class="review-actions">
-                                        <a href="{{ path('app_review_edit', {'id': review.id, 'redirectService': service.id}) }}" class="edit-link">
+                                    <div class="review-actions action-buttons">
+                                        <a href="{{ path('app_review_edit', {'id': review.id, 'redirectService': service.id}) }}" class="btn btn-primary">
                                             <i class="fas fa-edit"></i> Modifier
                                         </a>
                                         {% include 'review/_delete.html.twig' with { review: review } %}
@@ -122,7 +122,7 @@
             </section>
         {% endif %}
 
-        <div class="service-buttons">
+        <div class="service-buttons action-buttons">
             <a href="{{ path('app_booking_new', { serviceId: service.id }) }}" class="btn btn-primary">
                 <i class="fas fa-calendar-check"></i> Réserver ce service
             </a>

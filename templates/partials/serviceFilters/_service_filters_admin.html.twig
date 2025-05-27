@@ -1,84 +1,69 @@
 {% extends 'partials/_listing_filters.html.twig' %}
 
 {% block extra_filters %}
-    <div class="service">
-        <div class="commune admin">
-            <div class="service-filters">
-                <h3>Filter by Service Type</h3>
-                <div class="filter-group">
-                    {{ form_label(filterForm.serviceType, 'Type') }}
-                    {{ form_widget(filterForm.serviceType, {
-                        'attr': {
-                            'class': 'service-type-select',
-                            'placeholder': 'All Types'
-                        }
+    <div class="service commune admin">
+        <div class="service-filters">
+            <h3>Filter by Service Type</h3>
+            <div class="filter-group">
+                {{ form_label(filterForm.serviceType, null, {'label_attr': {'class': 'filter-label'}}) }}
+                {{ form_widget(filterForm.serviceType, {
+                    'attr': { 'class': 'service-type-select filter-input', 'placeholder': 'All Types' }
+                }) }}
+            </div>
+
+            <h3>Filter by Price Range</h3>
+            <div class="filter-group filter-group-row">
+                <div class="filter-item">
+                    {{ form_label(filterForm.minPrice, null, {'label_attr': {'class': 'filter-label'}}) }}
+                    {{ form_widget(filterForm.minPrice, {
+                        'attr': { 'class': 'min-price-input filter-input', 'placeholder': 'Min Price' }
                     }) }}
                 </div>
-
-                <h3>Filter by Price Range</h3>
-                <div class="filter-group">
-                    <div>
-                        {{ form_label(filterForm.minPrice, 'Min Price') }}
-                        {{ form_widget(filterForm.minPrice, {
-                            'attr': {'class': 'min-price-input', 'placeholder': 'Min Price'}
-                        }) }}
-                    </div>
-                    <div>
-                        {{ form_label(filterForm.maxPrice, 'Max Price') }}
-                        {{ form_widget(filterForm.maxPrice, {
-                            'attr': {'class': 'max-price-input', 'placeholder': 'Max Price'}
-                        }) }}
-                    </div>
-                </div>
-
-                <h3>Filter by Reviews</h3>
-                <div class="filter-group">
-                    {{ form_label(filterForm.minRating, 'Minimum Rating') }}
-                    {{ form_widget(filterForm.minRating, {
-                        'attr': {
-                            'class': 'min-rating-input',
-                            'placeholder': 'Any',
-                            'step': '0.1',
-                            'min': '1',
-                            'max': '5',
-                        }
+                <div class="filter-item">
+                    {{ form_label(filterForm.maxPrice, null, {'label_attr': {'class': 'filter-label'}}) }}
+                    {{ form_widget(filterForm.maxPrice, {
+                        'attr': { 'class': 'max-price-input filter-input', 'placeholder': 'Max Price' }
                     }) }}
                 </div>
+            </div>
 
-                <h3>Filter by Approval Status</h3>
-                <div class="filter-group">
-                    {{ form_label(filterForm.isApproved, 'Approval Status') }}
-                    {{ form_widget(filterForm.isApproved, {
-                        'attr': {
-                            'class': 'approval-status-select'
-                        }
+            <h3>Filter by Reviews</h3>
+            <div class="filter-group">
+                {{ form_label(filterForm.minRating, null, {'label_attr': {'class': 'filter-label'}}) }}
+                {{ form_widget(filterForm.minRating, {
+                    'attr': { 'class': 'min-rating-input filter-input', 'placeholder': 'Any', 'step': '0.1', 'min': '1', 'max': '5' }
+                }) }}
+            </div>
+
+            <h3>Filter by Approval Status</h3>
+            <div class="filter-group">
+                {{ form_label(filterForm.isApproved, null, {'label_attr': {'class': 'filter-label'}}) }}
+                {{ form_widget(filterForm.isApproved, {
+                    'attr': { 'class': 'approval-status-select filter-input' }
+                }) }}
+            </div>
+
+            <h3>Filter by Visibility</h3>
+            <div class="filter-group">
+                {{ form_label(filterForm.isVisible, null, {'label_attr': {'class': 'filter-label'}}) }}
+                {{ form_widget(filterForm.isVisible, {
+                    'attr': { 'class': 'visibility-select filter-input' }
+                }) }}
+            </div>
+
+            <h3>Filter by Duration</h3>
+            <div class="filter-group filter-group-row">
+                <div class="filter-item">
+                    {{ form_label(filterForm.minDuration, null, {'label_attr': {'class': 'filter-label'}}) }}
+                    {{ form_widget(filterForm.minDuration, {
+                        'attr': { 'class': 'min-duration-input filter-input', 'placeholder': 'e.g. 30' }
                     }) }}
                 </div>
-
-                <h3>Filter by Visibility</h3>
-                <div class="filter-group">
-                    {{ form_label(filterForm.isVisible, 'Visibility') }}
-                    {{ form_widget(filterForm.isVisible, {
-                        'attr': {
-                            'class': 'visibility-select'
-                        }
+                <div class="filter-item">
+                    {{ form_label(filterForm.maxDuration, null, {'label_attr': {'class': 'filter-label'}}) }}
+                    {{ form_widget(filterForm.maxDuration, {
+                        'attr': { 'class': 'max-duration-input filter-input', 'placeholder': 'e.g. 120' }
                     }) }}
-                </div>
-
-                <h3>Filter by Duration</h3>
-                <div class="filter-group">
-                    <div>
-                        {{ form_label(filterForm.minDuration, 'Min Duration (min)') }}
-                        {{ form_widget(filterForm.minDuration, {
-                            'attr': {'class': 'min-duration-input', 'placeholder': 'e.g. 30'}
-                        }) }}
-                    </div>
-                    <div>
-                        {{ form_label(filterForm.maxDuration, 'Max Duration (min)') }}
-                        {{ form_widget(filterForm.maxDuration, {
-                            'attr': {'class': 'max-duration-input', 'placeholder': 'e.g. 120'}
-                        }) }}
-                    </div>
                 </div>
             </div>
         </div>

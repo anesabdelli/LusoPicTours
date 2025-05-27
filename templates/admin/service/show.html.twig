@@ -3,8 +3,8 @@
 {% block title %}Service Details{% endblock %}
 
 {% block body %}
-    <div class="admin-service-details">
-        <h1 class="admin-service-title">Service Details</h1>
+    <div class="admin-booking-details">
+        <h1 class="admin-booking-title">Service Details</h1>
 
         <div class="details-card">
             <p><strong>ID:</strong> <span>{{ service.id }}</span></p>
@@ -33,6 +33,7 @@
         {% endif %}
 
         <div class="action-buttons">
+            <a href="{{ path('admin_service_edit', {id: service.id}) }}" class="btn btn-warning">Edit</a>
             <a href="{{ path('admin_service_index') }}" class="btn btn-secondary">← Back to List</a>
         </div>
     </div>

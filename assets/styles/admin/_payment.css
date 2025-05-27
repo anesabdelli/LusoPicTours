@@ -1,23 +1,22 @@
 /* admin/_payment.css - Admin Dashboard Payment Styles */
 
 /* Main Container */
-.admin-payment-container {
-    max-width: 90vw;
-    width: 2000px;
+.admin-booking-container {
+    max-width: 1400px;
     margin: 0 auto;
     padding: 3rem 2rem;
     background: linear-gradient(135deg, #f5f7fa 0%, #e0e6ef 100%);
 }
 
-.admin-payment-details,
-.admin-payment-edit {
+.admin-booking-details,
+.admin-booking-edit {
     max-width: 800px;
     margin: 0 auto;
     padding: 3rem 2rem;
 }
 
 /* Title */
-.admin-payment-title {
+.admin-booking-title {
     font-size: 2.2rem;
     text-align: center;
     margin-bottom: 2.5rem;
@@ -25,7 +24,7 @@
     padding-bottom: 1rem;
 }
 
-.admin-payment-title::after {
+.admin-booking-title::after {
     content: '';
     position: absolute;
     width: 80px;
@@ -38,7 +37,7 @@
 }
 
 /* Table Wrapper */
-.admin-payments-table-wrapper {
+.admin-bookings-table-wrapper {
     background: var(--card-background);
     border-radius: 12px;
     box-shadow: var(--shadow);
@@ -47,35 +46,34 @@
 }
 
 /* Table Styles */
-.admin-payments-table {
+.admin-bookings-table {
     width: 100%;
-    min-width: 1800px;
     border-collapse: collapse;
     font-size: 1rem;
 }
 
-.admin-payments-table th,
-.admin-payments-table td {
-    padding: 1.2rem;
+.admin-bookings-table th,
+.admin-bookings-table td {
+    padding: 1rem;
     text-align: left;
     border-bottom: 1px solid var(--border-color);
 }
 
-.admin-payments-table th {
+.admin-bookings-table th {
     background-color: #f8f9fa;
     font-weight: 600;
     color: var(--text-color);
     text-transform: uppercase;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     letter-spacing: 0.5px;
 }
 
-.admin-payments-table tr:hover {
+.admin-bookings-table tr:hover {
     background-color: #f9f9f9;
 }
 
 /* No Payments Message */
-.no-payments {
+.no-bookings {
     text-align: center;
     padding: 2rem;
     color: var(--secondary-text-color);
@@ -84,55 +82,43 @@
 
 /* Responsive Design */
 @media (max-width: 992px) {
-    .admin-payment-container,
-    .admin-payment-details,
-    .admin-payment-edit {
+    .admin-booking-container,
+    .admin-booking-details,
+    .admin-booking-edit {
         padding: 2rem 1.5rem;
     }
 
-    .admin-payment-title {
+    .admin-booking-title {
         font-size: 2rem;
-    }
-
-    .admin-payments-table {
-        min-width: 1400px;
     }
 }
 
 @media (max-width: 768px) {
-    .admin-payments-table th,
-    .admin-payments-table td {
+    .admin-bookings-table th,
+    .admin-bookings-table td {
         padding: 0.8rem;
         font-size: 0.9rem;
     }
 
-    .admin-payment-title {
+    .admin-booking-title {
         font-size: 1.8rem;
-    }
-
-    .admin-payments-table {
-        min-width: 1200px;
     }
 }
 
 @media (max-width: 480px) {
-    .admin-payment-container,
-    .admin-payment-details,
-    .admin-payment-edit {
+    .admin-booking-container,
+    .admin-booking-details,
+    .admin-booking-edit {
         padding: 1.5rem 1rem;
     }
 
-    .admin-payment-title {
+    .admin-booking-title {
         font-size: 1.6rem;
     }
 
-    .admin-payments-table th,
-    .admin-payments-table td {
+    .admin-bookings-table th,
+    .admin-bookings-table td {
         padding: 0.6rem;
         font-size: 0.85rem;
-    }
-
-    .admin-payments-table {
-        min-width: 100%;
     }
 }

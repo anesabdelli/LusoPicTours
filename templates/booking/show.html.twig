@@ -3,10 +3,10 @@
 {% block title %}Booking Details{% endblock %}
 
 {% block body %}
-    <div class="booking-container">
+    <div class="booking-container container container--booking">
         <h1>Booking Details</h1>
 
-        <div class="details-card">
+        <div class="details-card card card--details">
             <div class="detail-item">
                 <strong>Service</strong>
                 <span>{{ booking.service.title }}</span>
@@ -37,7 +37,7 @@
             {% endif %}
         </div>
 
-        <div class="actions-wrapper">
+        <div class="action-buttons">
             <a href="{{ path('app_booking_index') }}" class="btn btn-secondary">Back to My Bookings</a>
 
             {% if booking.status == 'pending' %}

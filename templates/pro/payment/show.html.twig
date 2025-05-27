@@ -3,10 +3,10 @@
 {% block title %}Payment Details{% endblock %}
 
 {% block body %}
-    <div class="pro-payment-details">
-        <h1 class="pro-payment-title">Payment Details</h1>
+    <div class="pro-payment-details details-section">
+        <h1 class="pro-payment-title title">Payment Details</h1>
 
-        <div class="details-card">
+        <div class="details-card card card--details">
             <p><strong>Date:</strong> <span>{{ payment.date ? payment.date|date('Y-m-d H:i') : 'N/A' }}</span></p>
             <p><strong>Amount:</strong> <span>{{ payment.amount ? payment.amount ~ ' €' : 'N/A' }}</span></p>
             <p><strong>Method:</strong> <span>{{ payment.method|capitalize }}</span></p>
@@ -21,7 +21,7 @@
         </div>
 
         <div class="action-buttons">
-            <a href="{{ path('pro_payment_index') }}" class="btn btn-secondary">← Back to List</a>
+            <a href="{{ path('pro_payment_index') }}" class="btn btn-secondary">Back to List</a>
         </div>
     </div>
 {% endblock %}

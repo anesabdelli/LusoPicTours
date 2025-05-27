@@ -3,8 +3,8 @@
 {% block title %}User Details{% endblock %}
 
 {% block body %}
-    <div class="admin-user-details">
-        <h1 class="admin-users-title">User Details #{{ user.id }}</h1>
+    <div class="admin-booking-details">
+        <h1 class="admin-booking-title">User Details #{{ user.id }}</h1>
 
         <div class="details-container">
             <div class="details-header">
@@ -53,8 +53,8 @@
         </div>
 
         <div class="action-buttons">
-            <a href="{{ path('admin_user_profile_edit', {id: user.id}) }}" class="btn btn-primary">Edit User</a>
-            <a href="{{ path('admin_user_profile_index') }}" class="btn btn-secondary">Back to List</a>
+            <a href="{{ path('admin_user_profile_edit', {id: user.id}) }}" class="btn btn-warning">Edit User</a>
+            <a href="{{ path('admin_user_profile_index') }}" class="btn btn-secondary">← Back to List</a>
         </div>
     </div>
 {% endblock %}

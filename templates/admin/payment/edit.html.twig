@@ -3,8 +3,8 @@
 {% block title %}Edit Payment{% endblock %}
 
 {% block body %}
-    <div class="admin-payment-edit">
-        <h1 class="admin-payment-title">Edit Payment</h1>
+    <div class="admin-booking-edit">
+        <h1 class="admin-booking-title">Edit Payment</h1>
 
         {{ form_start(form) }}
         {{ form_row(form.date) }}
@@ -14,7 +14,7 @@
         <button type="submit" class="btn btn-primary">Save</button>
         {{ form_end(form) }}
 
-        <div class="action-buttons">
+        <div class="action-buttons mt-3">
             <a href="{{ path('admin_payment_index') }}" class="btn btn-secondary">← Back to List</a>
         </div>
     </div>
