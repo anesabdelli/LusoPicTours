@@ -2,35 +2,34 @@
 
 {% block extra_filters %}
     <div class="booking-filters">
-
         <h3>Filter by Client Email</h3>
         <div class="filter-group">
-            {{ form_label(filterForm.clientEmail) }}
+            {{ form_label(filterForm.clientEmail, null, {'label_attr': {'class': 'filter-label'}}) }}
             {{ form_widget(filterForm.clientEmail, {
-                attr: { class: 'client-email-input', placeholder: 'Client email' }
+                'attr': { 'class': 'client-email-input filter-input', 'placeholder': 'Client email' }
             }) }}
         </div>
 
         <h3>Filter by Status</h3>
         <div class="filter-group">
-            {{ form_label(filterForm.status) }}
+            {{ form_label(filterForm.status, null, {'label_attr': {'class': 'filter-label'}}) }}
             {{ form_widget(filterForm.status, {
-                attr: { class: 'status-select' }
+                'attr': { 'class': 'status-select filter-input' }
             }) }}
         </div>
 
         <h3>Filter by Date Range</h3>
-        <div class="filter-group">
-            <div>
-                {{ form_label(filterForm.fromDate) }}
+        <div class="filter-group filter-group-row">
+            <div class="filter-item">
+                {{ form_label(filterForm.fromDate, null, {'label_attr': {'class': 'filter-label'}}) }}
                 {{ form_widget(filterForm.fromDate, {
-                    attr: { class: 'from-date-input' }
+                    'attr': { 'class': 'from-date-input filter-input' }
                 }) }}
             </div>
-            <div>
-                {{ form_label(filterForm.toDate) }}
+            <div class="filter-item">
+                {{ form_label(filterForm.toDate, null, {'label_attr': {'class': 'filter-label'}}) }}
                 {{ form_widget(filterForm.toDate, {
-                    attr: { class: 'to-date-input' }
+                    'attr': { 'class': 'to-date-input filter-input' }
                 }) }}
             </div>
         </div>

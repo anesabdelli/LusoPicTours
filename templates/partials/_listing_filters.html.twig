@@ -8,7 +8,10 @@
             'attr': {'class': 'search-input', 'placeholder': 'Search by keywords'}
         }) }}
         {{ form_widget(filterForm.location, {
-            'attr': {'class': 'location-input', 'placeholder': 'Search by location'}
+            'attr': {
+                'class': 'location-input',
+                'placeholder': 'Search by location'
+            }
         }) }}
 
         {# Sort By dropdown with auto-submit #}
@@ -21,14 +24,16 @@
 
         <button type="submit" class="btn btn-primary">Search</button>
     </div>
-    <button type="submit" name="toggle_filters" value="1" class="btn btn-secondary">Filters</button>
+    <div class="filter-controls">
+        <button type="submit" name="toggle_filters" value="1" class="btn btn-secondary">Filters</button>
+        <a href="{{ path(app.request.attributes.get('_route')) }}" class="btn btn-outline-danger">Reset Filters</a>
+    </div>
 </div>
 
 <div id="filter-sidebar" class="filter-sidebar" style="{{ show_filters ? 'display: block;' : 'display: none;' }}">
     {% block extra_filters %}{% endblock %}
     <div class="mt-3">
         <button type="submit" class="btn btn-success">Apply Filters</button>
-        <a href="{{ path(app.request.attributes.get('_route')) }}" class="btn btn-outline-danger">Reset Filters</a>
     </div>
 </div>
 

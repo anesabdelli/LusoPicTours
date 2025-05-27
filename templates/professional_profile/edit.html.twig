@@ -3,15 +3,24 @@
 {% block title %}Edit Your Professional Profile{% endblock %}
 
 {% block body %}
-    <div class="booking-container">
-        <h1 class="profile-header">Edit Your Professional Profile</h1>
+    <div class="booking-container container container--booking">
+        <h1 class="profile-header title title--professional">Edit Your Professional Profile</h1>
 
-        <div class="details-card profile-card">
+        <div class="details-card profile-card card card--details card--profile">
             <div class="professional-section">
-                {{ include('professional_profile/_form.html.twig', {'button_label': 'Update'}) }}
+                {{ form_start(form) }}
+                <div class="profile-form">
+                    {{ form_row(form.bio, {'attr': {'class': 'form-input'}}) }}
+                    {{ form_row(form.activityLocation, {'attr': {'class': 'form-input'}}) }}
+                    {{ form_row(form.coveredArea, {'attr': {'class': 'form-input'}}) }}
+                    {{ form_row(form.portfolioUrl, {'attr': {'class': 'form-input'}}) }}
+                    {{ form_row(form.professionalType, {'attr': {'class': 'form-input'}}) }}
+                </div>
+                <button class="btn btn-primary btn-save">{{ 'Update' }}</button>
+                {{ form_end(form) }}
             </div>
 
-            <div class="profile-actions mt-3 d-flex gap-2">
+            <div class="profile-actions action-buttons mt-3 d-flex gap-2">
                 <a href="{{ path('app_profile') }}" class="btn btn-link">Back to Profile</a>
             </div>
         </div>

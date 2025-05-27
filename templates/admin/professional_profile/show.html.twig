@@ -3,8 +3,8 @@
 {% block title %}Admin - Professional Profile #{{ profile.id }}{% endblock %}
 
 {% block body %}
-    <div class="admin-professional-profile-details">
-        <h1 class="admin-professional-profile-title">Professional Profile #{{ profile.id }}</h1>
+    <div class="admin-booking-details">
+        <h1 class="admin-booking-title">Professional Profile #{{ profile.id }}</h1>
 
         <div class="details-card">
             <p><strong>User:</strong> <span>{{ profile.userProfile.email }}</span></p>
@@ -20,14 +20,14 @@
             </p>
             <p><strong>Visibility:</strong> <span>{{ profile.isVisible ? 'Visible' : 'Hidden' }}</span></p>
             <p><strong>Status:</strong>
-                <span class="status-label status-{{ profile.status is same as(true) ? 'approved' : (profile.status is same as(false) ? 'rejected' : 'pending') }}">
+                <span class="status-label status-{{ profile.status|lower }}">
                     {{ profile.status is same as(true) ? 'Approved' : (profile.status is same as(false) ? 'Rejected' : 'Pending') }}
                 </span>
             </p>
         </div>
 
         <div class="action-buttons">
-            <a href="{{ path('admin_professional_profile_edit', {'id': profile.id}) }}" class="btn btn-primary">Edit</a>
+            <a href="{{ path('admin_professional_profile_edit', {'id': profile.id}) }}" class="btn btn-warning">Edit</a>
             <a href="{{ path('admin_professional_profile_index') }}" class="btn btn-secondary">← Back to List</a>
         </div>
     </div>

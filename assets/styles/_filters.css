@@ -1,177 +1,235 @@
-/* filters.css - Specific Styles for Filters */
+/* filters.css - Unified Styles for Filters */
 
-/* Service Filters Container */
-.service .commune .service-filters {
+/* Common Filter Container Styles */
+.listing-search-bar,
+.filter-sidebar,
+.booking-filters,
+.service-filters,
+.professional-profile-filters,
+.user-filters {
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 240, 240, 0.95));
     border-radius: 12px;
-    padding: 2rem;
+    padding: 1.5rem;
     margin: 0 auto 2rem;
     max-width: 1200px;
     backdrop-filter: blur(5px);
     border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-.service .commune .service-filters h3 {
-    font-size: 1.8rem;
-    margin-bottom: 1.5rem;
-    position: relative;
-    padding-bottom: 0.5rem;
+/* Search Form */
+.search-form {
+    width: 100%;
 }
 
-.service .commune .service-filters h3::after {
-    content: '';
-    position: absolute;
-    width: 50px;
-    height: 3px;
-    background-color: var(--primary-color);
-    bottom: 0;
-    left: 0;
-    border-radius: 2px;
+/* Search Bar Input Group */
+.input-group {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
 }
 
-.service .commune .filter-group > div {
-    margin-bottom: 1.5rem;
+.search-input,
+.location-input,
+.sort-by-select {
+    flex: 1;
+    min-width: 150px;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
 }
 
-.service .commune .filter-group > div:last-child {
-    margin-bottom: 0;
+.sort-by-select {
+    max-width: 200px;
 }
 
-/* Booking Filters Container */
-.booking-filters {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 240, 240, 0.95));
-    border-radius: 12px;
-    padding: 2rem;
-    margin: 0 auto 2rem;
-    max-width: 1200px;
-    backdrop-filter: blur(5px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+.search-input:focus,
+.location-input:focus,
+.sort-by-select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
 }
 
-.booking-filters h3 {
-    font-size: 1.8rem;
-    margin-bottom: 1.5rem;
-    position: relative;
-    padding-bottom: 0.5rem;
+/* Filter Controls (Buttons next to Filters) */
+.filter-controls {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
 }
 
-.booking-filters h3::after {
-    content: '';
-    position: absolute;
-    width: 50px;
-    height: 3px;
-    background-color: var(--primary-color);
-    bottom: 0;
-    left: 0;
-    border-radius: 2px;
-}
-
-.booking-filters .filter-group > div {
-    margin-bottom: 1.5rem;
-}
-
-.booking-filters .filter-group > div:last-child {
-    margin-bottom: 0;
-}
-
-.filter-group.row {
+/* Filter Sidebar Buttons */
+.filter-sidebar .mt-3 {
+    margin-top: 1.5rem;
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
 }
 
-.filter-group.row .col {
-    flex: 1 1 45%;
-    min-width: 200px;
-}
-
-/* Professional Profile Filters */
-.professional-profile-filters {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(245, 245, 245, 0.95));
-    border-radius: 12px;
-    padding: 2rem;
-    margin: 0 auto 2rem;
-    max-width: 1000px;
-    backdrop-filter: blur(5px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.professional-profile-filters h3 {
-    font-size: 1.8rem;
-    margin-bottom: 1.5rem;
-    position: relative;
-    padding-bottom: 0.5rem;
-}
-
-.professional-profile-filters h3::after {
-    content: '';
-    position: absolute;
-    width: 50px;
-    height: 3px;
-    background-color: var(--secondary-color);
-    bottom: 0;
-    left: 0;
-    border-radius: 2px;
-}
-
-/* User Filters */
-.user-filters {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(245, 245, 245, 0.95));
-    border-radius: 12px;
-    padding: 2rem;
-    margin: 0 auto 2rem;
-    max-width: 1000px;
-    backdrop-filter: blur(5px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
+/* Filter Section Titles */
+.booking-filters h3,
+.service-filters h3,
+.professional-profile-filters h3,
 .user-filters h3 {
-    font-size: 1.8rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--text-color);
     margin-bottom: 1.5rem;
     position: relative;
     padding-bottom: 0.5rem;
 }
 
+.booking-filters h3::after,
+.service-filters h3::after,
+.professional-profile-filters h3::after,
 .user-filters h3::after {
     content: '';
     position: absolute;
     width: 50px;
     height: 3px;
-    background-color: #9b59b6; /* Purple accent */
     bottom: 0;
     left: 0;
     border-radius: 2px;
 }
 
-/* Responsive Styles */
-@media (max-width: 768px) {
-    .service .commune .service-filters,
-    .booking-filters,
-    .professional-profile-filters,
-    .user-filters {
-        padding: 1.5rem;
-    }
-
-    .service .commune .service-filters h3,
-    .booking-filters h3,
-    .professional-profile-filters h3,
-    .user-filters h3 {
-        font-size: 1.6rem;
-    }
+.booking-filters h3::after,
+.service-filters h3::after {
+    background-color: var(--primary-color);
 }
 
-@media (max-width: 480px) {
-    .service .commune .service-filters,
+.professional-profile-filters h3::after {
+    background-color: var(--secondary-color);
+}
+
+.user-filters h3::after {
+    background-color: #9b59b6; /* Purple accent */
+}
+
+/* Filter Group */
+.filter-group {
+    margin-bottom: 1.5rem;
+}
+
+.filter-group:last-child {
+    margin-bottom: 0;
+}
+
+/* Filter Labels */
+.filter-label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+}
+
+/* Filter Inputs */
+.filter-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: var(--text-color);
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+.filter-input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+/* Filter Group Row (for paired inputs like min/max or date ranges) */
+.filter-group-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.filter-group-row .filter-item {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .listing-search-bar,
+    .filter-sidebar,
     .booking-filters,
+    .service-filters,
     .professional-profile-filters,
     .user-filters {
         padding: 1.2rem;
     }
 
-    .service .commune .service-filters h3,
+    .input-group {
+        flex-direction: column;
+    }
+
+    .search-input,
+    .location-input,
+    .sort-by-select {
+        min-width: 100%;
+    }
+
     .booking-filters h3,
+    .service-filters h3,
     .professional-profile-filters h3,
     .user-filters h3 {
         font-size: 1.4rem;
+    }
+
+    .filter-controls {
+        flex-direction: column;
+        margin-top: 0.5rem;
+    }
+
+    .filter-group-row {
+        flex-direction: column;
+    }
+
+    .filter-group-row .filter-item {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .listing-search-bar,
+    .filter-sidebar,
+    .booking-filters,
+    .service-filters,
+    .professional-profile-filters,
+    .user-filters {
+        padding: 1rem;
+    }
+
+    .booking-filters h3,
+    .service-filters h3,
+    .professional-profile-filters h3,
+    .user-filters h3 {
+        font-size: 1.3rem;
+    }
+
+    .filter-controls {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .filter-label {
+        font-size: 0.9rem;
+    }
+
+    .filter-input {
+        font-size: 0.9rem;
+        padding: 0.6rem;
     }
 }

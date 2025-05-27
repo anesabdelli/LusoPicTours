@@ -1,21 +1,5 @@
 /* registration.css - Specific Styles for Registration Page */
 
-/* Container Styles */
-.registration-container {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 1rem;
-}
-
-.registration-content {
-    display: flex;
-    max-width: 1200px;
-    width: 100%;
-    gap: 2rem;
-}
-
 /* Welcome Section */
 .welcome-section {
     flex: 1;
@@ -24,7 +8,6 @@
     flex-direction: column;
     min-height: 400px;
     text-align: center;
-    transition: all 0.3s ease;
 }
 
 .welcome-text {
@@ -58,13 +41,6 @@
     justify-content: center;
 }
 
-.registration-card {
-    padding: 2rem;
-    width: 100%;
-    max-width: 400px;
-    transition: all 0.3s ease;
-}
-
 .registration-form h1 {
     font-size: 1.8rem;
     text-align: center;
@@ -91,19 +67,10 @@
 
 /* Responsive Design */
 @media (max-width: 768px) {
-    .registration-content {
-        flex-direction: column;
-        gap: 1.5rem;
-    }
-
     .welcome-section,
     .form-section {
         flex: none;
         width: 100%;
-    }
-
-    .registration-card {
-        max-width: 100%;
     }
 
     .welcome-logo {
@@ -143,7 +110,7 @@
         margin-top: -1rem;
     }
 
-    .registration-card {
+    .card--auth {
         padding: 1.5rem;
     }
 

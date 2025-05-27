@@ -7,6 +7,8 @@ parameters:
     app.jwtsecret: '%env(JWT_SECRET)%'
     profile_pictures_directory: '%kernel.project_dir%/public/uploads/profile_pictures'
 services:
+    App\Twig\AppExtension:
+        tags: [ 'twig.extension' ]
     # default configuration for service in *this* file
     _defaults:
         autowire: true      # Automatically injects dependencies in your service.

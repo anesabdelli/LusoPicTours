@@ -3,13 +3,13 @@
 {% block title %}Bookings{% endblock %}
 
 {% block body %}
-    <div class="admin-booking-container">
+    <div class="admin-container">
         <h1 class="admin-booking-title">Bookings</h1>
 
         {% include 'partials/bookingFilters/_booking_filters_admin.html.twig' %}
 
-        <div class="admin-bookings-table-wrapper">
-            <table class="admin-bookings-table">
+        <div class="admin-table-wrapper">
+            <table class="admin-table admin-bookings-table">
                 <thead>
                 <tr>
                     <th>Client</th>
@@ -23,31 +23,33 @@
                 <tbody>
                 {% for booking in bookings %}
                     <tr>
-                        <td>{{ booking.client.email }}</td>
-                        <td>{{ booking.service.title }}</td>
-                        <td>{{ booking.service.professionalProfile.userProfile.fullName }}</td>
-                        <td>{{ booking.bookingDate|date('Y-m-d H:i') }}</td>
+                        <td><span class="cell-content" title="{{ booking.client.email }}">{{ booking.client.email }}</span></td>
+                        <td><span class="cell-content" title="{{ booking.service.title }}">{{ booking.service.title }}</span></td>
+                        <td><span class="cell-content" title="{{ booking.service.professionalProfile.userProfile.fullName }}">{{ booking.service.professionalProfile.userProfile.fullName }}</span></td>
+                        <td><span class="cell-content" title="{{ booking.bookingDate|date('Y-m-d H:i') }}">{{ booking.bookingDate|date('Y-m-d H:i') }}</span></td>
                         <td>
                             <form method="post" action="{{ path('app_admin_booking_index') }}" style="display: inline;">
                                 <input type="hidden" name="booking_id" value="{{ booking.id }}">
-                                <select name="status" class="status-select" onchange="this.form.submit()">
-                                    <option value="pending" {% if booking.status == 'pending' %}selected{% endif %}>Pending</option>
-                                    <option value="confirmed" {% if booking.status == 'confirmed' %}selected{% endif %}>Confirmed</option>
-                                    <option value="cancelled" {% if booking.status == 'cancelled' %}selected{% endif %}>Cancelled</option>
-                                    <option value="completed" {% if booking.status == 'completed' %}selected{% endif %}>Completed</option>
-                                    <option value="refunded" {% if booking.status == 'refunded' %}selected{% endif %}>Refunded</option>
-                                    <option value="paid" {% if booking.status == 'paid' %}selected{% endif %}>Paid</option>
-                                </select>
+                                <label>
+                                    <select name="status" class="status-select" onchange="this.form.submit()">
+                                        <option value="pending" {% if booking.status == 'pending' %}selected{% endif %}>Pending</option>
+                                        <option value="confirmed" {% if booking.status == 'confirmed' %}selected{% endif %}>Confirmed</option>
+                                        <option value="cancelled" {% if booking.status == 'cancelled' %}selected{% endif %}>Cancelled</option>
+                                        <option value="completed" {% if booking.status == 'completed' %}selected{% endif %}>Completed</option>
+                                        <option value="refunded" {% if booking.status == 'refunded' %}selected{% endif %}>Refunded</option>
+                                        <option value="paid" {% if booking.status == 'paid' %}selected{% endif %}>Paid</option>
+                                    </select>
+                                </label>
                                 <input type="hidden" name="_token" value="{{ csrf_token('change_status' ~ booking.id) }}">
                             </form>
                         </td>
                         <td class="actions-cell">
-                            <a href="{{ path('app_admin_booking_show', {id: booking.id}) }}" class="action-link">View</a>
-                            <a href="{{ path('app_admin_booking_edit', {id: booking.id}) }}" class="action-link">Edit</a>
+                            <a href="{{ path('app_admin_booking_show', {id: booking.id}) }}" class="btn btn-sm btn-info">Details</a>
+                            <a href="{{ path('app_admin_booking_edit', {id: booking.id}) }}" class="btn btn-sm btn-warning">Edit</a>
                         </td>
                     </tr>
                 {% else %}
-                    <tr><td colspan="6" class="no-bookings">No bookings found.</td></tr>
+                    <tr><td colspan="6" class="no-results">No bookings found.</td></tr>
                 {% endfor %}
                 </tbody>
             </table>

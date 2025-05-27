@@ -3,7 +3,7 @@
 {% block title %}Edit Booking{% endblock %}
 
 {% block body %}
-    <div class="admin-booking-edit">
+    <div class="admin-edit">
         <h1 class="admin-booking-title">Edit Booking</h1>
 
         {{ form_start(form) }}
@@ -17,7 +17,6 @@
         {{ form_end(form) }}
 
         <div class="action-buttons">
-            <a href="{{ path('app_admin_booking_show', {id: booking.id}) }}" class="btn btn-secondary">← Back to Details</a>
             <a href="{{ path('app_admin_booking_index') }}" class="btn btn-secondary">← Back to List</a>
         </div>
     </div>

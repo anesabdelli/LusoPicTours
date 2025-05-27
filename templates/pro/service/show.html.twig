@@ -3,10 +3,10 @@
 {% block title %}{{ service.title }}{% endblock %}
 
 {% block body %}
-    <div class="pro-service-details">
-        <h1 class="pro-service-title">{{ service.title }}</h1>
+    <div class="pro-service-details details-section">
+        <h1 class="pro-service-title title">{{ service.title }}</h1>
 
-        <div class="details-card">
+        <div class="details-card card card--details">
             <p><strong>Type:</strong> <span>{{ service.serviceType ?: '—' }}</span></p>
             <p><strong>Price:</strong> <span>€{{ service.price ?: 'N/A' }}</span></p>
             <p><strong>Duration:</strong> <span>{{ service.duration ?: 'N/A' }} mins</span></p>
@@ -36,7 +36,7 @@
             <h2>Customer Reviews</h2>
             <ul class="reviews-list">
                 {% for review in reviews %}
-                    <li class="review-item">
+                    <li class="review-card">
                         <strong>⭐ {{ review.rating }}</strong> — <em>{{ review.user ? review.user.getFullName() : 'Unknown' }}</em>
                         <p>{{ review.comment }}</p>
                         <small>Published: {{ review.date|date('Y-m-d H:i') }}</small>
@@ -49,7 +49,7 @@
         {% endif %}
 
         <div class="action-buttons">
-            <a href="{{ path('app_pro_service_index') }}" class="btn btn-secondary">← Back to My Services</a>
+            <a href="{{ path('app_pro_service_index') }}" class="btn btn-secondary">Back to My Services</a>
         </div>
     </div>
 {% endblock %}

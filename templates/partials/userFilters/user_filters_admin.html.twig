@@ -1,28 +1,23 @@
-{# templates/user/users_filter_admin.html.twig #}
 {% extends 'partials/_listing_filters.html.twig' %}
 
 {% block extra_filters %}
     <div class="user-filters">
-
         <h3>Filter by Email</h3>
         <div class="filter-group">
-            {{ form_label(filterForm.email, 'Email') }}
-            {{ form_widget(filterForm.email) }}
+            {{ form_label(filterForm.email, null, {'label_attr': {'class': 'filter-label'}}) }}
+            {{ form_widget(filterForm.email, {'attr': {'class': 'filter-input'}}) }}
         </div>
 
         <h3>Filter by Name</h3>
         <div class="filter-group">
-            {{ form_label(filterForm.name, 'Name') }}
-            {{ form_widget(filterForm.name) }}
+            {{ form_label(filterForm.name, null, {'label_attr': {'class': 'filter-label'}}) }}
+            {{ form_widget(filterForm.name, {'attr': {'class': 'filter-input'}}) }}
         </div>
 
         <h3>Email Verification</h3>
         <div class="filter-group">
-            {{ form_label(filterForm.isVerified, 'Verification Status') }}
-            {{ form_widget(filterForm.isVerified) }}
+            {{ form_label(filterForm.isVerified, null, {'label_attr': {'class': 'filter-label'}}) }}
+            {{ form_widget(filterForm.isVerified, {'attr': {'class': 'filter-input'}}) }}
         </div>
-
-
-
     </div>
 {% endblock %}

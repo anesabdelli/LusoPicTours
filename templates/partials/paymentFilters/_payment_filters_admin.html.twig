@@ -4,62 +4,62 @@
     <div class="booking-filters commune admin">
         <h3>Filter by Payment Method</h3>
         <div class="filter-group">
-            {{ form_label(filterForm.paymentMethod, 'Method') }}
-            {{ form_widget(filterForm.paymentMethod, {'attr': {'class': 'method-select'}}) }}
+            {{ form_label(filterForm.paymentMethod, null, {'label_attr': {'class': 'filter-label'}}) }}
+            {{ form_widget(filterForm.paymentMethod, {'attr': {'class': 'method-select filter-input'}}) }}
         </div>
 
         <h3>Filter by Professional</h3>
         <div class="filter-group">
-            {{ form_label(filterForm.professionalEmail, 'Professional') }}
-            {{ form_widget(filterForm.professionalEmail, {'attr': {'class': 'professional-select'}}) }}
+            {{ form_label(filterForm.professionalEmail, null, {'label_attr': {'class': 'filter-label'}}) }}
+            {{ form_widget(filterForm.professionalEmail, {'attr': {'class': 'professional-select filter-input'}}) }}
         </div>
 
         <h3>Filter by Status</h3>
         <div class="filter-group">
-            {{ form_label(filterForm.status, 'Status') }}
-            {{ form_widget(filterForm.status, {'attr': {'class': 'status-select'}}) }}
+            {{ form_label(filterForm.status, null, {'label_attr': {'class': 'filter-label'}}) }}
+            {{ form_widget(filterForm.status, {'attr': {'class': 'status-select filter-input'}}) }}
         </div>
 
         <h3>Filter by Date Range</h3>
-        <div class="filter-group">
-            <div>
-                {{ form_label(filterForm.startDate, 'Start Date') }}
-                {{ form_widget(filterForm.startDate, {'attr': {'class': 'start-date-input'}}) }}
+        <div class="filter-group filter-group-row">
+            <div class="filter-item">
+                {{ form_label(filterForm.startDate, null, {'label_attr': {'class': 'filter-label'}}) }}
+                {{ form_widget(filterForm.startDate, {'attr': {'class': 'start-date-input filter-input'}}) }}
             </div>
-            <div>
-                {{ form_label(filterForm.endDate, 'End Date') }}
-                {{ form_widget(filterForm.endDate, {'attr': {'class': 'end-date-input'}}) }}
+            <div class="filter-item">
+                {{ form_label(filterForm.endDate, null, {'label_attr': {'class': 'filter-label'}}) }}
+                {{ form_widget(filterForm.endDate, {'attr': {'class': 'end-date-input filter-input'}}) }}
             </div>
         </div>
 
         <h3>Filter by Amount</h3>
-        <div class="filter-group">
-            <div>
-                {{ form_label(filterForm.minAmount, 'Min Amount') }}
-                {{ form_widget(filterForm.minAmount, {'attr': {'class': 'min-amount-input'}}) }}
+        <div class="filter-group filter-group-row">
+            <div class="filter-item">
+                {{ form_label(filterForm.minAmount, null, {'label_attr': {'class': 'filter-label'}}) }}
+                {{ form_widget(filterForm.minAmount, {'attr': {'class': 'min-amount-input filter-input'}}) }}
             </div>
-            <div>
-                {{ form_label(filterForm.maxAmount, 'Max Amount') }}
-                {{ form_widget(filterForm.maxAmount, {'attr': {'class': 'max-amount-input'}}) }}
+            <div class="filter-item">
+                {{ form_label(filterForm.maxAmount, null, {'label_attr': {'class': 'filter-label'}}) }}
+                {{ form_widget(filterForm.maxAmount, {'attr': {'class': 'max-amount-input filter-input'}}) }}
             </div>
         </div>
 
         <h3>Filter by Service Title</h3>
         <div class="filter-group">
-            {{ form_label(filterForm.serviceTitle, 'Service Title') }}
-            {{ form_widget(filterForm.serviceTitle, {'attr': {'class': 'service-title-input'}}) }}
+            {{ form_label(filterForm.serviceTitle, null, {'label_attr': {'class': 'filter-label'}}) }}
+            {{ form_widget(filterForm.serviceTitle, {'attr': {'class': 'service-title-input filter-input'}}) }}
         </div>
 
         <h3>Filter by Client</h3>
         <div class="filter-group">
-            {{ form_label(filterForm.clientId, 'Client') }}
-            {{ form_widget(filterForm.clientId, {'attr': {'class': 'client-select'}}) }}
+            {{ form_label(filterForm.clientId, null, {'label_attr': {'class': 'filter-label'}}) }}
+            {{ form_widget(filterForm.clientId, {'attr': {'class': 'client-select filter-input'}}) }}
         </div>
 
         <h3>Filter by Specific Service</h3>
         <div class="filter-group">
-            {{ form_label(filterForm.service, 'Service') }}
-            {{ form_widget(filterForm.service, {'attr': {'class': 'service-select'}}) }}
+            {{ form_label(filterForm.service, null, {'label_attr': {'class': 'filter-label'}}) }}
+            {{ form_widget(filterForm.service, {'attr': {'class': 'service-select filter-input'}}) }}
         </div>
     </div>
 {% endblock %}

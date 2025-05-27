@@ -1,62 +1,5 @@
 /* professionalprofile.css - Specific Styles for Professional Profile */
 
-/* Container */
-.booking-container {
-    padding: 40px 20px;
-    max-width: 900px;
-    margin: 0 auto;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-/* Profile Card Specific Styles */
-.details-card.profile-card {
-    padding: 30px;
-    width: 100%;
-    max-width: 700px;
-    transition: transform 0.3s ease;
-}
-
-.profile-header {
-    font-size: 28px;
-    font-weight: 700;
-    margin-bottom: 30px;
-    text-align: center;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    position: relative;
-}
-
-.profile-header::after {
-    content: '';
-    width: 60px;
-    height: 4px;
-    background: #ff6f61; /* Coral accent */
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-radius: 2px;
-}
-
-.profile-header-section {
-    display: flex;
-    align-items: center;
-    margin-bottom: 30px;
-}
-
-.profile-info {
-    flex-grow: 1;
-}
-
-.profile-name {
-    font-size: 22px;
-    font-weight: 600;
-    margin: 0 0 10px;
-}
-
 /* Professional Section */
 .professional-section {
     margin-top: 20px;
@@ -66,7 +9,7 @@
     font-size: 20px;
     font-weight: 600;
     margin-bottom: 15px;
-    border-left: 4px solid #ff6f61; /* Coral accent */
+    border-left: 4px solid var(--coral-accent);
     padding-left: 10px;
 }
 
@@ -77,38 +20,8 @@
     margin-bottom: 20px;
 }
 
-.professional-item {
-    background: #f4f4f9;
-    padding: 15px;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-    transition: background 0.3s ease, transform 0.2s ease;
-}
-
-.professional-item:hover {
-    background: #e8ecef;
-    transform: scale(1.02);
-}
-
-.professional-item strong {
-    font-weight: 600;
-    display: block;
-    margin-bottom: 5px;
-}
-
 .professional-actions {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.professional-actions .btn-warning {
-    background: #ffca28;
-    color: #333;
-}
-
-.professional-actions .btn-warning:hover {
-    background: #ffb300;
+    margin-top: 1rem;
 }
 
 .profile-form {
@@ -121,24 +34,14 @@
     background: #fafafa;
 }
 
-.btn-save {
-    padding: 12px 30px;
-    border-radius: 25px;
-    background: #2c6e49; /* Deep teal */
-}
-
-.btn-save:hover {
-    background: #245c3c;
-}
-
 .profile-actions .btn-link {
-    color: #2c6e49; /* Deep teal */
+    color: var(--deep-teal);
     text-decoration: none;
     font-weight: 500;
 }
 
 .profile-actions .btn-link:hover {
-    color: #ff6f61; /* Coral accent */
+    color: var(--coral-accent);
     text-decoration: underline;
 }
 
@@ -148,10 +51,6 @@
 
 /* Responsive Adjustments */
 @media (max-width: 600px) {
-    .booking-container {
-        padding: 20px 10px;
-    }
-
     .professional-grid {
         grid-template-columns: 1fr;
     }

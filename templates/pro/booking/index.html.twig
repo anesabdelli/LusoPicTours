@@ -3,13 +3,13 @@
 {% block title %}Professional Bookings Dashboard{% endblock %}
 
 {% block body %}
-    <div class="pro-booking-container">
-        <h1 class="pro-booking-title">Professional Bookings Dashboard</h1>
+    <div class="pro-booking-container container container--pro">
+        <h1 class="pro-booking-title title">Professional Bookings Dashboard</h1>
 
         {% include 'partials/bookingFilters/_booking_filters_pro.html.twig' with {'form': filterForm, 'show': showFilters} %}
 
-        <div class="pro-bookings-table-wrapper">
-            <table class="pro-bookings-table">
+        <div class="pro-bookings-table-wrapper table-wrapper">
+            <table class="pro-bookings-table table">
                 <thead>
                 <tr>
                     <th>Client</th>
@@ -45,12 +45,12 @@
                             </form>
                         </td>
                         <td class="actions-cell">
-                            <a href="{{ path('app_pro_booking_details', {id: booking.id}) }}" class="action-link">View</a>
-                            <a href="{{ path('app_pro_booking_edit', {id: booking.id}) }}" class="action-link">Edit</a>
+                            <a href="{{ path('app_pro_booking_details', {id: booking.id}) }}" class="btn btn-sm btn-info">Details</a>
+                            <a href="{{ path('app_pro_booking_edit', {id: booking.id}) }}" class="btn btn-sm btn-warning">Edit</a>
                         </td>
                     </tr>
                 {% else %}
-                    <tr><td colspan="5" class="no-bookings">No bookings found.</td></tr>
+                    <tr><td colspan="5" class="no-results">No bookings found.</td></tr>
                 {% endfor %}
                 </tbody>
             </table>

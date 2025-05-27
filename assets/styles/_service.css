@@ -2,34 +2,11 @@
 
 /* Page Header */
 .page-header {
-    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-    url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
-    background-size: cover;
-    background-position: center;
-    color: white;
-    text-align: center;
     padding: 5rem 2rem;
-    position: relative;
 }
 
-.section-title {
+.page-header .title {
     font-size: 2.5rem;
-    margin-bottom: 1rem;
-    position: relative;
-    padding-bottom: 1rem;
-    display: inline-block;
-}
-
-.section-title::after {
-    content: '';
-    position: absolute;
-    width: 60px;
-    height: 4px;
-    background-color: var(--primary-color);
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    border-radius: 2px;
 }
 
 .page-subtitle {
@@ -54,22 +31,7 @@
     padding: 2rem;
 }
 
-.service-card {
-    overflow: hidden;
-    border: 1px solid #f1f1f1;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-
-.service-card-body {
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-
-.service-title {
+.service-card .card-body .service-title {
     font-size: 1.4rem;
     margin-bottom: 1rem;
 }
@@ -112,24 +74,14 @@
 
 .service-actions {
     margin-top: auto;
-    display: flex;
-    gap: 1rem;
 }
 
-.btn-view {
-    flex: 1;
-}
-
-.btn-book {
+.btn-view, .btn-book {
     flex: 1;
 }
 
 .no-results {
     grid-column: 1 / -1;
-    text-align: center;
-    padding: 3rem;
-    font-size: 1.2rem;
-    color: var(--secondary-text-color);
 }
 
 /* Service Detail Page */
@@ -205,7 +157,6 @@
 }
 
 .service-buttons {
-    display: flex;
     gap: 1.5rem;
     margin-top: 2rem;
 }
@@ -239,52 +190,6 @@
     border-radius: 2px;
 }
 
-.reviews-list {
-    list-style: none;
-}
-
-.review-card {
-    padding: 1.5rem;
-    border-bottom: 1px solid #f1f1f1;
-    position: relative;
-}
-
-.review-card:last-child {
-    border-bottom: none;
-}
-
-.review-card p {
-    margin: 0.8rem 0;
-    font-size: 1rem;
-    line-height: 1.6;
-}
-
-.review-card small {
-    color: var(--secondary-text-color);
-    font-size: 0.85rem;
-}
-
-.review-card em {
-    color: var(--secondary-text-color);
-    font-style: italic;
-}
-
-.review-actions {
-    margin-top: 0.8rem;
-}
-
-.review-actions a {
-    color: var(--secondary-color);
-    margin-right: 1rem;
-    font-size: 0.9rem;
-}
-
-.review-toggle {
-    color: var(--secondary-color);
-    font-size: 0.9rem;
-    text-decoration: underline;
-}
-
 /* Responsive */
 @media (max-width: 992px) {
     .services-grid {
@@ -302,10 +207,6 @@
         padding: 4rem 1.5rem;
     }
 
-    .section-title {
-        font-size: 2rem;
-    }
-
     .services-grid {
         grid-template-columns: 1fr;
     }
@@ -315,7 +216,7 @@
         gap: 1rem;
     }
 
-    .service-detail .section-title {
+    .service-detail .title {
         font-size: 2rem;
     }
 }
@@ -325,16 +226,12 @@
         padding: 3rem 1rem;
     }
 
-    .section-title {
-        font-size: 1.8rem;
-    }
-
     .filters-section {
         padding: 1.5rem;
         margin: -1.5rem auto 1.5rem;
     }
 
-    .service-info, .service-reviews {
+    .service-detail {
         padding: 1.5rem;
     }
 }

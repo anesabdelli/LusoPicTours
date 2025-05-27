@@ -8,8 +8,8 @@
 {% endblock %}
 
 {% block body %}
-    <section class="page-header">
-        <h1 class="section-title">Services Disponibles</h1>
+    <section class="page-header header header--page" style="background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <h1 class="title">Services Disponibles</h1>
         <p class="page-subtitle">Découvrez notre sélection de services exceptionnels</p>
     </section>
 
@@ -19,8 +19,8 @@
 
     <section class="services-grid">
         {% for service in services %}
-            <div class="service-card">
-                <div class="service-card-body">
+            <div class="service-card card card--service">
+                <div class="card-body">
                     <h3 class="service-title">{{ service.title }}</h3>
                     <span class="service-type">{{ service.serviceType }}</span>
 
@@ -82,9 +82,9 @@
                             {% endif %}
                         </div>
 
-                        <div class="service-actions">
-                            <a href="{{ path('app_service_show', { id: service.id }) }}" class="btn btn-view">Détails</a>
-                            <a href="{{ path('app_booking_new', { serviceId: service.id }) }}" class="btn btn-book">Réserver</a>
+                        <div class="service-actions action-buttons">
+                            <a href="{{ path('app_service_show', { id: service.id }) }}" class="btn btn-view btn-info">Détails</a>
+                            <a href="{{ path('app_booking_new', { serviceId: service.id }) }}" class="btn btn-book btn-success">Réserver</a>
                         </div>
                     </div>
                 </div>

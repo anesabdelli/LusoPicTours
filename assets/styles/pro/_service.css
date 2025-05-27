@@ -1,236 +1,81 @@
 /* styles/pro/_service.css - Professional Dashboard Service Styles */
 
-/* Main Container */
-.pro-service-container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 3rem 2rem;
-    background: linear-gradient(135deg, #f5f7fa 0%, #e0e6ef 100%);
-}
-
-.pro-service-details,
-.pro-service-edit {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 3rem 2rem;
-}
-
-/* Title */
-.pro-service-title {
-    font-size: 2.2rem;
-    text-align: center;
-    margin-bottom: 2.5rem;
-    position: relative;
-    padding-bottom: 1rem;
-}
-
-.pro-service-title::after {
-    content: '';
-    position: absolute;
-    width: 80px;
-    height: 4px;
-    background-color: var(--primary-color);
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    border-radius: 2px;
-}
-
 /* Action Buttons */
-.pro-service-container .action-buttons {
+.action-buttons {
     text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
 }
 
-/* Table Wrapper */
-.pro-services-table-wrapper {
-    background: var(--card-background);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-    overflow-x: auto;
-    margin-bottom: 2rem;
-}
-
-/* Table Styles */
-.pro-services-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 1rem;
-}
-
-.pro-services-table th,
-.pro-services-table td {
-    padding: 1rem;
-    text-align: left;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.pro-services-table th {
-    background-color: #f8f9fa;
-    font-weight: 600;
-    color: var(--text-color);
-    text-transform: uppercase;
-    font-size: 0.9rem;
-    letter-spacing: 0.5px;
-}
-
-.pro-services-table tr:hover {
-    background-color: #f9f9f9;
-}
-
-/* Responsive Actions */
-.responsive-actions {
+/* Grid Cells */
+.actions-cell {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.2rem;
     flex-wrap: nowrap;
 }
 
-.rating-text {
+.actions-cell .table-actions .btn {
     white-space: nowrap;
-    font-size: 0.9rem;
-}
-
-.responsive-actions .btn {
-    white-space: nowrap;
-    padding: 0.25rem 0.75rem;
-    font-size: 0.85rem;
+    padding: 0.2rem 0.4rem;
+    font-size: 0.8rem;
 }
 
 @media (max-width: 768px) {
-    .responsive-actions {
-        flex-wrap: wrap;
+    .actions-cell {
+        flex-wrap: nowrap;
     }
 
-    .rating-text {
-        font-size: 0.85rem;
-    }
-
-    .responsive-actions .btn {
-        font-size: 0.8rem;
-        padding: 0.2rem 0.6rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .responsive-actions {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.25rem;
-    }
-
-    .rating-text {
-        font-size: 0.8rem;
-    }
-
-    .responsive-actions .btn {
+    .actions-cell .table-actions .btn {
         font-size: 0.75rem;
-        padding: 0.15rem 0.5rem;
-        width: 100%;
+        padding: 0.15rem 0.3rem;
     }
-}
-
-/* Actions Cell */
-.actions-cell {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
-    flex-wrap: nowrap;
 }
 
 @media (max-width: 480px) {
     .actions-cell {
         flex-direction: column;
         align-items: flex-start;
+        gap: 0.2rem;
     }
 
-    .actions-cell .action-link {
-        margin-right: 0;
+    .actions-cell .table-actions .btn {
+        font-size: 0.7rem;
+        padding: 0.1rem 0.2rem;
         width: 100%;
     }
 }
 
-/* No Services Message */
-.no-services {
-    text-align: center;
-    padding: 2rem;
-    color: var(--secondary-text-color);
-    font-style: italic;
+/* Rating Cell Styles */
+.rating-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-wrap: nowrap;
 }
 
-/* Reviews List */
-.reviews-list {
-    list-style: none;
-    padding: 0;
-}
-
-.review-item {
-    background: var(--card-background);
-    border-radius: 8px;
-    padding: 1rem;
-    margin-bottom: 1rem;
-    box-shadow: var(--shadow);
-}
-
-.review-item p {
-    margin: 0.5rem 0;
-}
-
-/* No Reviews Message */
-.no-reviews {
-    text-align: center;
-    padding: 1rem;
-    color: var(--secondary-text-color);
-    font-style: italic;
-}
-
-/* Responsive Design */
-@media (max-width: 992px) {
-    .pro-service-container,
-    .pro-service-details,
-    .pro-service-edit {
-        padding: 2rem 1.5rem;
-    }
-
-    .pro-service-title {
-        font-size: 2rem;
-    }
+.rating-cell .rating-text {
+    white-space: nowrap;
+    font-size: 0.8rem;
 }
 
 @media (max-width: 768px) {
-    .pro-services-table th,
-    .pro-services-table td {
-        padding: 0.8rem;
-        font-size: 0.9rem;
+    .rating-cell {
+        flex-wrap: nowrap;
     }
 
-    .pro-service-title {
-        font-size: 1.8rem;
-    }
-
-    .review-item {
-        padding: 0.8rem;
+    .rating-cell .rating-text {
+        font-size: 0.75rem;
     }
 }
 
 @media (max-width: 480px) {
-    .pro-service-container,
-    .pro-service-details,
-    .pro-service-edit {
-        padding: 1.5rem 1rem;
+    .rating-cell {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
     }
 
-    .pro-service-title {
-        font-size: 1.6rem;
-    }
-
-    .pro-services-table th,
-    .pro-services-table td {
-        padding: 0.6rem;
-        font-size: 0.85rem;
-    }
-
-    .review-item {
-        padding: 0.6rem;
+    .rating-cell .rating-text {
+        font-size: 0.7rem;
     }
 }

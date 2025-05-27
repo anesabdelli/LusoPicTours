@@ -3,13 +3,13 @@
 {% block title %}Create Professional Profile{% endblock %}
 
 {% block body %}
-    <div class="booking-container">
-        <h1 class="profile-header">Create Professional Profile</h1>
+    <div class="booking-container container container--booking">
+        <h1 class="profile-header title title--professional">Create Professional Profile</h1>
 
-        <div class="details-card profile-card">
+        <div class="details-card profile-card card card--details card--profile">
             {{ include('professional_profile/_form.html.twig', {'button_label': 'Create'}) }}
 
-            <div class="profile-actions mt-3">
+            <div class="profile-actions action-buttons mt-3">
                 <a href="{{ path('app_profile') }}" class="btn btn-link">Back to Profile</a>
             </div>
         </div>

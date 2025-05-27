@@ -33,9 +33,9 @@
         </div>
     </div>
 
-    <div class="professional-actions mt-3 d-flex gap-2">
+    <div class="professional-actions action-buttons mt-3 d-flex gap-2">
         <a href="{{ path('app_professional_profile_edit') }}" class="btn btn-warning">Edit Professional Info</a>
-        {% if professionalProfile.status is same as(true) %}
+        {% if professionalProfile.status is same as(true) and professionalProfile.isVisible %}
             <form method="post" action="{{ path('app_professional_profile_toggle_visibility') }}"
                   onsubmit="return confirm('Are you sure you want to {{ professionalProfile.isVisible ? 'deactivate' : 'reactivate' }} your professional account?');"
                   class="toggle-visibility-form">

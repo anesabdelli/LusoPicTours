@@ -3,13 +3,13 @@
 {% block title %}My Payments{% endblock %}
 
 {% block body %}
-    <div class="pro-payment-container">
-        <h1 class="pro-payment-title">My Payments</h1>
+    <div class="pro-payment-container container container--pro">
+        <h1 class="pro-payment-title title">My Payments</h1>
 
         {% include 'partials/paymentFilters/_payment_filters_pro.html.twig' %}
 
-        <div class="pro-payments-table-wrapper">
-            <table class="pro-payments-table">
+        <div class="pro-payments-table-wrapper table-wrapper">
+            <table class="pro-payments-table table">
                 <thead>
                 <tr>
                     <th>ID</th>
@@ -30,9 +30,9 @@
                         <td>{{ payment.amount ? payment.amount ~ ' €' : 'N/A' }}</td>
                         <td>{{ payment.method|capitalize }}</td>
                         <td>
-                                <span class="status-label status-{{ payment.status|lower }}">
-                                    {{ payment.status|capitalize }}
-                                </span>
+                            <span class="status-label status-{{ payment.status|lower }}">
+                                {{ payment.status|capitalize }}
+                            </span>
                         </td>
                         <td>
                             {{ payment.booking and payment.booking.service
@@ -45,11 +45,11 @@
                             : 'N/A' }}
                         </td>
                         <td class="actions-cell">
-                            <a href="{{ path('pro_payment_show', {id: payment.id}) }}" class="action-link">Details</a>
+                            <a href="{{ path('pro_payment_show', {id: payment.id}) }}" class="btn btn-sm btn-info">Details</a>
                         </td>
                     </tr>
                 {% else %}
-                    <tr><td colspan="8" class="no-payments">No payments found.</td></tr>
+                    <tr><td colspan="8" class="no-results">No payments found.</td></tr>
                 {% endfor %}
                 </tbody>
             </table>

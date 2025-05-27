@@ -1,4 +1,3 @@
-{# base.html.twig #}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     {% block stylesheets %}
-        {{ encore_entry_link_tags('app') }} {# Remove this if you're not using Webpack Encore #}
+        {{ encore_entry_link_tags('app') }}
     {% endblock %}
 
     {% block javascripts %}
@@ -18,16 +17,37 @@
     {% endblock %}
 </head>
 <body>
-{% for messages in app.flashes %}
-    {% for message in messages %}
-        <p>{{ message|raw }}</p>
+<div class="flash-messages">
+    {% for messages in app.flashes %}
+        {% for message in messages %}
+            <div class="flash-message alert alert-{{ messages[loop.index0] in ['error', 'danger'] ? 'danger' : (messages[loop.index0] == 'success' ? 'success' : 'warning') }}">
+                <span class="flash-message__content">{{ message|raw }}</span>
+                <button class="flash-message__close">×</button>
+            </div>
+        {% endfor %}
     {% endfor %}
-{% endfor %}
+</div>
 
 {% include 'partials/navbar.html.twig' %}
 
-{% block body %}{% endblock %}
+<main class="main-content">
+    {% block body %}{% endblock %}
+</main>
 
 {% include 'partials/footer.html.twig' %}
+
+<script>
+    (function() {
+        const closeButtons = document.querySelectorAll('.flash-message__close');
+        console.log('Found close buttons:', closeButtons.length); // Debug log
+        closeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const message = button.parentElement;
+                message.style.opacity = '0';
+                setTimeout(() => message.remove(), 300);
+            });
+        });
+    })();
+</script>
 </body>
 </html>

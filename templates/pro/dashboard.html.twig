@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pro Dashboard - LusoPicTours{% endblock %}
+
+{% block body %}
+    <div class="pro-dashboard">
+        <header class="dashboard-header">
+            <h1>Pro Dashboard</h1>
+            <p>Welcome, Pro! Manage your services and bookings here.</p>
+        </header>
+        <div class="dashboard-grid">
+            <a href="{{ path('app_pro_booking_index') }}" class="dashboard-card">
+                <div class="card-icon">📅</div>
+                <h3>Bookings</h3>
+                <p>View and manage your clients' bookings.</p>
+            </a>
+            <a href="{{ path('pro_payment_index') }}" class="dashboard-card">
+                <div class="card-icon">💳</div>
+                <h3>Payments</h3>
+                <p>Track your earnings and payments.</p>
+            </a>
+            <a href="{{ path('app_pro_service_index') }}" class="dashboard-card">
+                <div class="card-icon">🛠️</div>
+                <h3>Services</h3>
+                <p>Manage the services you offer.</p>
+            </a>
+        </div>
+    </div>
+{% endblock %}

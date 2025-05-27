@@ -3,27 +3,27 @@
 {% block extra_filters %}
     <div class="booking-filters commune user">
         <h3>Filter by Amount</h3>
-        <div class="filter-group">
-            <div>
-                {{ form_label(filterForm.minAmount, 'Min Amount') }}
-                {{ form_widget(filterForm.minAmount, {'attr': {'class': 'min-amount-input', 'placeholder': 'Min'}}) }}
+        <div class="filter-group filter-group-row">
+            <div class="filter-item">
+                {{ form_label(filterForm.minAmount, null, {'label_attr': {'class': 'filter-label'}}) }}
+                {{ form_widget(filterForm.minAmount, {'attr': {'class': 'min-amount-input filter-input', 'placeholder': 'Min'}}) }}
             </div>
-            <div>
-                {{ form_label(filterForm.maxAmount, 'Max Amount') }}
-                {{ form_widget(filterForm.maxAmount, {'attr': {'class': 'max-amount-input', 'placeholder': 'Max'}}) }}
+            <div class="filter-item">
+                {{ form_label(filterForm.maxAmount, null, {'label_attr': {'class': 'filter-label'}}) }}
+                {{ form_widget(filterForm.maxAmount, {'attr': {'class': 'max-amount-input filter-input', 'placeholder': 'Max'}}) }}
             </div>
         </div>
 
         <h3>Filter by Payment Method</h3>
         <div class="filter-group">
-            {{ form_label(filterForm.paymentMethod, 'Method') }}
-            {{ form_widget(filterForm.paymentMethod, {'attr': {'class': 'method-select'}}) }}
+            {{ form_label(filterForm.paymentMethod, null, {'label_attr': {'class': 'filter-label'}}) }}
+            {{ form_widget(filterForm.paymentMethod, {'attr': {'class': 'method-select filter-input'}}) }}
         </div>
 
         <h3>Filter by Status</h3>
         <div class="filter-group">
-            {{ form_label(filterForm.status, 'Status') }}
-            {{ form_widget(filterForm.status, {'attr': {'class': 'status-select'}}) }}
+            {{ form_label(filterForm.status, null, {'label_attr': {'class': 'filter-label'}}) }}
+            {{ form_widget(filterForm.status, {'attr': {'class': 'status-select filter-input'}}) }}
         </div>
     </div>
 {% endblock %}

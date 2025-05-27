@@ -3,10 +3,10 @@
 {% block title %}Edit Review{% endblock %}
 
 {% block body %}
-    <div class="booking-container">
-        <h1>Edit Your Review</h1>
+    <div class="booking-container container container--booking">
+        <h1 class="title">Edit Your Review</h1>
 
-        <div class="details-card">
+        <div class="details-card card card--details">
             {{ form_start(form) }}
             {% if form_errors(form) %}
                 <div class="alert alert-danger mt-3" role="alert">
@@ -36,7 +36,7 @@
             {{ form_end(form) }}
         </div>
 
-        <div class="actions-wrapper">
+        <div class="actions-wrapper action-buttons">
             <a href="{{ path('app_booking_index') }}" class="btn btn-secondary">Back to My Bookings</a>
         </div>
     </div>

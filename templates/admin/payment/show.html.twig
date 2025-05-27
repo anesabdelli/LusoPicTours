@@ -3,8 +3,8 @@
 {% block title %}Payment Details{% endblock %}
 
 {% block body %}
-    <div class="admin-payment-details">
-        <h1 class="admin-payment-title">Payment Details</h1>
+    <div class="admin-booking-details">
+        <h1 class="admin-booking-title">Payment Details</h1>
 
         <div class="details-card">
             <p><strong>ID:</strong> <span>{{ payment.id }}</span></p>
@@ -12,7 +12,7 @@
             <p><strong>Amount:</strong> <span>{{ payment.amount }} EUR</span></p>
             <p><strong>Method:</strong> <span>{{ payment.method }}</span></p>
             <p><strong>Status:</strong>
-                <span class="status-label status-{{ payment.status }}">
+                <span class="status-label status-{{ payment.status|lower }}">
                     {{ payment.status|capitalize }}
                 </span>
             </p>
@@ -20,7 +20,7 @@
         </div>
 
         <div class="action-buttons">
-            <a href="{{ path('admin_payment_edit', {id: payment.id}) }}" class="btn btn-primary">Edit</a>
+            <a href="{{ path('admin_payment_edit', {id: payment.id}) }}" class="btn btn-warning">Edit</a>
             <a href="{{ path('admin_payment_index') }}" class="btn btn-secondary">← Back to List</a>
         </div>
     </div>

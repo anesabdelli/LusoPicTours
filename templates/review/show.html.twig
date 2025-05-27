@@ -3,10 +3,10 @@
 {% block title %}Review Details{% endblock %}
 
 {% block body %}
-    <div class="booking-container">
-        <h1>Review Details</h1>
+    <div class="booking-container container container--booking">
+        <h1 class="title">Review Details</h1>
 
-        <div class="details-card">
+        <div class="details-card card card--details">
             <div class="detail-item">
                 <strong>Service:</strong> {{ review.booking.service.title }}
             </div>
@@ -39,7 +39,7 @@
             </div>
         {% endif %}
 
-        <div class="actions-wrapper">
+        <div class="actions-wrapper action-buttons">
             <a href="{{ path('app_booking_index') }}" class="btn btn-secondary">Back to My Bookings</a>
 
             {% if review.user == app.user %}
