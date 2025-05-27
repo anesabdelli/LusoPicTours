@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin Dashboard - LusoPicTours{% endblock %}
+
+{% block body %}
+    <div class="admin-dashboard">
+        <header class="dashboard-header">
+            <h1>Admin Dashboard</h1>
+            <p>Welcome, Admin! Manage all aspects of LusoPicTours from here.</p>
+        </header>
+        <div class="dashboard-grid">
+            <a href="{{ path('app_admin_booking_index') }}" class="dashboard-card">
+                <div class="card-icon">📅</div>
+                <h3>Bookings</h3>
+                <p>View and manage all bookings made on the platform.</p>
+            </a>
+            <a href="{{ path('admin_payment_index') }}" class="dashboard-card">
+                <div class="card-icon">💳</div>
+                <h3>Payments</h3>
+                <p>Track and oversee payment transactions.</p>
+            </a>
+            <a href="{{ path('admin_professional_profile_index') }}" class="dashboard-card">
+                <div class="card-icon">👥</div>
+                <h3>Professional Profiles</h3>
+                <p>Review and approve professional profiles.</p>
+            </a>
+            <a href="{{ path('admin_review_index') }}" class="dashboard-card">
+                <div class="card-icon">⭐</div>
+                <h3>Reviews</h3>
+                <p>Monitor and moderate user reviews.</p>
+            </a>
+            <a href="{{ path('admin_service_index') }}" class="dashboard-card">
+                <div class="card-icon">🛠️</div>
+                <h3>Services</h3>
+                <p>Manage the services offered on the platform.</p>
+            </a>
+            <a href="{{ path('admin_user_profile_index') }}" class="dashboard-card">
+                <div class="card-icon">👤</div>
+                <h3>Users</h3>
+                <p>Administer user accounts and permissions.</p>
+            </a>
+        </div>
+    </div>
+{% endblock %}

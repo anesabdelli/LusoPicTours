@@ -33,6 +33,11 @@ import './styles/admin/_professional_profile.css';
 import './styles/admin/_review.css';
 import './styles/admin/_users.css';
 
+// dashboards
+import './styles/admin/admin_dashboard.css';
+import './styles/pro/pro_dashboard.css';
+
+
 
 
 

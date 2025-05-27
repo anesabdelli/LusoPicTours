@@ -9,11 +9,20 @@
             <span></span>
         </div>
         <ul class="nav-links">
-            <li><a href="{{ path('app_home') }}" class="active">Accueil</a></li>
+            <li><a href="{{ path('app_home') }}" class="active">Home</a></li>
             <li><a href="{{ path('app_service_index') }}">Services</a></li>
-            <li><a href="{{ path('app_booking_index') }}">Réservations</a></li>
+            <li><a href="{{ path('app_booking_index') }}">Bookings</a></li>
             <li><a href="/contact">Contact</a></li>
-            <li><a href="{{ path('app_login') }}" class="login-btn">Connexion</a></li>
+            {% if is_logged_in %}
+                {% if is_admin %}
+                    <li><a href="{{ path('app_admin_dashboard') }}" class="login-btn">Admin Dashboard</a></li>
+                {% elseif is_pro %}
+                    <li><a href="{{ path('app_pro_dashboard') }}" class="login-btn">Pro Dashboard</a></li>
+                {% endif %}
+                <li><a href="{{ path('app_profile') }}" class="login-btn">My Profile</a></li>
+            {% else %}
+                <li><a href="{{ path('app_login') }}" class="login-btn">Login</a></li>
+            {% endif %}
         </ul>
     </div>
 </nav>
