@@ -3,13 +3,15 @@
 {% block title %}Professional Bookings Dashboard{% endblock %}
 
 {% block body %}
-    <div class="pro-booking-container container container--pro">
-        <h1 class="pro-booking-title title">Professional Bookings Dashboard</h1>
+    <div class="container--pro pro-booking-container">
+        <h1 class="pro-booking-title">Professional Bookings Dashboard</h1>
 
-        {% include 'partials/bookingFilters/_booking_filters_pro.html.twig' with {'form': filterForm, 'show': showFilters} %}
+        <section class="filters-section">
+            {% include 'partials/bookingFilters/_booking_filters_pro.html.twig' with {'form': filterForm, 'show': showFilters} %}
+        </section>
 
-        <div class="pro-bookings-table-wrapper table-wrapper">
-            <table class="pro-bookings-table table">
+        <section class="table-wrapper pro-bookings-table-wrapper">
+            <table class="table pro-bookings-table">
                 <thead>
                 <tr>
                     <th>Client</th>
@@ -50,7 +52,7 @@
                         </td>
                     </tr>
                 {% else %}
-                    <tr><td colspan="5" class="no-results">No bookings found.</td></tr>
+                    <tr><td colspan="5" class="no-data">No bookings found.</td></tr>
                 {% endfor %}
                 </tbody>
             </table>

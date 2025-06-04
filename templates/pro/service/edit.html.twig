@@ -1,17 +1,51 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Service{% endblock %}
+{% block title %}Edit Service - {{ service.title }}{% endblock %}
 
 {% block body %}
-    <div class="pro-service-edit details-section">
-        <h1 class="pro-service-title title">Edit Service</h1>
+    <div class="details-section pro-service-edit">
+        <h1 class="pro-service-title">Edit Service: {{ service.title }}</h1>
 
-        {{ include('pro/service/_form.html.twig', {'button_label': 'Update'}) }}
-
-        <div class="action-buttons">
-            <a href="{{ path('app_pro_service_index') }}" class="btn btn-secondary">Back to List</a>
+        <div class="card">
+            {{ form_start(form, {'id': 'service-edit-form', 'attr': {'enctype': 'multipart/form-data', 'data-turbo': 'false'}}) }}
+            <div class="form-content">
+                {{ form_row(form.title, {'attr': {'class': 'form-input'}}) }}
+                {{ form_row(form.description, {'attr': {'class': 'form-input'}}) }}
+                {{ form_row(form.serviceType, {'attr': {'class': 'form-input'}}) }}
+                {{ form_row(form.price, {'attr': {'class': 'form-input'}}) }}
+                {{ form_row(form.duration, {'attr': {'class': 'form-input'}}) }}
+                {{ form_row(form.availability, {'attr': {'class': 'form-input availability'}}) }}
+                {{ form_row(form.location, {'attr': {'class': 'form-input'}}) }}
+                <div class="service-image-section">
+                    <h3>Service Images</h3>
+                    {{ form_row(form.serviceImages, {'attr': {'class': 'form-input', 'multiple': true, 'accept': 'image/*'}}) }}
+                    <small class="image-help-text">You can select multiple images at once. Supported formats: JPEG, PNG, GIF (max 5MB each)</small>
+                </div>
+                {% if service.serviceImages|length > 0 %}
+                    <div class="existing-images">
+                        <h4>Current Images</h4>
+                        <div class="image-gallery">
+                            {% for image in service.serviceImages %}
+                                <div class="image-item">
+                                    <img src="{{ asset('Uploads/service_images/' ~ image.imageUrl) }}"
+                                         alt="Service Image">
+                                    <button type="button" class="delete-image-btn" data-image-id="{{ image.id }}">×</button>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-save">Save Changes</button>
+                <a href="{{ path('app_pro_service_index') }}" class="btn btn-secondary btn-back">Cancel</a>
+            </div>
+            {{ form_end(form) }}
         </div>
-
-        {{ include('pro/service/_delete_form.html.twig') }}
     </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('form-utils') }}
 {% endblock %}

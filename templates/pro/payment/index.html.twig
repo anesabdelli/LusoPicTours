@@ -3,13 +3,15 @@
 {% block title %}My Payments{% endblock %}
 
 {% block body %}
-    <div class="pro-payment-container container container--pro">
-        <h1 class="pro-payment-title title">My Payments</h1>
+    <div class="container--pro pro-payment-container">
+        <h1 class="pro-payment-title">My Payments</h1>
 
+        <section class="filters-section">
         {% include 'partials/paymentFilters/_payment_filters_pro.html.twig' %}
+        </section>
 
-        <div class="pro-payments-table-wrapper table-wrapper">
-            <table class="pro-payments-table table">
+        <div class="table-wrapper pro-payments-table-wrapper">
+            <table class="table pro-payments-table">
                 <thead>
                 <tr>
                     <th>ID</th>
@@ -49,7 +51,7 @@
                         </td>
                     </tr>
                 {% else %}
-                    <tr><td colspan="8" class="no-results">No payments found.</td></tr>
+                    <tr><td colspan="8" class="no-data">No payments found.</td></tr>
                 {% endfor %}
                 </tbody>
             </table>

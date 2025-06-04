@@ -3,67 +3,76 @@
 {% block title %}My Services{% endblock %}
 
 {% block body %}
-    <div class="pro-service-container container container--pro">
-        <h1 class="pro-service-title title">My Services</h1>
-
+    <div class="container--pro pro-service-container">
+        <h1 class="pro-service-title">My Services</h1>
+        <div class="filters-section">
         {% include 'partials/serviceFilters/_service_filters_pro.html.twig' %}
-
-        <div class="action-buttons">
-            <a href="{{ path('app_pro_service_new') }}" class="btn btn-primary">Create New Service</a>
         </div>
 
-        <div class="pro-services-grid-wrapper">
-            <!-- Grid Header -->
-            <div class="services-grid-header">
-                <div class="grid-header-cell">Title</div>
-                <div class="grid-header-cell">Type</div>
-                <div class="grid-header-cell">Price</div>
-                <div class="grid-header-cell">Duration</div>
-                <div class="grid-header-cell">Location</div>
-                <div class="grid-header-cell">Status</div>
-                <div class="grid-header-cell">Rating</div>
-                <div class="grid-header-cell">Actions</div>
-            </div>
+        <div class="action-buttons"><br>
+            <a href="{{ path('app_pro_service_new') }}" class="btn btn-primary btn-save">Create New Service</a>
+        </div>
 
-            <!-- Grid Body -->
-            <div class="services-grid-body">
+        <div class="table-wrapper">
+            <table class="table pro-services-table">
+                <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Duration</th>
+                    <th scope="col">Location</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Rating</th>
+                    <th scope="col">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
                 {% for service in services %}
-                    <div class="services-grid-row">
-                        <div class="grid-cell"><span class="cell-content" title="{{ service.title }}">{{ service.title }}</span></div>
-                        <div class="grid-cell"><span class="cell-content" title="{{ service.serviceType }}">{{ service.serviceType }}</span></div>
-                        <div class="grid-cell"><span class="cell-content" title="{{ service.price ? service.price ~ ' €' : 'N/A' }}">{{ service.price ? service.price ~ ' €' : 'N/A' }}</span></div>
-                        <div class="grid-cell"><span class="cell-content" title="{{ service.duration ? service.duration ~ ' min' : 'N/A' }}">{{ service.duration ? service.duration ~ ' min' : 'N/A' }}</span></div>
-                        <div class="grid-cell"><span class="cell-content" title="{{ service.location ?: 'N/A' }}">{{ service.location ?: 'N/A' }}</span></div>
-                        <div class="grid-cell"><span class="cell-content" title="{{ service.isApproved is same as(null) ? 'Pending' : (service.isApproved ? 'Approved' : 'Rejected') }}">
+                    <tr>
+                        <td>{{ service.title }}</td>
+                        <td>{{ service.serviceType }}</td>
+                        <td>{{ service.price ? service.price ~ ' €' : 'N/A' }}</td>
+                        <td>{{ service.duration ? service.duration ~ ' min' : 'N/A' }}</td>
+                        <td>{{ service.location ?: 'N/A' }}</td>
+                        <td>
                             <span class="status-label status-{{ service.isApproved is same as(null) ? 'pending' : (service.isApproved ? 'approved' : 'rejected') }}">
                                 {{ service.isApproved is same as(null) ? 'Pending' : (service.isApproved ? 'Approved' : 'Rejected') }}
                             </span>
-                        </span></div>
-                        <div class="grid-cell rating-cell"><span class="cell-content" title="{% if service.averageRating is not null %}⭐ {{ service.averageRating|number_format(1) }} / 5 ({{ service.reviewCount }} review{{ service.reviewCount > 1 ? 's' : '' }}){% else %}0 reviews{% endif %}">
+                        </td>
+                        <td>
                             <span class="rating-text">
                                 {% if service.averageRating is not null %}
                                     ⭐ {{ service.averageRating|number_format(1) }} / 5
                                     ({{ service.reviewCount }} review{{ service.reviewCount > 1 ? 's' : '' }})
                                     {% if service.reviewCount > 0 %}
-                                        <a href="{{ path('app_pro_service_show', { id: service.id, showReviews: 1 }) }}" class="action-link">View Reviews</a>
+                                        <a href="{{ path('app_pro_service_show', { id: service.id, showReviews: 1 }) }}"
+                                           class="action-link">View Reviews</a>
                                     {% endif %}
                                 {% else %}
                                     0 reviews
                                 {% endif %}
                             </span>
-                        </span></div>
-                        <div class="grid-cell actions-cell">
-                            <div class="table-actions">
-                                <a href="{{ path('app_pro_service_show', { id: service.id }) }}" class="btn btn-sm btn-info">Details</a>
-                                <a href="{{ path('app_pro_service_edit', { id: service.id }) }}" class="btn btn-sm btn-warning">Edit</a>
-                                <a href="{{ path('app_pro_service_delete', { id: service.id }) }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
-                            </div>
-                        </div>
-                    </div>
+                        </td>
+                        <td class="actions-cell">
+                            <a href="{{ path('app_pro_service_show', { id: service.id }) }}"
+                               class="btn btn-sm btn-info">Details</a>
+                            <a href="{{ path('app_pro_service_edit', { id: service.id }) }}"
+                               class="btn btn-sm btn-warning">Edit</a>
+                            <form method="post" action="{{ path('app_pro_service_delete', { id: service.id }) }}"
+                                  onsubmit="return confirm('Are you sure?')" class="delete-form">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ service.id) }}">
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
                 {% else %}
-                    <div class="no-results">No services found.</div>
+                    <tr>
+                        <td colspan="8" class="no-data">No services found.</td>
+                    </tr>
                 {% endfor %}
-            </div>
+                </tbody>
+            </table>
         </div>
 
         <div class="pagination-wrapper">

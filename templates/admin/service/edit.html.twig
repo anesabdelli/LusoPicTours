@@ -3,23 +3,26 @@
 {% block title %}Edit Service{% endblock %}
 
 {% block body %}
-    <div class="admin-booking-edit">
-        <h1 class="admin-booking-title">Edit Service</h1>
+    <div class="admin-service-edit">
+        <h1 class="admin-service-title title">Edit Service</h1>
 
-        {{ form_start(form) }}
-        {{ form_row(form.title) }}
-        {{ form_row(form.description) }}
-        {{ form_row(form.serviceType) }}
-        {{ form_row(form.price) }}
-        {{ form_row(form.duration) }}
-        {{ form_row(form.location) }}
-        {{ form_row(form.isApproved) }}
-        {{ form_row(form.isVisible) }}
-        <button type="submit" class="btn btn-primary">Save</button>
-        {{ form_end(form) }}
-
-        <div class="action-buttons">
-            <a href="{{ path('admin_service_index') }}" class="btn btn-secondary">← Back to List</a>
+        <div class="form-card">
+            {{ form_start(form, {'attr': {'class': 'service-edit-form'}}) }}
+            <div class="form-content">
+                {{ form_row(form.title, {'attr': {'class': 'form-input'}}) }}
+                {{ form_row(form.description, {'attr': {'class': 'form-input'}}) }}
+                {{ form_row(form.serviceType, {'attr': {'class': 'form-input'}}) }}
+                {{ form_row(form.price, {'attr': {'class': 'form-input'}}) }}
+                {{ form_row(form.duration, {'attr': {'class': 'form-input'}}) }}
+                {{ form_row(form.location, {'attr': {'class': 'form-input'}}) }}
+                {{ form_row(form.isApproved, {'attr': {'class': 'form-input'}}) }}
+                {{ form_row(form.isVisible, {'attr': {'class': 'form-input'}}) }}
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a href="{{ path('admin_service_index') }}" class="btn btn-secondary">Back to List</a>
+            </div>
+            {{ form_end(form) }}
         </div>
     </div>
 {% endblock %}

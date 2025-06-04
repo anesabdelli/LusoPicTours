@@ -3,16 +3,19 @@
 {% block title %}Reject Service{% endblock %}
 
 {% block body %}
-    <div class="admin-booking-reject">
-        <h1 class="admin-booking-title">Reject Service: {{ service.title }}</h1>
+    <div class="admin-service-reject">
+        <h1 class="admin-service-title title">Reject Service: {{ service.title }}</h1>
 
-        {{ form_start(form) }}
-        {{ form_row(form.rejectionReason) }}
-        <button type="submit" class="btn btn-danger">Reject Service</button>
-        {{ form_end(form) }}
-
-        <div class="action-buttons">
-            <a href="{{ path('admin_service_index') }}" class="btn btn-secondary">← Back to List</a>
+        <div class="form-card">
+            {{ form_start(form, {'attr': {'class': 'service-reject-form'}}) }}
+            <div class="form-content">
+                {{ form_row(form.rejectionReason, {'attr': {'class': 'form-input'}}) }}
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-danger">Reject Service</button>
+                <a href="{{ path('admin_service_index') }}" class="btn btn-secondary">Back to List</a>
+            </div>
+            {{ form_end(form) }}
         </div>
     </div>
 {% endblock %}

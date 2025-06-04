@@ -3,53 +3,133 @@
 {% block title %}{{ service.title }}{% endblock %}
 
 {% block body %}
-    <div class="pro-service-details details-section">
-        <h1 class="pro-service-title title">{{ service.title }}</h1>
+    <div class="details-section pro-service-details">
+        <h1 class="pro-service-title">{{ service.title }}</h1>
 
-        <div class="details-card card card--details">
-            <p><strong>Type:</strong> <span>{{ service.serviceType ?: '—' }}</span></p>
-            <p><strong>Price:</strong> <span>€{{ service.price ?: 'N/A' }}</span></p>
-            <p><strong>Duration:</strong> <span>{{ service.duration ?: 'N/A' }} mins</span></p>
-            <p><strong>Location:</strong> <span>{{ service.location ?: '—' }}</span></p>
-            <p><strong>Status:</strong>
-                <span class="status-label status-{{ service.isApproved is same as(null) ? 'pending' : (service.isApproved ? 'approved' : 'rejected') }}">
-                    {{ service.isApproved is same as(null) ? 'Pending' : (service.isApproved ? 'Approved' : 'Rejected') }}
-                </span>
-            </p>
-            <p><strong>Description:</strong> <span>{{ service.description }}</span></p>
-        </div>
+        <div class="card service-info-card">
+            {% if service.serviceImages|length > 0 %}
+                <div class="service-image-gallery">
+                    <div class="gallery-images">
+                        {% for image in service.serviceImages %}
+                            <img src="{{ asset('Uploads/service_images/' ~ image.imageUrl) }}"
+                                 alt="Service Image"
+                                 class="gallery-image">
+                        {% endfor %}
+                    </div>
+                    {% if service.serviceImages|length > 1 %}
+                        <button class="circle-btn gallery-prev">←</button>
+                        <button class="circle-btn gallery-next">→</button>
+                        <div class="gallery-dots">
+                            {% for i in 0..service.serviceImages|length - 1 %}
+                                <span class="gallery-dot{% if loop.first %} active{% endif %}"
+                                      data-index="{{ i }}"
+                                      aria-label="Image {{ i + 1 }}"></span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% else %}
+                <div class="pro-service-image-placeholder">
+                    <span>No Image Available</span>
+                </div>
+            {% endif %}
 
-        {% if service.averageRating is not null %}
-            <p>
-                <strong>Rating:</strong>
-                ⭐ {{ service.averageRating|number_format(1) }} / 5 ({{ service.reviewCount }} review{{ service.reviewCount > 1 ? 's' : '' }})
-                —
-                {% if showReviews %}
-                    <a href="{{ path('app_pro_service_show', {'id': service.id}) }}">Hide Reviews</a>
-                {% else %}
-                    <a href="{{ path('app_pro_service_show', {'id': service.id, 'showReviews': 1}) }}">View Reviews</a>
+            <div class="service-card-content">
+                <h2 class="service-title">{{ service.title }}</h2>
+                <div class="service-details">
+                    <div class="service-detail-item">
+                        <span class="info-label"><i class="fas fa-tag"></i> Type</span>
+                        <span class="info-value">{{ service.serviceType ?: '—' }}</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <span class="info-label"><i class="fas fa-euro-sign"></i> Price</span>
+                        <span class="info-value">{{ service.price ? service.price ~ ' €' : 'On request' }}</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <span class="info-label"><i class="fas fa-clock"></i> Duration</span>
+                        <span class="info-value">{{ service.duration ?: '—' }} minutes</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <span class="info-label"><i class="fas fa-map-marker-alt"></i> Location</span>
+                        <span class="info-value">{{ service.location ?: '—' }}</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <span class="info-label"><i class="fas fa-calendar"></i> Availability</span>
+                        <span class="info-value">{{ service.availability|join(', ') ?: 'Not specified' }}</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <span class="info-label"><i class="fas fa-check-circle"></i> Status</span>
+                        <span class="info-value status-label status-{{ service.isApproved is same as(null) ? 'pending' : (service.isApproved ? 'approved' : 'rejected') }}">
+                            {{ service.isApproved is same as(null) ? 'Pending' : (service.isApproved ? 'Approved' : 'Rejected') }}
+                        </span>
+                    </div>
+                </div>
+                <div class="service-description">
+                    <h3>Description</h3>
+                    <p>{{ service.description }}</p>
+                </div>
+                {% if service.averageRating is not null %}
+                    <div class="service-rating">
+                        <span class="stars">
+                            {% for i in 1..5 %}
+                                {% if i <= service.averageRating|round(0, 'floor') %}
+                                    <i class="fas fa-star"></i>
+                                {% elseif i <= service.averageRating|round(0, 'ceil') and service.averageRating|round(1) - service.averageRating|round(0, 'floor') >= 0.5 %}
+                                    <i class="fas fa-star-half-alt"></i>
+                                {% else %}
+                                    <i class="far fa-star"></i>
+                                {% endif %}
+                            {% endfor %}
+                        </span>
+                        <span class="rating-text">
+                            {{ service.averageRating|number_format(1) }}/5
+                            ({{ service.reviewCount }} {{ service.reviewCount == 1 ? 'review' : 'reviews' }})
+                        </span>
+                    </div>
                 {% endif %}
-            </p>
-        {% endif %}
-
-        {% if showReviews and reviews|length > 0 %}
-            <h2>Customer Reviews</h2>
-            <ul class="reviews-list">
-                {% for review in reviews %}
-                    <li class="review-card">
-                        <strong>⭐ {{ review.rating }}</strong> — <em>{{ review.user ? review.user.getFullName() : 'Unknown' }}</em>
-                        <p>{{ review.comment }}</p>
-                        <small>Published: {{ review.date|date('Y-m-d H:i') }}</small>
-                        {% if review.isEdited %}<em>(edited)</em>{% endif %}
-                    </li>
-                {% endfor %}
-            </ul>
-        {% elseif showReviews %}
-            <p class="no-reviews">No reviews yet.</p>
-        {% endif %}
-
-        <div class="action-buttons">
-            <a href="{{ path('app_pro_service_index') }}" class="btn btn-secondary">Back to My Services</a>
+                {% if showReviews and reviews|length > 0 %}
+                    <div class="service-reviews">
+                        <h2 class="reviews-title">Customer Reviews</h2>
+                        <ul class="reviews-list">
+                            {% for review in reviews %}
+                                <li class="review-card">
+                                    <div class="review-header">
+                                        <span class="review-stars">
+                                            {% for i in 1..5 %}
+                                                <i class="fas fa-star{% if i > review.rating %} far{% endif %}"></i>
+                                            {% endfor %}
+                                        </span>
+                                        <span class="review-author">{{ review.user ? review.user.getFullName() : 'Anonymous' }}</span>
+                                    </div>
+                                    <div class="review-content">
+                                        <p>{{ review.comment }}</p>
+                                    </div>
+                                    <div class="review-footer">
+                                        <small>{{ review.date|date('d/m/Y') }}</small>
+                                        {% if review.isEdited %}<em>(edited)</em>{% endif %}
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+                <div class="service-actions action-buttons">
+                    <a href="{{ path('app_pro_service_edit', {'id': service.id}) }}"
+                       class="btn btn-primary btn-save">Edit Service</a>
+                    <a href="{{ path('app_pro_service_index') }}"
+                       class="btn btn-secondary btn-back">Back to Services</a>
+                    <form method="post" action="{{ path('app_pro_service_delete', {'id': service.id}) }}"
+                          onsubmit="return confirm('Are you sure you want to delete this service?')" class="delete-form">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ service.id) }}">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete Service</button>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('carousel') }}
 {% endblock %}

@@ -1,0 +1,139 @@
+/* components/_filters.css - Filter Form Styles */
+.booking-filters,
+.professional-profile-filters,
+.service-filters,
+.user-filters {
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+}
+
+.booking-filters h3,
+.professional-profile-filters h3,
+.service-filters h3,
+.user-filters h3 {
+    font-size: 1.2rem;
+    color: var(--text-color);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+}
+
+.filter-group {
+    margin-bottom: 1rem;
+}
+
+.filter-label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--secondary-text-color);
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+}
+
+.filter-input {
+    width: 100%;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    border: 1px solid var(--border-color);
+    border-radius: 25px;
+    background-color: #f8f9fa;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.filter-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: #fff;
+}
+
+.filter-input::placeholder {
+    color: #adb5bd;
+}
+
+.status-select,
+.approval-status-select,
+.visibility-select,
+.service-type-select,
+.method-select,
+.client-select,
+.professional-select,
+.service-select {
+    appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path fill="%236c757d" d="M10.293 3.293 6 7.586 1.707 3.293A1 1 0 0 0 .293 4.707l5 5a1 1 0 0 0 1.414 0l5-5a1 1 0 1 0-1.414-1.414z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 12px;
+    padding-right: 2rem;
+}
+
+.from-date-input,
+.to-date-input,
+.start-date-input,
+.end-date-input,
+.min-price-input,
+.max-price-input,
+.min-amount-input,
+.max-amount-input,
+.min-duration-input,
+.max-duration-input,
+.min-rating-input {
+    padding: 0.5rem 1rem;
+}
+
+.filter-group-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.filter-item {
+    flex: 1;
+    min-width: 150px;
+}
+
+@media (max-width: 768px) {
+    .booking-filters,
+    .professional-profile-filters,
+    .service-filters,
+    .user-filters {
+        padding: 1rem;
+    }
+
+    .filter-group-row {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .filter-item {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .booking-filters h3,
+    .professional-profile-filters h3,
+    .service-filters h3,
+    .user-filters h3 {
+        font-size: 1rem;
+    }
+
+    .filter-input {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+
+    .status-select,
+    .approval-status-select,
+    .visibility-select,
+    .service-type-select,
+    .method-select,
+    .client-select,
+    .professional-select,
+    .service-select {
+        background-position: right 0.8rem center;
+        background-size: 10px;
+    }
+}

@@ -6,7 +6,13 @@
     <div class="booking-container container container--booking">
         <h1>My Bookings</h1>
 
+        <section class="filters-section">
         {% include 'partials/bookingFilters/_booking_filters_user.html.twig' %}
+        </section>
+
+        <div class="action-buttons">
+            <a href="{{ path('app_service_index', {'from': 'booking'}) }}" class="btn btn-primary">Book a Service</a>
+        </div>
 
         {% if bookings|length > 0 %}
             <div class="bookings-grid">
@@ -73,10 +79,6 @@
         {% else %}
             <p class="no-results">You have no bookings.</p>
         {% endif %}
-
-        <div class="action-buttons">
-            <a href="{{ path('app_service_index', {'from': 'booking'}) }}" class="btn btn-primary">Book a Service</a>
-        </div>
 
         <div class="pagination-wrapper">
             {{ knp_pagination_render(bookings, 'partials/pagination.html.twig') }}

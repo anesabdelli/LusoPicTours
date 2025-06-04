@@ -12,13 +12,13 @@
             <div class="profile-header-section">
                 <div class="profile-picture-container" id="profile-picture-container">
                     {% if app.user.profilePicture %}
-                        <img src="{{ asset('uploads/profile_pictures/' ~ app.user.profilePicture) }}"
+                        <img src="{{ asset('Uploads/profile_pictures/' ~ app.user.profilePicture) }}"
                              alt="Profile Picture"
-                             class="profile-picture" id="profile-picture-preview">
+                             class="profile-picture profile-picture-preview" id="profile-picture-preview">
                     {% else %}
-                        <img src="{{ asset('uploads/profile_pictures/unknown.webp') }}"
+                        <img src="{{ asset('Uploads/profile_pictures/unknown.webp') }}"
                              alt="Default Profile Picture"
-                             class="profile-picture" id="profile-picture-preview">
+                             class="profile-picture profile-picture-preview" id="profile-picture-preview">
                     {% endif %}
                     <div class="modify-overlay">Modify</div>
                     {{ form_widget(form.profilePicture, {'attr': {'class': 'profile-picture-input', 'style': 'display: none;'}}) }}
@@ -33,10 +33,10 @@
             </div>
 
             <div class="profile-picture-actions action-buttons mt-3 d-flex gap-2">
-                <button type="submit" class="btn btn-primary btn-save">Save Changes</button>
+                <button type="submit" class="btn btn-primary btn-save">Save</button>
                 {% if app.user.profilePicture %}
-                    <button type="button" class="btn btn-outline-danger" id="delete-picture-btn">
-                        Delete My Profile Picture
+                    <button type="button" class="btn btn-sm btn-outline-danger" id="delete-btn">
+                        Delete
                     </button>
                 {% endif %}
                 <a href="{{ path('app_profile') }}" class="btn btn-link">Cancel</a>
@@ -46,7 +46,7 @@
 
             {% if app.user.profilePicture %}
                 <form method="post" action="{{ path('app_user_profile_delete_picture') }}"
-                      id="delete-picture-form" style="display: none;">
+                      id="delete-form" style="display: none;">
                     <input type="hidden" name="_token" value="{{ csrf_token('delete_picture') }}">
                 </form>
             {% endif %}
@@ -56,49 +56,5 @@
 
 {% block javascripts %}
     {{ parent() }}
-    <script>
-        function initializeProfilePicture() {
-            const profilePictureContainer = document.getElementById('profile-picture-container');
-            const fileInput = profilePictureContainer.querySelector('.profile-picture-input');
-            const preview = document.getElementById('profile-picture-preview');
-
-            if (profilePictureContainer && fileInput && preview) {
-                profilePictureContainer.addEventListener('click', function(e) {
-                    if (!fileInput.contains(e.target)) {
-                        fileInput.click();
-                    }
-                });
-
-                fileInput.addEventListener('change', function() {
-                    const file = this.files[0];
-                    if (file) {
-                        const reader = new FileReader();
-                        reader.onload = function(e) {
-                            preview.src = e.target.result;
-                        };
-                        reader.readAsDataURL(file);
-                    }
-                });
-            }
-
-            const deleteBtn = document.getElementById('delete-picture-btn');
-            const deleteForm = document.getElementById('delete-picture-form');
-
-            if (deleteBtn && deleteForm) {
-                deleteBtn.addEventListener('click', function() {
-                    if (confirm('Are you sure you want to delete your profile picture?')) {
-                        deleteForm.submit();
-                    }
-                });
-            }
-        }
-
-        if (document.readyState === 'complete' || document.readyState === 'interactive') {
-            initializeProfilePicture();
-        } else {
-            document.addEventListener('DOMContentLoaded', initializeProfilePicture);
-        }
-
-        document.addEventListener('turbo:load', initializeProfilePicture);
-    </script>
+    {{ encore_entry_script_tags('profile-picture') }}
 {% endblock %}
