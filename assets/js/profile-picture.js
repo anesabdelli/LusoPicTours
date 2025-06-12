@@ -1,11 +1,4 @@
 function initializeProfilePicture() {
-    // Clean up existing event listeners to avoid duplicates
-    const containers = document.querySelectorAll('.profile-picture-container');
-    containers.forEach(container => {
-        const newContainer = container.cloneNode(true);
-        container.parentNode.replaceChild(newContainer, container);
-    });
-
     // Initialize profile picture handling
     document.querySelectorAll('.profile-picture-container').forEach(container => {
         const fileInput = container.querySelector('.profile-picture-input');
@@ -13,22 +6,20 @@ function initializeProfilePicture() {
         const modifyOverlay = container.querySelector('.modify-overlay');
 
         if (fileInput && preview) {
-            // Handle clicks on the container
+            // Clean safe event binding:
             container.addEventListener('click', function(e) {
                 if (!fileInput.contains(e.target)) {
                     fileInput.click();
                 }
-            });
+            }, { once: true }); // once = prevent duplicate binding
 
-            // Handle clicks on the modify overlay
             if (modifyOverlay) {
                 modifyOverlay.addEventListener('click', function(e) {
                     e.stopPropagation();
                     fileInput.click();
-                });
+                }, { once: true });
             }
 
-            // Handle file input changes
             fileInput.addEventListener('change', function() {
                 const file = this.files[0];
                 if (file) {
@@ -52,7 +43,7 @@ function initializeProfilePicture() {
                     };
                     reader.readAsDataURL(file);
                 }
-            });
+            }, { once: true });
         }
     });
 
@@ -65,13 +56,13 @@ function initializeProfilePicture() {
             if (confirm('Are you sure you want to delete your profile picture?')) {
                 deleteForm.submit();
             }
-        });
+        }, { once: true });
     }
 }
 
 // Initialize on DOMContentLoaded, turbo:load, and turbo:render
 function initWithDelay() {
-    setTimeout(initializeProfilePicture, 0); // Ensure DOM is ready
+    setTimeout(initializeProfilePicture, 0);
 }
 
 document.addEventListener('DOMContentLoaded', initWithDelay);

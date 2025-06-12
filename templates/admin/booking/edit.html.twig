@@ -3,18 +3,20 @@
 {% block title %}Edit Booking{% endblock %}
 
 {% block body %}
-    <div class="admin-edit">
+    <div class="admin-booking-edit">
         <h1 class="admin-booking-title">Edit Booking</h1>
 
-        {{ form_start(form) }}
-        {{ form_row(form.bookingDate) }}
-        {{ form_row(form.status) }}
-        {{ form_row(form.numberOfPeople) }}
-        {{ form_row(form.clientMessage) }}
-        {{ form_row(form.service) }}
-        {{ form_row(form.client) }}
-        <button type="submit" class="btn btn-primary">Save</button>
-        {{ form_end(form) }}
+        <div class="admin-edit-form form-group">
+            {{ form_start(form) }}
+            {{ form_row(form.bookingDate, {'attr': {'class': 'form-input'}, 'label_attr': {'class': 'form-label'}}) }}
+            {{ form_row(form.status, {'attr': {'class': 'form-input'}, 'label_attr': {'class': 'form-label'}}) }}
+            {{ form_row(form.numberOfPeople, {'attr': {'class': 'form-input'}, 'label_attr': {'class': 'form-label'}}) }}
+            {{ form_row(form.clientMessage, {'attr': {'class': 'form-input'}, 'label_attr': {'class': 'form-label'}}) }}
+            {{ form_row(form.service, {'attr': {'class': 'form-input'}, 'label_attr': {'class': 'form-label'}}) }}
+            {{ form_row(form.client, {'attr': {'class': 'form-input'}, 'label_attr': {'class': 'form-label'}}) }}
+            <button type="submit" class="btn btn-primary">Save</button>
+            {{ form_end(form) }}
+        </div>
 
         <div class="action-buttons">
             <a href="{{ path('app_admin_booking_index') }}" class="btn btn-secondary">← Back to List</a>

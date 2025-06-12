@@ -24,6 +24,8 @@ import './styles/components/_navbar.css';
 import './styles/components/_footer.css';
 import './styles/components/_animations.css';
 import './styles/components/_profile.css';
+import './styles/components/_filters.css';
+import './styles/components/_misc.css';
 
 // Layouts
 import './styles/layouts/_grid.css';
@@ -36,6 +38,7 @@ import './styles/pages/_home.css';
 import './styles/pages/_booking.css';
 import './styles/pages/_service.css';
 import './styles/pages/_guides.css';
+import './styles/pages/_review.css';
 
 // Pro-specific styles
 import './styles/pro/_common.css';

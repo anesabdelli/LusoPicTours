@@ -25,6 +25,64 @@
     border-radius: 2px;
 }
 
+/* Contact Form */
+.contact-form.booking-form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: var(--card-background);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+/* Star Rating */
+.star-rating {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.rating-input.form-input {
+    display: none;
+}
+
+.star-display {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+}
+
+.star-display label {
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+/* Payment Success */
+.payment-success {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 2rem;
+}
+
+.payment-message {
+    font-size: 1rem;
+    color: var(--text-color);
+    margin-bottom: 1.5rem;
+}
+
+.payment-message strong {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
 /* Media Queries */
 @media (max-width: 992px) {
     .booking-container {
@@ -34,11 +92,25 @@
     .booking-container h1 {
         font-size: 2.2rem;
     }
+
+    .contact-form.booking-form,
+    .payment-success {
+        padding: 1.5rem;
+    }
 }
 
 @media (max-width: 768px) {
     .booking-container h1 {
         font-size: 2rem;
+    }
+
+    .star-display label {
+        font-size: 1.5rem;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
     }
 }
 
@@ -50,4 +122,26 @@
     .booking-container h1 {
         font-size: 1.8rem;
     }
+
+    .contact-form.booking-form,
+    .payment-success {
+        padding: 1rem;
+    }
+
+    .star-display label {
+        font-size: 1.2rem;
+    }
+
+    .payment-message {
+        font-size: 0.9rem;
+    }
+}
+
+.booking-form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: var(--card-background);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
 }

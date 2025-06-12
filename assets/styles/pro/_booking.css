@@ -1,23 +1,50 @@
-/* pro/_booking.css - Professional Dashboard Booking Styles */
+/* pro/_booking.css - Professional Booking Styles */
+
+/* Import Common Pro Styles */
 @import url('./_common.css');
 
-.status-select {
-    padding: 0.5rem;
-    border: 1px solid var(--border-color);
+/* Booking Edit */
+.pro-booking-edit {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.pro-booking-title {
+    font-size: 2rem;
+    color: var(--text-color);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.pro-booking-form {
+    background: var(--card-background);
     border-radius: 8px;
-    font-size: 0.9rem;
-    background: #fff;
+    box-shadow: var(--shadow);
+    padding: 2rem;
 }
 
-.status-select:focus {
-    outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 5px rgba(231, 76, 60, 0.2);
-}
-
+/* Media Queries */
 @media (max-width: 768px) {
-    .status-select {
-        font-size: 0.85rem;
-        padding: 0.4rem;
+    .pro-booking-edit {
+        padding: 0 0.5rem;
+    }
+
+    .pro-booking-title {
+        font-size: 1.8rem;
+    }
+
+    .pro-booking-form {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .pro-booking-title {
+        font-size: 1.6rem;
+    }
+
+    .pro-booking-form {
+        padding: 1rem;
     }
 }

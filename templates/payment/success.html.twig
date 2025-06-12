@@ -3,7 +3,13 @@
 {% block title %}Payment Success{% endblock %}
 
 {% block body %}
-    <h1>Payment Successful!</h1>
-    <p>Thank you for your payment for <strong>{{ booking.service.title }}</strong>.</p>
-    <a href="{{ path('app_booking_index') }}">Back to your bookings</a>
+    <div class="booking-container container--booking">
+        <div class="details-card payment-success">
+            <h1 class="title">Payment Successful!</h1>
+            <p class="payment-message">Thank you for your payment for <strong>{{ booking.service.title }}</strong>.</p>
+            <div class="action-buttons">
+                <a href="{{ path('app_booking_index') }}" class="btn btn-primary">Back to Your Bookings</a>
+            </div>
+        </div>
+    </div>
 {% endblock %}

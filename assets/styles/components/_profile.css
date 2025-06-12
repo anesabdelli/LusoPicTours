@@ -38,14 +38,26 @@
     height: 150px;
     border-radius: 50%;
     overflow: hidden;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
     cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid var(--border-color); /* Fallback for small images */
 }
 
-.profile-picture {
+.profile-picture-container:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.profile-picture,
+.profile-picture-preview {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
+    display: block;
+    min-width: 100%; /* Ensure full coverage */
+    min-height: 100%;
 }
 
 .profile-info {
@@ -162,10 +174,19 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 1;
+    opacity: 0;
     cursor: pointer;
     z-index: 10;
     user-select: none;
+    transition: opacity 0.2s ease;
+}
+
+.profile-picture-container:hover .modify-overlay {
+    opacity: 1;
+}
+
+.profile-picture-input {
+    display: none;
 }
 
 /* Service Edit Page */
@@ -268,6 +289,12 @@
     resize: vertical;
 }
 
+/* Review Page Specific */
+.rating-input.form-input {
+    display: none;
+}
+
+/* Responsive Design */
 @media (max-width: 768px) {
     .booking-container.container--booking {
         max-width: 100%;

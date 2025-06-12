@@ -6,8 +6,10 @@
     <div class="admin-booking-container">
         <h1 class="admin-booking-title">Professional Profiles</h1>
 
-        {% include 'partials/professional_profile/professional_profile_filters_admin.html.twig' %}
-
+        <div class="filters-section">
+            {% include 'partials/professional_profile/professional_profile_filters_admin.html.twig' %}
+        </div>
+        
         <div class="admin-bookings-table-wrapper">
             <table class="admin-bookings-table">
                 <thead>
