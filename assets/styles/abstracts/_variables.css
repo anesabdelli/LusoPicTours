@@ -1,0 +1,14 @@
+/* abstracts/_variables.css - CSS Custom Properties */
+:root {
+    --primary-color: #e74c3c;
+    --secondary-color: #3498db;
+    --text-color: #2c3e50;
+    --secondary-text-color: #7f8c8d;
+    --background-color: #f5f7fa;
+    --card-background: #ffffff;
+    --border-color: #e0e0e0;
+    --shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    --coral-accent: #ff6f61;
+    --deep-teal: #2c6e49;
+    --navbar-height: 60px;
+}

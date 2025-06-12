@@ -1,0 +1,88 @@
+/* components/_pagination.css - Pagination Styles for KNP Paginator */
+
+.pagination-wrapper {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 1rem;
+    text-align: center;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.pagination li,
+.page-item {
+    display: inline-flex;
+    align-items: center;
+}
+
+.pagination a,
+.page-link {
+    display: block;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.pagination a:hover,
+.page-link:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.pagination li.active a,
+.page-item.active .page-link {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+    font-weight: bold;
+    cursor: default;
+}
+
+.pagination li.disabled a,
+.page-item.disabled .page-link {
+    background-color: #f9f9f9;
+    color: #ccc;
+    border-color: #e0e0e0;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Additional selectors for KNP Paginator variations */
+.pagination .previous,
+.pagination .next,
+.pagination .first,
+.pagination .last {
+    display: inline-flex;
+    align-items: center;
+}
+
+.pagination .previous a,
+.pagination .next a,
+.pagination .first a,
+.pagination .last a {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
+    .pagination a,
+    .page-link {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+}

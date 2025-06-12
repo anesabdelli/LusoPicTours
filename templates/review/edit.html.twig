@@ -3,10 +3,10 @@
 {% block title %}Edit Review{% endblock %}
 
 {% block body %}
-    <div class="booking-container container container--booking">
+    <div class="booking-container container--booking">
         <h1 class="title">Edit Your Review</h1>
 
-        <div class="details-card card card--details">
+        <div class="details-card card--details booking-form">
             {{ form_start(form) }}
             {% if form_errors(form) %}
                 <div class="alert alert-danger mt-3" role="alert">
@@ -14,9 +14,9 @@
                 </div>
             {% endif %}
             <div class="form-group">
-                {{ form_label(form.rating) }}
+                {{ form_label(form.rating, null, {'label_attr': {'class': 'form-label'}}) }}
                 <div class="star-rating">
-                    {{ form_widget(form.rating, {'attr': {'class': 'rating-input'}}) }}
+                    {{ form_widget(form.rating, {'attr': {'class': 'rating-input form-input'}}) }}
                     <div class="star-display" data-max="5">
                         {% for i in 5..1 %}
                             <label for="review_rating" data-value="{{ i }}">★</label>
@@ -27,8 +27,8 @@
             </div>
 
             <div class="form-group">
-                {{ form_label(form.comment) }}
-                {{ form_widget(form.comment) }}
+                {{ form_label(form.comment, null, {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.comment, {'attr': {'class': 'form-input'}}) }}
                 <div class="text-danger">{{ form_errors(form.comment) }}</div>
             </div>
 
@@ -74,7 +74,7 @@
                 if (!ratingInput.value || ratingInput.value < 1 || ratingInput.value > maxStars) {
                     e.preventDefault();
                     alert('Please select a rating before submitting.');
-                    ratingInput.value = 1; // Default to 1 if invalid
+                    ratingInput.value = 1;
                     updateStars(1);
                 }
             });

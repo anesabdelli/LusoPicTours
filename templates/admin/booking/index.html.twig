@@ -6,7 +6,9 @@
     <div class="admin-container">
         <h1 class="admin-booking-title">Bookings</h1>
 
-        {% include 'partials/bookingFilters/_booking_filters_admin.html.twig' %}
+        <div class="filters-section">
+            {% include 'partials/bookingFilters/_booking_filters_admin.html.twig' %}
+        </div>
 
         <div class="admin-table-wrapper">
             <table class="admin-table admin-bookings-table">

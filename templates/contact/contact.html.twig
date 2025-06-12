@@ -3,16 +3,18 @@
 {% block title %}Contact - LusoPicTours{% endblock %}
 
 {% block body %}
-    <div class="container contact-form">
+    <section>
+    <div class="container contact-form booking-form form-group">
         <h1>Contact Us</h1>
         {% for message in app.flashes('success') %}
             <div class="alert alert-success">{{ message }}</div>
         {% endfor %}
         {{ form_start(form) }}
-        {{ form_row(form.name) }}
-        {{ form_row(form.email) }}
-        {{ form_row(form.message) }}
+        {{ form_row(form.name, {'attr': {'class': 'form-input'}, 'label_attr': {'class': 'form-label'}}) }}
+        {{ form_row(form.email, {'attr': {'class': 'form-input'}, 'label_attr': {'class': 'form-label'}}) }}
+        {{ form_row(form.message, {'attr': {'class': 'form-input'}, 'label_attr': {'class': 'form-label'}}) }}
         <button class="btn btn-primary">Send</button>
         {{ form_end(form) }}
     </div>
+    </section>
 {% endblock %}

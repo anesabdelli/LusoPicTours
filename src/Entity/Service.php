@@ -38,8 +38,8 @@ class Service
     #[Assert\PositiveOrZero(message: 'Duration must be a positive integer.')]
     private ?int $duration = null;
 
-    #[ORM\Column(nullable: true)]
-    private ?array $availability = null;
+    #[ORM\Column(type: Types::JSON, nullable: true)]
+    private ?array $availability = [];
 
     #[ORM\Column(length: 255, nullable: true)]
     #[Assert\length(max: 255, maxMessage: 'Location cannot exceed 255 characters')]
@@ -59,10 +59,14 @@ class Service
     #[ORM\OneToMany(targetEntity: Booking::class, mappedBy: 'service')]
     private Collection $bookings;
 
+    #[ORM\OneToMany(targetEntity: ServiceImage::class, mappedBy: 'service', cascade: ['persist', 'remove'])]
+    private Collection $serviceImages;
+
     public function __construct()
     {
         $this->bookings = new ArrayCollection();
         $this->isApproved=null; // Pending by default
+        $this->serviceImages = new ArrayCollection(); // Initialize the collection
     }
     public function getId(): ?int
     {
@@ -134,7 +138,7 @@ class Service
         return $this->availability;
     }
 
-    public function setAvailability(?array $availability): static
+    public function setAvailability(array $availability): static
     {
         $this->availability = $availability;
 
@@ -237,6 +241,40 @@ class Service
             'averageRating' => $avg,
             'reviewCount' => $total,
         ];
+    }
+
+    /**
+     * @return Collection<int, ServiceImage>
+     */
+    public function getServiceImages(): Collection
+    {
+        return $this->serviceImages;
+    }
+
+    /**
+     * @param ServiceImage $serviceImage
+     * @return $this
+     */
+    public function addServiceImage(ServiceImage $serviceImage): static
+    {
+        if (!$this->serviceImages->contains($serviceImage)) {
+            $this->serviceImages->add($serviceImage);
+            $serviceImage->setService($this); // Ensure the inverse side is set
+        }
+        return $this;
+    }
+
+    /**
+     * @param ServiceImage $serviceImage
+     * @return $this
+     */
+    public function removeServiceImage(ServiceImage $serviceImage): static
+    {
+        if ($this->serviceImages->removeElement($serviceImage)) {
+            // Set the owning side to null (optional, depending on your logic)
+            $serviceImage->setService(null);
+        }
+        return $this;
     }
 
 }

@@ -3,23 +3,25 @@
 {% block title %}Admin - Services{% endblock %}
 
 {% block body %}
-    <div class="admin-booking-container">
-        <h1 class="admin-booking-title">Services</h1>
+    <div class="admin-service-container">
+        <h1 class="admin-service-title title">Services</h1>
 
-        {% include 'partials/serviceFilters/_service_filters_admin.html.twig' %}
+    <div class="filters-section">
+    {% include 'partials/serviceFilters/_service_filters_admin.html.twig' %}
+    </div>
 
-        <div class="admin-bookings-table-wrapper">
-            <table class="admin-bookings-table">
+        <div class="table-wrapper">
+            <table class="table table--services">
                 <thead>
                 <tr>
-                    <th>ID</th>
-                    <th>Professional</th>
-                    <th>Title</th>
-                    <th>Type</th>
-                    <th>Price</th>
-                    <th>Visible</th>
-                    <th>Approved</th>
-                    <th>Actions</th>
+                    <th scope="col">ID</th>
+                    <th scope="col">Professional</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Visible</th>
+                    <th scope="col">Approved</th>
+                    <th scope="col">Actions</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -27,19 +29,17 @@
                     <tr>
                         <td>{{ service.id }}</td>
                         <td>
-                            <span class="cell-content" title="{% if service.professionalProfile %}{{ service.professionalProfile.userProfile.firstName ~ ' ' ~ service.professionalProfile.userProfile.lastName }}{% else %}N/A{% endif %}">
-                                {% if service.professionalProfile %}
-                                    {{ service.professionalProfile.userProfile.firstName ~ ' ' ~ service.professionalProfile.userProfile.lastName }}
-                                {% else %}
-                                    N/A
-                                {% endif %}
-                            </span>
+                            {% if service.professionalProfile %}
+                                {{ service.professionalProfile.userProfile.firstName ~ ' ' ~ service.professionalProfile.userProfile.lastName }}
+                            {% else %}
+                                N/A
+                            {% endif %}
                         </td>
-                        <td><span class="cell-content" title="{{ service.title }}">{{ service.title }}</span></td>
-                        <td><span class="cell-content" title="{{ service.serviceType }}">{{ service.serviceType }}</span></td>
-                        <td><span class="cell-content" title="{{ service.price }}">{{ service.price }}</span></td>
+                        <td>{{ service.title }}</td>
+                        <td>{{ service.serviceType }}</td>
+                        <td>{{ service.price ? service.price ~ ' €' : 'N/A' }}</td>
                         <td>
-                            <form method="post" action="{{ path('admin_service_index') }}" style="display: inline;">
+                            <form method="post" action="{{ path('admin_service_index') }}">
                                 <input type="hidden" name="service_id" value="{{ service.id }}">
                                 <label>
                                     <select name="isVisible" class="status-select" onchange="this.form.submit()">
@@ -51,7 +51,7 @@
                             </form>
                         </td>
                         <td>
-                            <form method="post" action="{{ path('admin_service_index') }}" style="display: inline;">
+                            <form method="post" action="{{ path('admin_service_index') }}">
                                 <input type="hidden" name="service_id" value="{{ service.id }}">
                                 <label>
                                     <select name="isApproved" class="status-select" onchange="this.form.submit()">
@@ -64,12 +64,16 @@
                             </form>
                         </td>
                         <td class="actions-cell">
-                            <a href="{{ path('admin_service_show', {id: service.id}) }}" class="btn btn-sm btn-info">Details</a>
-                            <a href="{{ path('admin_service_edit', {id: service.id}) }}" class="btn btn-sm btn-warning">Edit</a>
+                            <a href="{{ path('admin_service_show', {id: service.id}) }}"
+                               class="btn btn-sm btn-info">Details</a>
+                            <a href="{{ path('admin_service_edit', {id: service.id}) }}"
+                               class="btn btn-sm btn-warning">Edit</a>
                         </td>
                     </tr>
                 {% else %}
-                    <tr><td colspan="8" class="no-bookings">No services found.</td></tr>
+                    <tr>
+                        <td colspan="8" class="no-results">No services found.</td>
+                    </tr>
                 {% endfor %}
                 </tbody>
             </table>

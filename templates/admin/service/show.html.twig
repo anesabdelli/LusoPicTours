@@ -3,38 +3,93 @@
 {% block title %}Service Details{% endblock %}
 
 {% block body %}
-    <div class="admin-booking-details">
-        <h1 class="admin-booking-title">Service Details</h1>
+    <div class="admin-service-details">
+        <h1 class="admin-service-title title">Service Details</h1>
 
-        <div class="details-card">
-            <p><strong>ID:</strong> <span>{{ service.id }}</span></p>
-            <p><strong>Title:</strong> <span>{{ service.title }}</span></p>
-            <p><strong>Description:</strong> <span>{{ service.description }}</span></p>
-            <p><strong>Type:</strong> <span>{{ service.serviceType }}</span></p>
-            <p><strong>Price:</strong> <span>{{ service.price }}</span></p>
-            <p><strong>Duration:</strong> <span>{{ service.duration }}</span></p>
-            <p><strong>Location:</strong> <span>{{ service.location }}</span></p>
-            <p><strong>Visible:</strong> <span>{{ service.isVisible ? 'Yes' : 'No' }}</span></p>
-            <p><strong>Status:</strong>
-                <span class="status-label status-{{ service.isApproved is same as(true) ? 'approved' : (service.isApproved is same as(false) ? 'rejected' : 'pending') }}">
-                    {{ service.isApproved is same as(true) ? 'Approved' : (service.isApproved is same as(false) ? 'Rejected' : 'Pending') }}
-                </span>
-            </p>
-        </div>
+        <div class="service-info-card">
+            {% if service.serviceImages|length > 0 %}
+                <div class="service-image-gallery">
+                    <div class="gallery-images">
+                        {% for image in service.serviceImages %}
+                            <img src="{{ asset('Uploads/service_images/' ~ image.imageUrl) }}"
+                                 alt="Service Image"
+                                 class="gallery-image">
+                        {% endfor %}
+                    </div>
+                    {% if service.serviceImages|length > 1 %}
+                        <button class="gallery-prev circle-btn">←</button>
+                        <button class="gallery-next circle-btn">→</button>
+                    {% endif %}
+                </div>
+            {% else %}
+                <div class="service-image-placeholder">
+                    <span>No Image Available</span>
+                </div>
+            {% endif %}
 
-        {% if service.isApproved is null %}
-            <div class="action-buttons">
-                <form method="post" action="{{ path('admin_service_toggle_approval', {id: service.id}) }}">
-                    <input type="hidden" name="_token" value="{{ csrf_token('toggle_approval' ~ service.id) }}">
-                    <button type="submit" class="btn btn-success">Approve</button>
-                </form>
-                <a href="{{ path('admin_service_reject', {id: service.id}) }}" class="btn btn-danger">Reject</a>
+            <div class="service-card-content">
+                <h2 class="service-title">{{ service.title }}</h2>
+                <div class="service-details">
+                    <div class="service-detail-item">
+                        <span class="info-label"><i class="fas fa-id-badge"></i> ID</span>
+                        <span class="info-value">{{ service.id }}</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <span class="info-label"><i class="fas fa-tag"></i> Title</span>
+                        <span class="info-value">{{ service.title }}</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <span class="info-label"><i class="fas fa-info-circle"></i> Description</span>
+                        <span class="info-value">{{ service.description }}</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <span class="info-label"><i class="fas fa-tags"></i> Type</span>
+                        <span class="info-value">{{ service.serviceType }}</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <span class="info-label"><i class="fas fa-euro-sign"></i> Price</span>
+                        <span class="info-value">{{ service.price ? service.price ~ ' €' : 'On request' }}</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <span class="info-label"><i class="fas fa-clock"></i> Duration</span>
+                        <span class="info-value">{{ service.duration ?: '—' }} minutes</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <span class="info-label"><i class="fas fa-map-marker-alt"></i> Location</span>
+                        <span class="info-value">{{ service.location ?: '—' }}</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <span class="info-label"><i class="fas fa-calendar"></i> Availability</span>
+                        <span class="info-value">{{ service.availability|join(', ') ?: 'Not specified' }}</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <span class="info-label"><i class="fas fa-eye"></i> Visible</span>
+                        <span class="info-value">{{ service.isVisible ? 'Yes' : 'No' }}</span>
+                    </div>
+                    <div class="service-detail-item">
+                        <span class="info-label"><i class="fas fa-check-circle"></i> Status</span>
+                        <span class="info-value status-label status-{{ service.isApproved is same as(true) ? 'approved' : (service.isApproved is same as(false) ? 'rejected' : 'pending') }}">
+                            {{ service.isApproved is same as(true) ? 'Approved' : (service.isApproved is same as(false) ? 'Rejected' : 'Pending') }}
+                        </span>
+                    </div>
+                </div>
+                <div class="service-actions">
+                    {% if service.isApproved is null %}
+                        <form method="post" action="{{ path('admin_service_toggle_approval', {id: service.id}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('toggle_approval' ~ service.id) }}">
+                            <button type="submit" class="btn btn-success">Approve</button>
+                        </form>
+                        <a href="{{ path('admin_service_reject', {id: service.id}) }}" class="btn btn-danger">Reject</a>
+                    {% endif %}
+                    <a href="{{ path('admin_service_edit', {id: service.id}) }}" class="btn btn-warning">Edit</a>
+                    <a href="{{ path('admin_service_index') }}" class="btn btn-secondary">Back to List</a>
+                </div>
             </div>
-        {% endif %}
-
-        <div class="action-buttons">
-            <a href="{{ path('admin_service_edit', {id: service.id}) }}" class="btn btn-warning">Edit</a>
-            <a href="{{ path('admin_service_index') }}" class="btn btn-secondary">← Back to List</a>
         </div>
     </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('carousel') }}
 {% endblock %}

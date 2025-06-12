@@ -18,7 +18,6 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 class ServiceController extends AbstractController
 {
     #[Route('/services', name: 'app_service_index')]
-    #[IsGranted('ROLE_USER')]
     public function index(ServiceRepository $serviceRepository, PaginatorInterface $paginator, Request $request): Response
     {
         $serviceTypes = $serviceRepository->findDistinctServiceTypes();
@@ -48,7 +47,6 @@ class ServiceController extends AbstractController
 
 
     #[Route('service/{id}', name: 'app_service_show', requirements: ['id' => '\d+'])]
-    #[IsGranted('ROLE_USER')]
     public function show(Request $request, int $id, ServiceRepository $serviceRepository): Response
     {
         $service = $serviceRepository->find($id);
@@ -69,7 +67,6 @@ class ServiceController extends AbstractController
     }
 
     #[Route('/service/{id}/reviews', name: 'app_service_reviews')]
-    #[IsGranted('ROLE_USER')]
     public function reviews(Service $service): Response
     {
         $reviews = [];

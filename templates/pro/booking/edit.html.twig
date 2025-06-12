@@ -3,18 +3,29 @@
 {% block title %}Edit Booking - Professional Dashboard{% endblock %}
 
 {% block body %}
-    <div class="pro-booking-edit details-section">
-        <h1 class="pro-booking-title title">Edit Booking</h1>
+    <div class="details-section pro-booking-edit">
+        <h1 class="pro-booking-title">Edit Booking</h1>
 
-        <div class="booking-form card">
-            {{ form_start(form) }}
-            {{ form_widget(form) }}
-            <button type="submit" class="btn btn-primary">Update Booking</button>
+        <div class="card pro-booking-form">
+            {{ form_start(form, {'attr': {'class': 'pro-booking-form'}}) }}
+            <div class="form-content">
+                {% for child in form.children %}
+                    {% if child.vars.name != '_token' and not child.rendered %}
+                        <div class="form-group">
+                            {{ form_label(child, null, {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(child, {'attr': {'class': 'form-input'}}) }}
+                            {{ form_errors(child) }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+                {{ form_rest(form) }}
+            </div>
+            <button type="submit" class="btn btn-primary btn-save">Update Booking</button>
             {{ form_end(form) }}
         </div>
 
         <div class="action-buttons">
-            <a href="{{ path('app_pro_booking_index') }}" class="btn btn-secondary">Back to List</a>
+            <a href="{{ path('app_pro_booking_index') }}" class="btn btn-secondary btn-back">Back to List</a>
         </div>
     </div>
 {% endblock %}

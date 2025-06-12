@@ -1,0 +1,45 @@
+/* pages/_review.css - Specific Styles for Review Pages under user-theme */
+
+/* Review Card */
+.review-card {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 15px;
+    margin-top: 15px;
+    box-shadow: var(--shadow);
+}
+
+.detail-item {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-item strong {
+    margin-bottom: 5px;
+    color: var(--color-primary);
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    max-width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+    background: var(--card-background);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .review-card {
+        padding: 10px;
+    }
+
+    .form-group input[type="text"],
+    .form-group textarea {
+        font-size: 0.9rem;
+    }
+}

@@ -3,10 +3,10 @@
 {% block title %}Booking Details - Professional Dashboard{% endblock %}
 
 {% block body %}
-    <div class="pro-booking-details details-section">
-        <h1 class="pro-booking-title title">Booking Details</h1>
+    <div class="details-section pro-booking-details">
+        <h1 class="pro-booking-title">Booking Details</h1>
 
-        <div class="details-card card card--details">
+        <div class="card">
             <p><strong>Client Email:</strong> <span>{{ booking.client.email }}</span></p>
             <p><strong>Service Title:</strong> <span>{{ booking.service.title }}</span></p>
             <p><strong>Booking Date:</strong> <span>{{ booking.bookingDate|date('Y-m-d H:i') }}</span></p>
@@ -15,7 +15,7 @@
         </div>
 
         <div class="action-buttons">
-            <a href="{{ path('app_pro_booking_index') }}" class="btn btn-secondary">Back to List</a>
+            <a href="{{ path('app_pro_booking_index') }}" class="btn btn-secondary btn-back">Back to List</a>
         </div>
     </div>
 {% endblock %}

@@ -1,0 +1,46 @@
+/* pro/_profile.css - Professional Profile Styles */
+
+.professional-section {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: var(--card-background);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.professional-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--coral-accent);
+    padding-left: 0.75rem;
+    color: var(--text-color);
+}
+
+.professional-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.professional-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.toggle-visibility-form {
+    display: inline;
+}
+
+@media (max-width: 600px) {
+    .professional-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .professional-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}

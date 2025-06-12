@@ -3,8 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\ServiceImageRepository;
-use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 #[ORM\Entity(repositoryClass: ServiceImageRepository::class)]
 class ServiceImage
@@ -14,28 +14,18 @@ class ServiceImage
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\ManyToOne]
+    #[ORM\Column(length: 255)]
+    private ?string $imageUrl = null;
+
+    #[ORM\ManyToOne(inversedBy: 'serviceImages')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Service $service = null;
 
-    #[ORM\Column(type: Types::TEXT)]
-    private ?string $imageUrl = null;
+    private ?UploadedFile $imageFile = null;
 
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getService(): ?Service
-    {
-        return $this->service;
-    }
-
-    public function setService(?Service $service): static
-    {
-        $this->service = $service;
-
-        return $this;
     }
 
     public function getImageUrl(): ?string
@@ -46,7 +36,27 @@ class ServiceImage
     public function setImageUrl(string $imageUrl): static
     {
         $this->imageUrl = $imageUrl;
-
         return $this;
+    }
+
+    public function getService(): ?Service
+    {
+        return $this->service;
+    }
+
+    public function setService(?Service $service): static
+    {
+        $this->service = $service;
+        return $this;
+    }
+
+    public function getImageFile(): ?UploadedFile
+    {
+        return $this->imageFile;
+    }
+
+    public function setImageFile(?UploadedFile $imageFile): void
+    {
+        $this->imageFile = $imageFile;
     }
 }

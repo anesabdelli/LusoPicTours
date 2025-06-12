@@ -2,17 +2,30 @@
 
 {% block title %}LusoPic Tours - {{ service.title }}{% endblock %}
 
-{% block stylesheets %}
-    {{ parent() }}
-    {{ encore_entry_link_tags('app') }}
-{% endblock %}
-
 {% block body %}
     <section class="page-header header header--page" style="background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
         <h1 class="title">{{ service.title }}</h1>
     </section>
 
     <section class="service-detail">
+        {% if service.serviceImages|length > 0 %}
+            <div class="service-image-gallery">
+                <div class="gallery-images">
+                    {% for image in service.serviceImages %}
+                        <img src="{{ asset('uploads/service_images/' ~ image.imageUrl) }}" alt="Service Image" class="gallery-image">
+                    {% endfor %}
+                </div>
+                {% if service.serviceImages|length > 1 %}
+                    <button class="gallery-prev circle-btn">←</button>
+                    <button class="gallery-next circle-btn">→</button>
+                {% endif %}
+            </div>
+        {% else %}
+            <div class="service-image-placeholder">
+                <span>No Image Available</span>
+            </div>
+        {% endif %}
+
         <div class="service-info">
             <div class="service-info-grid">
                 <div class="service-info-item">
@@ -21,17 +34,17 @@
                 </div>
 
                 <div class="service-info-item">
-                    <span class="info-label"><i class="fas fa-euro-sign"></i> Prix</span>
-                    <span class="info-value price">{{ service.price ? service.price ~ ' €' : 'Sur demande' }}</span>
+                    <span class="info-label"><i class="fas fa-euro-sign"></i> Price</span>
+                    <span class="info-value price">{{ service.price ? service.price ~ ' €' : 'On request' }}</span>
                 </div>
 
                 <div class="service-info-item">
-                    <span class="info-label"><i class="fas fa-hourglass-half"></i> Durée</span>
+                    <span class="info-label"><i class="fas fa-hourglass-half"></i> Duration</span>
                     <span class="info-value">{{ service.duration ?: '—' }} minutes</span>
                 </div>
 
                 <div class="service-info-item">
-                    <span class="info-label"><i class="fas fa-map-marker-alt"></i> Lieu</span>
+                    <span class="info-label"><i class="fas fa-map-marker-alt"></i> Location</span>
                     <span class="info-value">{{ service.location ?: '—' }}</span>
                 </div>
 
@@ -41,9 +54,14 @@
                         {% if service.professionalProfile %}
                             {{ service.professionalProfile.userProfile.firstName }} {{ service.professionalProfile.userProfile.lastName }}
                         {% else %}
-                            Non assigné
+                            Not assigned
                         {% endif %}
                     </span>
+                </div>
+
+                <div class="service-info-item">
+                    <span class="info-label"><i class="fas fa-calendar"></i> Availability</span>
+                    <span class="info-value">{{ service.availability|join(', ') ?: 'Not specified' }}</span>
                 </div>
             </div>
 
@@ -66,12 +84,12 @@
                         {% endfor %}
                     </span>
                     <span class="rating-text">
-                        {{ service.averageRating|number_format(1) }}/5 ({{ service.reviewCount }} avis)
+                        {{ service.averageRating|number_format(1) }}/5 ({{ service.reviewCount }} reviews)
                         —
                         {% if showReviews %}
-                            <a href="{{ path('app_service_show', {'id': service.id}) }}" class="review-toggle">Masquer les avis</a>
+                            <a href="{{ path('app_service_show', {'id': service.id}) }}" class="review-toggle">Hide reviews</a>
                         {% else %}
-                            <a href="{{ path('app_service_show', {'id': service.id, 'showReviews': 1}) }}" class="review-toggle">Voir les avis</a>
+                            <a href="{{ path('app_service_show', {'id': service.id, 'showReviews': 1}) }}" class="review-toggle">View reviews</a>
                         {% endif %}
                     </span>
                 </div>
@@ -80,7 +98,7 @@
 
         {% if showReviews and reviews|length > 0 %}
             <section class="service-reviews">
-                <h2 class="reviews-title">Avis des clients</h2>
+                <h2 class="reviews-title">Customer Reviews</h2>
                 <ul class="reviews-list">
                     {% for review in reviews %}
                         <li class="review-card">
@@ -95,7 +113,7 @@
                                     {% endfor %}
                                 </span>
                                 <span class="review-author">
-                                    {{ review.user ? review.user.getFullName() : 'Anonyme' }}
+                                    {{ review.user ? review.user.getFullName() : 'Anonymous' }}
                                 </span>
                             </div>
 
@@ -104,13 +122,13 @@
                             </div>
 
                             <div class="review-footer">
-                                <small>Publié le {{ review.date|date('d/m/Y à H:i') }}</small>
-                                {% if review.isEdited %}<em>(modifié)</em>{% endif %}
+                                <small>Published on {{ review.date|date('d/m/Y at H:i') }}</small>
+                                {% if review.isEdited %}<em>(edited)</em>{% endif %}
 
                                 {% if review.user == app.user %}
                                     <div class="review-actions action-buttons">
                                         <a href="{{ path('app_review_edit', {'id': review.id, 'redirectService': service.id}) }}" class="btn btn-primary">
-                                            <i class="fas fa-edit"></i> Modifier
+                                            <i class="fas fa-edit"></i> Edit
                                         </a>
                                         {% include 'review/_delete.html.twig' with { review: review } %}
                                     </div>
@@ -124,11 +142,16 @@
 
         <div class="service-buttons action-buttons">
             <a href="{{ path('app_booking_new', { serviceId: service.id }) }}" class="btn btn-primary">
-                <i class="fas fa-calendar-check"></i> Réserver ce service
+                <i class="fas fa-calendar-check"></i> Book this service
             </a>
             <a href="{{ path('app_service_index') }}" class="btn btn-secondary">
-                <i class="fas fa-arrow-left"></i> Retour aux services
+                <i class="fas fa-arrow-left"></i> Back to services
             </a>
         </div>
     </section>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('carousel') }}
 {% endblock %}

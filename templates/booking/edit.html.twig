@@ -1,28 +1,25 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit My Booking{% endblock %}
+{% block title %}Edit Booking{% endblock %}
 
 {% block body %}
-    <div class="booking-container container container--booking">
-        <h1>Edit My Booking</h1>
+    <div class="admin-booking-edit">
+        <h1 class="admin-booking-title">Edit Booking</h1>
 
-        <div class="booking-form">
+        <div class="admin-edit-form">
             {{ form_start(form) }}
-            {% for child in form.children %}
-                {% if child.vars.name != '_token' and not child.rendered %}
-                    <div class="form-group">
-                        {{ form_label(child) }}
-                        {{ form_widget(child) }}
-                    </div>
-                {% endif %}
-            {% endfor %}
-            {{ form_rest(form) }}
-            <button class="btn btn-primary">Save</button>
+            {{ form_row(form.bookingDate, {'attr': {'class': 'form-input'}, 'label_attr': {'class': 'form-label'}}) }}
+            {{ form_row(form.status, {'attr': {'class': 'form-input'}, 'label_attr': {'class': 'form-label'}}) }}
+            {{ form_row(form.numberOfPeople, {'attr': {'class': 'form-input'}, 'label_attr': {'class': 'form-label'}}) }}
+            {{ form_row(form.clientMessage, {'attr': {'class': 'form-input'}, 'label_attr': {'class': 'form-label'}}) }}
+            {{ form_row(form.service, {'attr': {'class': 'form-input'}, 'label_attr': {'class': 'form-label'}}) }}
+            {{ form_row(form.client, {'attr': {'class': 'form-input'}, 'label_attr': {'class': 'form-label'}}) }}
+            <button type="submit" class="btn btn-primary">Save</button>
             {{ form_end(form) }}
         </div>
 
         <div class="action-buttons">
-            <a href="{{ path('app_booking_show', {'id': booking.id}) }}" class="btn btn-secondary">Back to booking details</a>
+            <a href="{{ path('app_admin_booking_index') }}" class="btn btn-secondary">← Back to List</a>
         </div>
     </div>
 {% endblock %}

@@ -6,6 +6,7 @@
 parameters:
     app.jwtsecret: '%env(JWT_SECRET)%'
     profile_pictures_directory: '%kernel.project_dir%/public/uploads/profile_pictures'
+    service_images_directory: '%kernel.project_dir%/public/uploads/service_images'
 services:
     App\Twig\AppExtension:
         tags: [ 'twig.extension' ]
