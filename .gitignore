@@ -30,3 +30,12 @@
 npm-debug.log
 yarn-error.log
 ###< symfony/webpack-encore-bundle ###
+
+
+### github, idea
+/.claude
+/.github
+/.idea
+
+### Python
+/venv/
